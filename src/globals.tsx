@@ -141,7 +141,7 @@ export function getStreakDate(): string | null {
 }
 
 function resetStreak(): void {
-  localStorage.setItem("streakNum", "0");
+  setStreak(0);
   localStorage.removeItem("streakLastDate");
   setStreakFreezed(false);
   localStorage.removeItem("freezeDate");
@@ -214,13 +214,16 @@ export function initStreak(): boolean {
   yesterday.setDate(yesterday.getDate() - 1);
   const yesterdayDate = yesterday.toISOString().split("T")[0];
 
+  // If the last lesson was not today and not yesterday...
   if (lastStreakDate < yesterdayDate) {
     // Count how many days have passed since the last freeze (or streak)
-    // If I have enough freezes left, i use them and freeze
     const beginDate = lastFreezeDate !== null ? lastFreezeDate : lastStreakDate;
     const numDaysPassed = daysBetween(beginDate, TODAY_DATE);
-    if (numDaysPassed > 0 && numDaysPassed <= getNumFreezes())
-      useStreakFreeze(numDaysPassed);
+    // If I have enough freezes left, i use them and freeze.
+    // I use one less freeze because today a streak freeze hasn't been used yet.
+    const numFreezesNeeded = numDaysPassed - 1;
+    if (numFreezesNeeded > 0 && numFreezesNeeded <= getNumFreezes())
+      useStreakFreeze(numFreezesNeeded);
     else
       resetStreak();
   }
