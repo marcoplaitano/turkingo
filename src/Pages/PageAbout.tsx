@@ -4,7 +4,6 @@ import { getStreak, getNumFreezes, MAX_STREAK_FREEZES, getStreakDate } from "../
 
 export default function PageAbout() {
   const streak = getStreak();
-  const streakDate = getStreakDate();
   const numFreezes = getNumFreezes();
 
   return (
