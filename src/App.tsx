@@ -7,7 +7,7 @@ import ErrorComponent from './Elements/ErrorComponent.tsx';
 import { useToast } from "./Elements/Toast.tsx";
 
 const PageExercise = lazy(() => import("./Pages/PageExercise.tsx"));
-const PageLearn = lazy(() => import("./Pages/PageLearn.tsx"));
+const PageData = lazy(() => import("./Pages/PageData.tsx"));
 const PageAbout = lazy(() => import("./Pages/PageAbout.tsx"));
 
 export default function App() {
@@ -53,7 +53,7 @@ export default function App() {
         <Suspense fallback={<main></main>}>
           <Routes>
             {!loadError && !loading && <Route path="/" element={<PageExercise setStreakTitle={setStreakTitle} data={data} />} />}
-            {!loadError && !loading && <Route path="/learn/" element={<PageLearn data={data} setData={setData} />} />}
+            {!loadError && !loading && <Route path="/data/" element={<PageData data={data} setData={setData} />} />}
             {!loading && <Route path="/about/" element={<PageAbout />} />}
           </Routes>
         </Suspense>

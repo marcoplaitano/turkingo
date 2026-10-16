@@ -1,8 +1,8 @@
-import '../style/PageLearn.css'
+import '../style/PageData.css'
 
 import { useState } from "react";
-import { DB_CLIENT, DB_TABLE_NAME, LanguageItemData, normalizeTurkish } from "../globals";
-import type { RawItem, ItemType } from "../globals";
+import { DB_CLIENT, DB_TABLE_NAME, LanguageItemData, normalizeTurkish } from "../globals.tsx";
+import type { RawItem, ItemType } from "../globals.tsx";
 import { useToast } from "../Elements/Toast.tsx";
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import Loader from '../Elements/Loader.tsx';
@@ -74,12 +74,12 @@ function ItemTable({ items, query }: ItemTableProps) {
   );
 }
 
-interface PropsPageLearn {
+interface PropsPageData {
   data: LanguageItemData[];
   setData: (data: LanguageItemData[]) => void;
 }
 
-export default function PageLearn({ data, setData }: PropsPageLearn) {
+export default function PageData({ data, setData }: PropsPageData) {
   const toast = useToast();
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -205,7 +205,7 @@ export default function PageLearn({ data, setData }: PropsPageLearn) {
     <main>
       <article>
 
-        <h2>Search data</h2>
+        <h2>Search</h2>
         <div className="search-container">
           <input
             type="text"
@@ -221,7 +221,7 @@ export default function PageLearn({ data, setData }: PropsPageLearn) {
           <ItemTable items={data} query={normalizedQuery} />
         </div>
 
-        <h2>Add data</h2>
+        <h2>Add</h2>
         <div className="add-item-container">
           <input
             type="text"
@@ -256,7 +256,7 @@ export default function PageLearn({ data, setData }: PropsPageLearn) {
           <button className="btn" id="btn-add" onClick={handleAdd}>Add</button>
         </div>
 
-        <h2>Download data</h2>
+        <h2>Download</h2>
         <div className="download-container">
           <button className="btn" id="btn-download" onClick={() => downloadCsv(data)}>
             Download

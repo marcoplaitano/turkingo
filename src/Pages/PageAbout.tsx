@@ -17,16 +17,15 @@ export default function PageAbout() {
           <h2>Streak</h2>
           <p>
             Complete at least one lesson per day to increase your streak.<br />
-            Right now, your streak is 🔥{streak}{streakDate && " (last updated on " + streakDate + ")"}.
+            For every lesson with 70% or more accuracy, you earn a streak freeze.
           </p>
           <p>
-            For every lesson completed with less than 3 errors, you earn a streak freeze.<br />
-            Right now, you have <span id="fire-freezed">🔥</span>{numFreezes}/{MAX_STREAK_FREEZES} freezes left.
+            Right now, your streak is 🔥{streak} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
           </p>
 
           <h2>Input data</h2>
           <p>Asked a LLM model to give some examples that I then collected in a SQL database.<br />
-            The user can also add more data in the Learn page.</p>
+            Slowly, I also add more items in the Data page.</p>
 
           <h2>Author</h2>
           <p>Marco Plaitano</p>

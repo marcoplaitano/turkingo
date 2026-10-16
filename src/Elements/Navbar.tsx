@@ -8,10 +8,10 @@ interface PropsNavbar {
   streakTitle: number;
 }
 
-export default function Navbar({streakTitle} : PropsNavbar) {
+export default function Navbar({ streakTitle }: PropsNavbar) {
   const navItems = [
     { name: 'Exercise', href: '/' },
-    { name: 'Learn', href: '/learn/' },
+    { name: 'Data', href: '/data/' },
     { name: 'About', href: '/about/' },
   ];
 
