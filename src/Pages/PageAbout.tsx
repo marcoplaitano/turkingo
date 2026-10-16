@@ -1,6 +1,6 @@
 import '../style/PageAbout.css'
 
-import { getStreak, getNumFreezes, MAX_STREAK_FREEZES, getStreakDate } from "../globals";
+import { getStreak, getNumFreezes, MAX_STREAK_FREEZES } from "../globals";
 
 export default function PageAbout() {
   const streak = getStreak();
