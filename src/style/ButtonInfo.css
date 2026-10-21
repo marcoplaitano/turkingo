@@ -1,5 +1,5 @@
 .btn-info {
-  font-size: 24px;
+  font-size: 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
   background-color: var(--color-background);
@@ -8,7 +8,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0 4px;
   min-width: 32px;
   height: 32px;
   cursor: pointer;
@@ -29,14 +28,12 @@
 
   width: max-content;
   max-width: 260px;
-  padding: 10px 14px;
+  padding: 10px 12px;
 
   background: var(--color-background);
   color: var(--color-text);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.5;
-  text-align: left;
 
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
