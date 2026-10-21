@@ -1,13 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LanguageItemData, ExerciseResult, randomSentence, shuffle, BLANK_STR } from "../globals";
 
 interface PropsExerciseFillBlanks {
   inputData: LanguageItemData[];
   onCheck: (result: ExerciseResult) => void;
+  setInfo: (info: string) => void;
   skipped: boolean;
 }
 
-export default function ExerciseFillBlanks({ inputData, onCheck, skipped }: PropsExerciseFillBlanks) {
+export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skipped }: PropsExerciseFillBlanks) {
+  useEffect(() => {
+    setInfo("Fill in the blanks");
+  }, [setInfo]);
+
   const exercise = useMemo(() => {
     const item = randomSentence(inputData);
     const question = item.getLanguageEN();
@@ -95,15 +100,15 @@ export default function ExerciseFillBlanks({ inputData, onCheck, skipped }: Prop
       <h2 className="exercise-title">Fill in the blanks</h2>
       <p className="exercise-question">{exercise.question}</p>
 
-      {(answerRevealed) 
-      && (
-        <p className="exercise-feedback">{exercise.answer}</p>
-      )
-      || (
-        <p className="exercise-hint">
-          {displayWords.join(" ")}
-        </p>
-      )}
+      {(answerRevealed)
+        && (
+          <p className="exercise-feedback">{exercise.answer}</p>
+        )
+        || (
+          <p className="exercise-hint">
+            {displayWords.join(" ")}
+          </p>
+        )}
 
       <div className="exercise-answers flexed">
         {exercise.options.map((option) => (

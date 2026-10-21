@@ -1,13 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LanguageItemData, ExerciseResult, randomItemNotSentence, shuffle } from "../globals";
 
 interface PropsExerciseMatchTranslation {
   inputData: LanguageItemData[];
   onCheck: (result: ExerciseResult) => void;
+  setInfo: (info: string) => void;
   skipped: boolean;
 }
 
-export default function ExerciseMatchTranslation({ inputData, onCheck, skipped }: PropsExerciseMatchTranslation) {
+export default function ExerciseMatchTranslation({ inputData, onCheck, setInfo, skipped }: PropsExerciseMatchTranslation) {
+  useEffect(() => {
+    setInfo("Match the translation");
+  }, [setInfo]);
+
   const exercise = useMemo(() => {
     const item = randomItemNotSentence(inputData);
     const toTurkish = Math.random() > 0.5;

@@ -4,10 +4,15 @@ import { LanguageItemData, randomItem, normalizeTurkish, levenshtein, ExerciseRe
 interface PropsExerciseTranslation {
   inputData: LanguageItemData[];
   onCheck: (result: ExerciseResult) => void;
+  setInfo: (info: string) => void;
   skipped: boolean;
 }
 
-export default function ExerciseTranslation({ inputData, onCheck, skipped }: PropsExerciseTranslation) {
+export default function ExerciseTranslation({ inputData, onCheck, setInfo, skipped }: PropsExerciseTranslation) {
+  useEffect(() => {
+    setInfo("Translate the phrase");
+  }, [setInfo]);
+
   const [checked, setChecked] = useState(false);
   const [correct, setCorrect] = useState(false);
   const [userInput, setUserInput] = useState("");
@@ -53,44 +58,44 @@ export default function ExerciseTranslation({ inputData, onCheck, skipped }: Pro
 
   return (
     <>
-    <div className="exercise-container">
-      <h2 className="exercise-title">Translate</h2>
-      <p className="exercise-question">{question}</p>
-      <div className="exercise-answers">
-        
-        {((checked && !correct) || skipped)
-        && (
-          <p className="exercise-feedback">
-            {answer}
-          </p>
-        )
-        || (
-        <input
-          type="text"
-          ref={inputRef}
-          className={`translation-input ${checked ? (normalizeTurkish(userInput.trim().toLowerCase()) === normalizeTurkish(answer) || levenshtein(normalizeTurkish(userInput.trim().toLowerCase()), normalizeTurkish(answer)) === 1 ? "input-correct" : "input-wrong") : ""}`}
-          placeholder="Type..."
-          lang={toTurkish ? "tr" : "en"}
-          value={userInput}
-          disabled={checked}
-          onChange={(e) => setUserInput(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter") check(); }}
-        />
-        )
-        }
+      <div className="exercise-container">
+        <h2 className="exercise-title">Translate</h2>
+        <p className="exercise-question">{question}</p>
+        <div className="exercise-answers">
+
+          {((checked && !correct) || skipped)
+            && (
+              <p className="exercise-feedback">
+                {answer}
+              </p>
+            )
+            || (
+              <input
+                type="text"
+                ref={inputRef}
+                className={`translation-input ${checked ? (normalizeTurkish(userInput.trim().toLowerCase()) === normalizeTurkish(answer) || levenshtein(normalizeTurkish(userInput.trim().toLowerCase()), normalizeTurkish(answer)) === 1 ? "input-correct" : "input-wrong") : ""}`}
+                placeholder="Type..."
+                lang={toTurkish ? "tr" : "en"}
+                value={userInput}
+                disabled={checked}
+                onChange={(e) => setUserInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") check(); }}
+              />
+            )
+          }
+        </div>
       </div>
-    </div>
-    {!checked && !skipped && (
-      <div className="exercise-buttons">
-        <button
-          className="btn btn-check"
-          disabled={userInput.trim() === ""}
-          onClick={check}
-        >
-          Check
-        </button>
-      </div>
-    )}
+      {!checked && !skipped && (
+        <div className="exercise-buttons">
+          <button
+            className="btn btn-check"
+            disabled={userInput.trim() === ""}
+            onClick={check}
+          >
+            Check
+          </button>
+        </div>
+      )}
     </>
   );
 }

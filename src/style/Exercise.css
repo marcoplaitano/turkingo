@@ -6,6 +6,10 @@
   width: 100%;
 }
 
+/* Hide title, use the info tooltip at the bottom instead */
+.exercise-title {
+  display: none;
+}
 
 /* ***** QUESTION ***** */
 .exercise-question {
@@ -13,24 +17,26 @@
 }
 
 
-
-
-.exercise-answers > div {
+.exercise-answers>div {
   display: flex;
   gap: 20px;
 }
+
 .exercise-answers {
   margin-top: 1.2rem;
   flex-wrap: wrap;
   justify-content: center;
 }
+
 .exercise-answers.flexed {
   display: flex;
   gap: 8px;
 }
+
 .btn-guess,
 .btn-match {
-  flex: 1 1 120px;   /* grow | shrink | preferred width */
+  flex: 1 1 120px;
+  /* grow | shrink | preferred width */
   white-space: normal;
   word-break: break-word;
   text-align: center;
@@ -42,11 +48,13 @@
   width: 100%;
   margin-bottom: 1rem;
 }
+
 .btn-guess.correct {
   background: var(--color-green) !important;
   color: var(--color-background) !important;
   opacity: 1;
 }
+
 .btn-guess.wrong {
   background: var(--color-red) !important;
   color: var(--color-background) !important;
@@ -60,10 +68,12 @@
   display: flex;
   justify-content: space-between;
 }
+
 .btn-match {
   width: 100%;
   margin-bottom: 1rem;
 }
+
 .btn-match.correct {
   background: var(--color-green) !important;
   color: var(--color-background) !important;

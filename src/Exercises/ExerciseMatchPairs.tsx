@@ -6,6 +6,7 @@ import { LanguageItemData, shuffle, ExerciseResult } from '../globals';
 interface PropsExerciseMatchPairs {
   inputData: LanguageItemData[];
   onCheck: (result: ExerciseResult) => void;
+  setInfo: (info: string) => void;
   skipped: boolean;
 }
 
@@ -13,7 +14,11 @@ type Side = "left" | "right";
 
 interface Selection { word: string; side: Side }
 
-export default function MatchPairsExercise({ inputData, onCheck, skipped }: PropsExerciseMatchPairs) {
+export default function MatchPairsExercise({ inputData, onCheck, setInfo, skipped }: PropsExerciseMatchPairs) {
+  useEffect(() => {
+    setInfo("Match the pairs");
+  }, [setInfo]);
+
   const exerciseRef = useRef<{
     sample: LanguageItemData[];
     leftWords: string[];

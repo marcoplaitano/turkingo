@@ -1,14 +1,19 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { LanguageItemData, ExerciseResult, randomSentence, shuffle, BLANK_STR } from "../globals";
 
 interface PropsExerciseReorderSentence {
   inputData: LanguageItemData[];
   onCheck: (result: ExerciseResult) => void;
+  setInfo: (info: string) => void;
   skipped: boolean;
 }
 
 
-export default function ExerciseReorderSentence({ inputData, onCheck, skipped }: PropsExerciseReorderSentence) {
+export default function ExerciseReorderSentence({ inputData, onCheck, setInfo, skipped }: PropsExerciseReorderSentence) {
+  useEffect(() => {
+    setInfo("Reorder the sentence");
+  }, [setInfo]);
+
   const exercise = useMemo(() => {
     const item = randomSentence(inputData);
     const question = item.getLanguageEN();
@@ -76,7 +81,7 @@ export default function ExerciseReorderSentence({ inputData, onCheck, skipped }:
       <h2 className="exercise-title">Reorder the sentence</h2>
       <p className="exercise-question">{exercise.question}</p>
 
-        {answerRevealed
+      {answerRevealed
         && (
           <p className="exercise-feedback">{exercise.answer}</p>
         )

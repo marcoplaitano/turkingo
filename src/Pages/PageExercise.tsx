@@ -11,6 +11,7 @@ import ExerciseMatchTranslation from '../Exercises/ExerciseMatchTranslation.tsx'
 import ExerciseFillBlanks from '../Exercises/ExerciseFillBlanks.tsx';
 import ExerciseReorderSentence from '../Exercises/ExerciseReorderSentence.tsx';
 import ButtonNext from '../Elements/ButtonNext.tsx';
+import ButtonInfo from '../Elements/ButtonInfo.tsx';
 import ButtonSkip from '../Elements/ButtonSkip.tsx';
 import ProgressBar from '../Elements/ProgressBar.tsx';
 import EndOfLesson from '../Elements/EndOfLesson.tsx';
@@ -25,6 +26,7 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
   const toast = useToast();
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
+  const [exerciseInfo, setExerciseInfo] = useState<string>("");
   const [progress, setProgress] = useState<ExerciseResult | null>(null);
   const [exerciseNum, setExerciseNum] = useState<number>(0);
   const [numExercisesCorrect, setNumExercisesCorrect] = useState<number>(0);
@@ -71,7 +73,6 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
     }
   }, [lessonEnded]);
 
-
   function skipExercise() {
     setSkipped(true);
     setNumExercisesSkipped((k) => k + 1);
@@ -108,7 +109,7 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
       <main>
         <div className="app">
           {data && data.length > 0 && (
-            <ExerciseComponent key={exerciseNum} inputData={data} onCheck={setResult} skipped={skipped} />
+            <ExerciseComponent key={exerciseNum} inputData={data} onCheck={setResult} setInfo={setExerciseInfo} skipped={skipped} />
           )
           }
           {result !== null && <ButtonNext status={result} onNext={nextExercise} />}
@@ -117,6 +118,7 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
 
       <div id="bottom-menu-container">
         <div id="progress-and-skip-container">
+          <ButtonInfo enabled={result === null} infoText={exerciseInfo} />
           <ProgressBar exerciseNum={exerciseNum} status={progress} />
           <ButtonSkip enabled={result === null} onSkip={skipExercise} />
         </div>
