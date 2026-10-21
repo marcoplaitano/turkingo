@@ -36,7 +36,7 @@ export default function ButtonInfo({ enabled, infoText }: PropsButtonInfo) {
         onClick={() => setShowTooltip((prev) => !prev)}
         disabled={!enabled}
       >
-        &#128712;
+        🛈
       </button>
     </div>
   );
