@@ -293,7 +293,7 @@ button:active {
 
   html,
   body {
-    overflow-y: hidden;
+    overflow-y: auto;
     overscroll-behavior-y: none;
     height: 100%;
   }
