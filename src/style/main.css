@@ -23,7 +23,8 @@
   --shadow-action-button-fail: 0 4px 6px rgba(255, 107, 107, 0.25);
   --box-shadow-button: 0 2px 4px #0000000a;
   --color-skip-btn-fg: var(--color-accent);
-  --color-skip-btn-bg: #DCE0E8; /* TODO: style */
+  --color-skip-btn-bg: #DCE0E8;
+  /* TODO: style */
   --color-toast-info-bg: var(--color-background);
   --color-toast-info-border: var(--color-accent);
   --color-toast-info-icon: var(--color-accent);
@@ -36,6 +37,7 @@
   --color-progress-failed: var(--color-red);
   --color-progress-skipped: #CBD5E1;
 }
+
 html.dark {
   --color-background: #141622;
   --color-text: #F1F3F5;
@@ -80,9 +82,12 @@ html {
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
+
 /* Disable smooth scrolling if reduced motion is active */
 @media (prefers-reduced-motion:reduce) {
-  html {scroll-behavior: auto;}
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -281,5 +286,15 @@ button:active {
 @media screen and (max-width:370px) {
   body {
     padding: 0 1.6rem;
+  }
+}
+
+@media (max-width: 500px) and (min-height: 500px) {
+
+  html,
+  body {
+    overflow-y: hidden;
+    overscroll-behavior-y: none;
+    height: 100%;
   }
 }
