@@ -1,6 +1,6 @@
 import '../style/Navbar.css'
 
-import { NavLink } from 'react-router-dom';
+import { usePage } from './PageContext';
 
 import Title from './Title';
 
@@ -9,20 +9,23 @@ interface PropsNavbar {
 }
 
 export default function Navbar({ streakTitle }: PropsNavbar) {
-  const navItems = [
-    { name: 'Exercise', href: '/' },
-    { name: 'Data', href: '/data/' },
-    { name: 'About', href: '/about/' },
-  ];
+  const { currentPage, setCurrentPage } = usePage();
+
+  const navItems = ["Exercise", "Data", "About"] as const;
 
   return (
     <header>
       <Title streakTitle={streakTitle} />
+
       <nav>
         {navItems.map((item) => (
-          <NavLink key={item.name} to={item.href} className={({ isActive }) => `navbar-item${isActive ? ' navbar-curr-page' : ''}`}>
-            {item.name}
-          </NavLink>
+          <button
+            key={item}
+            onClick={() => setCurrentPage(item)}
+            className={`navbar-item${currentPage === item ? ' navbar-curr-page' : ''}`}
+          >
+            {item}
+          </button>
         ))}
       </nav>
     </header>

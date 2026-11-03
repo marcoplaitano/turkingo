@@ -1,10 +1,10 @@
 import Navbar from './Elements/Navbar.tsx'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { DB_CLIENT, DB_TABLE_NAME, getStreak, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
 import Loader from './Elements/Loader.tsx';
 import ErrorComponent from './Elements/ErrorComponent.tsx';
 import { useToast } from "./Elements/Toast.tsx";
+import { usePage } from './Elements/PageContext.tsx';
 
 const PageExercise = lazy(() => import("./Pages/PageExercise.tsx"));
 const PageData = lazy(() => import("./Pages/PageData.tsx"));
@@ -12,6 +12,7 @@ const PageAbout = lazy(() => import("./Pages/PageAbout.tsx"));
 
 export default function App() {
   const toast = useToast();
+  const { currentPage } = usePage();
   const [streakTitle, setStreakTitle] = useState<number>(getStreak());
   const [data, setData] = useState<LanguageItemData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -48,16 +49,28 @@ export default function App() {
 
   return (
     <>
-      <BrowserRouter>
-        <Navbar streakTitle={streakTitle} />
-        <Suspense fallback={<main></main>}>
-          <Routes>
-            {!loadError && !loading && <Route path="/" element={<PageExercise setStreakTitle={setStreakTitle} data={data} />} />}
-            {!loadError && !loading && <Route path="/data/" element={<PageData data={data} setData={setData} />} />}
-            {!loading && <Route path="/about/" element={<PageAbout />} />}
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <Navbar streakTitle={streakTitle} />
+      <Suspense fallback={<main></main>}>
+        <>
+          {!loadError && !loading &&
+            <div style={{ display: currentPage === 'Exercise' ? 'contents' : 'none' }}>
+              <PageExercise setStreakTitle={setStreakTitle} data={data} />
+            </div>
+          }
+
+          {!loadError && !loading &&
+            <div style={{ display: currentPage === 'Data' ? 'block' : 'none' }}>
+              <PageData data={data} setData={setData} />
+            </div>
+          }
+
+          {!loading &&
+            <div style={{ display: currentPage === 'About' ? 'block' : 'none' }}>
+              <PageAbout />
+            </div>
+          }
+        </>
+      </Suspense>
       {loadError && <ErrorComponent message="Failed to load data!" details={loadError} />}
       {loading && <Loader text="Loading data..." />}
     </>

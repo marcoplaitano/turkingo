@@ -27,7 +27,6 @@ The user can also add more examples with a form in the "Add data" section of the
 
 ### Website
 
-+ Allow crossing to data page and resume lesson (keep num of exercises and current exercise)
 + Mistakes review (save lesson exercises with results and repeat failed ones)
 
 ### Exercises

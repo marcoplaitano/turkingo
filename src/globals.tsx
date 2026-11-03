@@ -20,6 +20,8 @@ export const BLANK_STR = "______";
 // TYPES
 //////////////////////////////////////////////////
 
+export type Page = "Exercise" | "Data" | "About";
+
 export type ItemType = "word" | "phrase" | "sentence";
 
 export const ExerciseResult = {
