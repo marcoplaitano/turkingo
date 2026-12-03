@@ -1,6 +1,6 @@
 import Navbar from './Elements/Navbar.tsx'
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { DB_CLIENT, DB_TABLE_NAME, getStreak, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
+import { DB_CLIENT, DB_TABLE_NAME_DATA, getStreak, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
 import Loader from './Elements/Loader.tsx';
 import ErrorComponent from './Elements/ErrorComponent.tsx';
 import { useToast } from "./Elements/Toast.tsx";
@@ -24,7 +24,7 @@ export default function App() {
     setLoading(true);
     setLoadError(null);
     try {
-      const res = await DB_CLIENT.from(DB_TABLE_NAME).select("*", { count: "exact" }).order("id", { ascending: true });
+      const res = await DB_CLIENT.from(DB_TABLE_NAME_DATA).select("*", { count: "exact" }).order("id", { ascending: true });
       if (res.status !== 200)
         throw new Error(res.error?.message ?? "DB error");
       setData((res.data as RawItem[]).map((r) => new LanguageItemData(r)));

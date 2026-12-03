@@ -1,9 +1,9 @@
 # TürKingo
 
 This site is my no-subscription alternative to Duolingo for English–Turkish language exercises.  
-I built it because I wanted to practice more without paying for Premium.
+I'm building this because I want to practice more without paying for a Premium Duolingo subscription.
 
-The website is available at https://turkingo.netlify.app.
+The website is available at https://turkingo.netlify.app
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -18,8 +18,8 @@ The website is available at https://turkingo.netlify.app.
 
 ## Input data
 
-Asked a LLM model to give some examples that I then collected in a SQL databaase.  
-The user can also add more examples with a form in the "Add data" section of the Learn page.
+Asked a LLM model to give some examples that I then collected in a SQL database.  
+I also add more examples with a form in the *Data* page.
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -27,10 +27,22 @@ The user can also add more examples with a form in the "Add data" section of the
 
 ### Website
 
++ Sounds and vibrations on:
+    - button presses
+    - exercise result
+    - toast
+    - lesson ended
++ Save streak on database
++ Personal database for each user
+
+### Functionality
+
 + Mistakes review (save lesson exercises with results and repeat failed ones)
+    what if i save exercise items and send them as optional inputs the 2nd time?
 
 ### Exercises
 
++ new exercise type: picture of food and guess with 4 answers (all food)
 + new exercise type: given a word form the plural
 + new exercise type: true/false about translation
 + new exercise type: true/false about plural

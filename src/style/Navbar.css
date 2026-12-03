@@ -52,7 +52,6 @@ header nav button.navbar-curr-page {
   cursor: default;
   color: var(--color-accent);
   background-color: var(--color-accent-bg);
-  font-weight: 600;
 }
 
 @media screen and (min-width:770px) {

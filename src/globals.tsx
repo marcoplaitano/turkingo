@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 
 const SUPABASE_URL = "https://scclxzppjhmznnyvfsdv.supabase.co"; //import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_ANON_KEY = "sb_publishable_GVkXjWkNi-yZTN-FSzytXQ_9tXTcoyn"; // import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-export const DB_TABLE_NAME = "languageData"; // import.meta.env.VITE_DB_TABLE_NAME as string ?? "";
+export const DB_TABLE_NAME_DATA = "languageData"; // import.meta.env.VITE_DB_TABLE_NAME as string ?? "";
 
 export const DB_CLIENT = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -13,7 +13,6 @@ export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD
 export const NUM_EXERCISES_PER_LESSON = 10;
 
 export const BLANK_STR = "______";
-
 
 
 //////////////////////////////////////////////////

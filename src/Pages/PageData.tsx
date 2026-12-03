@@ -1,7 +1,7 @@
 import '../style/PageData.css'
 
 import { useState } from "react";
-import { DB_CLIENT, DB_TABLE_NAME, LanguageItemData, normalizeTurkish } from "../globals.tsx";
+import { DB_CLIENT, DB_TABLE_NAME_DATA, LanguageItemData, normalizeTurkish } from "../globals.tsx";
 import type { RawItem, ItemType } from "../globals.tsx";
 import { useToast } from "../Elements/Toast.tsx";
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
@@ -97,7 +97,7 @@ export default function PageData({ data, setData }: PropsPageData) {
     setLoading(true);
     setLoadError(null);
     try {
-      const res = await DB_CLIENT.from(DB_TABLE_NAME).select("*", { count: "exact" }).order("id", { ascending: true });
+      const res = await DB_CLIENT.from(DB_TABLE_NAME_DATA).select("*", { count: "exact" }).order("id", { ascending: true });
       if (res.status !== 200)
         throw new Error(res.error?.message ?? "DB error");
       setData((res.data as RawItem[]).map((r) => new LanguageItemData(r)));
@@ -165,7 +165,7 @@ export default function PageData({ data, setData }: PropsPageData) {
 
     const id = (data.at(-1)?.getId() ?? 0) + 1;
     const item: RawItem = { id, "l-EN": en, "l-TR": tr, "type": itemType };
-    const res = await DB_CLIENT.from(DB_TABLE_NAME).insert(item);
+    const res = await DB_CLIENT.from(DB_TABLE_NAME_DATA).insert(item);
     if (res.status !== 201) {
       toast("Failed to add item!", "error");
       console.log("DB add error:", res.status, res.error);
