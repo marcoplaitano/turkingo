@@ -9,9 +9,12 @@ interface PropsPageAbout {
   username: string;
   streakNum: number | null;
   numFreezes: number | null;
+  setStreakNum: (streakNum: number) => void;
+  setFreezesNum: (freezesNum: number) => void;
+  setStreakFrozen: (frozen: boolean) => void;
 }
 
-export default function PageAbout({ username, streakNum, numFreezes }: PropsPageAbout) {
+export default function PageAbout({ username, streakNum, numFreezes, setStreakNum, setFreezesNum, setStreakFrozen }: PropsPageAbout) {
   const { signOut } = useAuth();
   const toast = useToast();
   const [theme, setTheme] = useState<ThemeType>("auto");
@@ -32,6 +35,9 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
   const handleResetStreak = async () => {
     try {
       await resetStreak();
+      setStreakNum(0);
+      setFreezesNum(0);
+      setStreakFrozen(false);
       toast("Streak reset", "info");
     } catch (err) {
       console.error("Reset streak failed:", err);
@@ -99,7 +105,7 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
             Complete at least one lesson per day to increase your streak.<br />
             For every lesson with 70% or more accuracy, you earn a streak freeze.
           </p>
-          {streakNum && numFreezes &&
+          {streakNum !== null && numFreezes !== null &&
             <p>
               Right now, your streak is 🔥{streakNum} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
             </p>

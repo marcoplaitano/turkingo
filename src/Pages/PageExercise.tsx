@@ -46,6 +46,24 @@ export default function PageExercise({ setStreakNum, setStreakFrozen, data }: Pr
     () => (data.length > 0 ? createRandomExercise(data) : null)
   );
 
+  async function handleStreakAfterLesson() {
+    // Handle streak number.
+    if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
+      const updated = await updateStreak();
+      if (updated) {
+        const newStreakNum = await getStreak();
+        const isFrozen = await isStreakFrozen();
+        setStreakNum(newStreakNum);
+        setStreakFrozen(isFrozen);
+        toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
+      }
+    }
+    // Handle streak freezes.
+    if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
+      increaseStreakFreezes();
+    }
+  }
+
   async function nextExercise() {
     setSkipped(false);
     setProgress(result);
@@ -70,8 +88,10 @@ export default function PageExercise({ setStreakNum, setStreakFrozen, data }: Pr
         setSaved(createRandomExercise(data));
         return;
       }
-      // Lesson ended without mistakes. Go to next one.
+      // Lesson ended without mistakes.
       else if (failedNow.length === 0) {
+        await handleStreakAfterLesson();
+        // Go to next one.
         setLessonEnded(true);
       }
       // Lesson ended with some mistakes.
@@ -87,23 +107,10 @@ export default function PageExercise({ setStreakNum, setStreakFrozen, data }: Pr
       if (reviewQueue.length > 0) {
         setSaved(reviewQueue[0]);
         setReviewQueue(reviewQueue.slice(1));
-      } else {
-        // Mistakes review also ended.
-        // Handle streak number.
-        if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
-          const updated = await updateStreak();
-          if (updated) {
-            const newStreakNum = await getStreak();
-            const isFrozen = await isStreakFrozen();
-            setStreakNum(newStreakNum);
-            setStreakFrozen(isFrozen);
-            toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
-          }
-        }
-        // Handle streak freezes.
-        if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
-          increaseStreakFreezes();
-        }
+      }
+      // Mistakes review also ended.
+      else {
+        await handleStreakAfterLesson();
         // Go to next lesson.
         setLessonEnded(true);
       }

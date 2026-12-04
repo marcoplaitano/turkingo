@@ -71,7 +71,7 @@ export default function App() {
 
           {!loading &&
             <div style={{ display: currentPage === 'About' ? 'block' : 'none' }}>
-              <PageAbout username={username} streakNum={streakNum} numFreezes={numFreezes} />
+              <PageAbout username={username} streakNum={streakNum} numFreezes={numFreezes} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} />
             </div>
           }
         </>
