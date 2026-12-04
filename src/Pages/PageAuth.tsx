@@ -68,7 +68,7 @@ export function AuthForm() {
   return (
     <>
       <header>
-        <Title></Title>
+        <Title titleStreakNum={null} titleStreakFrozen={null}></Title>
       </header>
       <div className="auth-container">
         <div className="auth-card">
@@ -82,12 +82,11 @@ export function AuthForm() {
           <form onSubmit={handleSubmit}>
 
             <div className="form-group">
-              <label htmlFor="email">Email address</label>
-
+              {/* <label htmlFor="email">Email address</label> */}
               <input
                 id="email"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
@@ -96,12 +95,11 @@ export function AuthForm() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="password">Password</label>
-
+              {/* <label htmlFor="password">Password</label> */}
               <input
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete={
@@ -114,14 +112,11 @@ export function AuthForm() {
 
             {isRegister && (
               <div className="form-group">
-                <label htmlFor="confirmPassword">
-                  Confirm password
-                </label>
-
+                {/* <label htmlFor="confirmPassword">Confirm password</label> */}
                 <input
                   id="confirmPassword"
                   type="password"
-                  placeholder="Confirm your password"
+                  placeholder="Confirm password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   autoComplete="new-password"
@@ -147,14 +142,6 @@ export function AuthForm() {
           </form>
 
           <br />
-          {!isRegister && (
-            <div className="auth-forgot">
-              <p>Forgot your password? <a
-                onClick={() => { console.log("IDK WHAT TO DO!!"); }}
-              >Reset it</a>.
-              </p>
-            </div>
-          )}
 
           <div className="auth-switch-mode">
             <p>{isRegister ? "Already have an account? " : "First time? "}
@@ -169,6 +156,15 @@ export function AuthForm() {
               </a>.
             </p>
           </div>
+
+          {!isRegister && (
+            <div className="auth-forgot">
+              <p>Forgot your password? <a
+                onClick={() => { console.log("IDK WHAT TO DO!!"); }}
+              >Reset it</a>.
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </>

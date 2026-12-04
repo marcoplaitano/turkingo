@@ -1,29 +1,29 @@
 import { useEffect, useState } from 'react';
 import '../style/Title.css'
 
-import { getStreak, isStreakFreezed } from '../globals';
-
 interface PropsTitle {
-  streakTitle?: number;
+  titleStreakNum: number | null;
+  titleStreakFrozen: boolean | null;
 }
 
-export default function Title({ streakTitle }: PropsTitle) {
-  const [streakNum, setStreakNum] = useState<number>(getStreak());
-  const [isFreezed, setIsFreezed] = useState<boolean>(isStreakFreezed());
+export default function Title({ titleStreakNum, titleStreakFrozen }: PropsTitle) {
+  const [streakNum, setStreakNum] = useState<number | null>(null);
+  const [isFrozen, setIsFrozen] = useState<boolean>(false);
 
   useEffect(() => {
-    streakTitle && setStreakNum(streakTitle);
-    setIsFreezed(isStreakFreezed());
-  }, [streakTitle]);
+    if (titleStreakNum !== null)
+      setStreakNum(titleStreakNum);
+    if (titleStreakFrozen !== null)
+      setIsFrozen(titleStreakFrozen);
+  }, [titleStreakNum, titleStreakFrozen]);
 
   return (
     <div className="title-streak-container">
       <h1 className='title' translate="no" title="TürKingo">TürKingo</h1>
-      {streakTitle &&
-        <p id="streak">
-          <span
-            className={`fire-icon ${isFreezed ? 'fire-freezed' : ''}`}
-          >🔥</span> <span id="streak-num">{streakNum}</span>
+      {titleStreakNum !== null &&
+        <p id="streak" className={`fire-icon ${isFrozen ? "fire-frozen" : ""}`}>
+          <span>🔥</span>
+          <span id="streak-num">{streakNum}</span>
         </p>
       }
     </div>

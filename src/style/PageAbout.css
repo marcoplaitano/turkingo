@@ -2,11 +2,6 @@ article {
   margin-top: 2rem;
 }
 
-#fire-freezed {
-  filter: var(--fire-freezed-filter);
-}
-
-
 
 .menu-buttons-container button,
 .menu-buttons-container button {

@@ -2,15 +2,16 @@ import { createClient } from '@supabase/supabase-js'
 
 const SUPABASE_URL = "https://scclxzppjhmznnyvfsdv.supabase.co"; //import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_ANON_KEY = "sb_publishable_GVkXjWkNi-yZTN-FSzytXQ_9tXTcoyn"; // import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-export const DB_TABLE_NAME_DATA = "languageData"; // import.meta.env.VITE_DB_TABLE_NAME as string ?? "";
+export const DB_TABLE_USER_LANGUAGEDATA = "user_language_data";
+export const DB_TABLE_USER_PROFILE = "profiles";
 
 export const DB_CLIENT = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-export const MAX_STREAK_FREEZES = 3;
+export const MAX_STREAK_FREEZES = 10;
 
 export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
 
-export const NUM_EXERCISES_PER_LESSON = 10;
+export const NUM_EXERCISES_PER_LESSON = 2;
 
 export const BLANK_STR = "______";
 
@@ -115,76 +116,129 @@ export function levenshtein(a: string, b: string): number {
 // STREAK FUNCTIONS
 //////////////////////////////////////////////////
 
-export function updateStreak(): boolean {
-  if (getStreakDate() === TODAY_DATE)
+export async function getStreak(): Promise<number> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("streak")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+
+  return data.streak;
+}
+
+async function setStreak(num: number): Promise<void> {
+  const { error } = await DB_CLIENT
+    .from("profiles")
+    .update({ streak: num })
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id);
+  if (error)
+    throw error;
+}
+
+export async function updateStreak(): Promise<boolean> {
+  if (await getStreakDate() === TODAY_DATE)
     return false;
-  const streakNum = getStreak() + 1;
-  setStreak(streakNum);
-  setStreakDate(TODAY_DATE);
-  setStreakFreezed(false);
+  const streakNum = await getStreak() + 1;
+  await setStreak(streakNum);
+  await setStreakDate(TODAY_DATE);
+  await setStreakFrozen(false)
   return true;
 }
 
-function setStreak(num: number): void {
-  localStorage.setItem("streakNum", String(num));
+export async function getStreakDate(): Promise<string | null> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("streakLastDate")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+  return data.streakLastDate;
 }
 
-function setStreakDate(date: string): void {
-  localStorage.setItem("streakLastDate", date);
+async function setStreakDate(date: string | null): Promise<void> {
+  const { error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .update({ streakLastDate: date })
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id);
+  if (error)
+    throw error;
 }
 
-export function getStreak(): number {
-  return parseInt(localStorage.getItem("streakNum") ?? "0") || 0;
+export async function getNumFreezes(): Promise<number> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("streakFreezes")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+  return data.streakFreezes;
 }
 
-export function getStreakDate(): string | null {
-  return localStorage.getItem("streakLastDate");
+async function setNumFreezes(num: number): Promise<void> {
+  const { error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .update({ streakFreezes: num })
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id);
+  if (error)
+    throw error;
 }
 
-function resetStreak(): void {
-  setStreak(0);
-  localStorage.removeItem("streakLastDate");
-  setStreakFreezed(false);
-  localStorage.removeItem("freezeDate");
-  setNumFreezes(0);
-}
-
-export function getNumFreezes(): number {
-  return parseInt(localStorage.getItem("streakFreezes") ?? "0") || 0;
-}
-
-function setNumFreezes(num: number) {
-  localStorage.setItem("streakFreezes", String(num));
-}
-
-export function increaseStreakFreezes(delta: number = 1): void {
-  const curr = getNumFreezes();
+export async function increaseStreakFreezes(delta: number = 1): Promise<void> {
+  const curr = await getNumFreezes();
+  // Limit to upper bound.
   if (curr + delta <= MAX_STREAK_FREEZES)
-    localStorage.setItem("streakFreezes", String(curr + delta));
+    await setNumFreezes(curr + delta);
 }
 
-function decreaseStreakFreezes(delta: number = 1): void {
-  const curr = getNumFreezes();
-  if (curr - delta > 0)
-    localStorage.setItem("streakFreezes", String(curr - delta));
-  else
-    localStorage.setItem("streakFreezes", "0");
+async function decreaseStreakFreezes(delta: number = 1): Promise<void> {
+  const curr = await getNumFreezes();
+  // Lower bound is 0.
+  await setNumFreezes(Math.max(0, curr - delta));
 }
 
-export function isStreakFreezed(): boolean {
-  return localStorage.getItem("freezed") === "true";
+export async function isStreakFrozen(): Promise<boolean> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("is_frozen")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+  return data.is_frozen;
 }
 
-function getFreezeDate(): string | null {
-  return localStorage.getItem("freezeDate");
+async function getFreezeDate(): Promise<string | null> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("freezeDate")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+  return data.freezeDate;
 }
 
-function setFreezeDate(date: string) {
-  localStorage.setItem("freezeDate", date);
+async function setFreezeDate(date: string | null): Promise<void> {
+  const { error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .update({ freezeDate: date })
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id);
+  if (error)
+    throw error;
 }
 
-function setStreakFreezed(freezed: boolean): void {
-  localStorage.setItem("freezed", String(freezed));
+async function setStreakFrozen(freezed: boolean): Promise<void> {
+  const { error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .update({ is_frozen: freezed })
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id);
+  if (error)
+    throw error;
+
   const streakDiv = document.getElementById("streak");
   if (!streakDiv)
     return;
@@ -195,19 +249,31 @@ function setStreakFreezed(freezed: boolean): void {
 }
 
 function useStreakFreeze(howMany: number = 1): void {
-  setStreakFreezed(true);
+  setStreakFrozen(true);
   setFreezeDate(TODAY_DATE);
   decreaseStreakFreezes(howMany);
 }
 
-export function initStreak(): boolean {
-  const lastStreakDate = getStreakDate();
-  const lastFreezeDate = getFreezeDate();
+async function resetStreak(): Promise<void> {
+  await setStreak(0);
+  await setStreakDate(null);
+  await setStreakFrozen(false);
+  await setFreezeDate(null);
+  await setNumFreezes(0);
+}
+
+export interface StreakState {
+  streakNum: number;
+  isFrozen: boolean;
+}
+export async function initStreak(): Promise<StreakState> {
+  const lastStreakDate = await getStreakDate();
+  const lastFreezeDate = await getFreezeDate();
 
   // Never completed a lesson until now so there's no streak.
   if (lastStreakDate === null) {
     resetStreak();
-    return isStreakFreezed();
+    return { streakNum: 0, isFrozen: false };
   }
 
   // Get yesterday date
@@ -223,13 +289,16 @@ export function initStreak(): boolean {
     // If I have enough freezes left, i use them and freeze.
     // I use one less freeze because today a streak freeze hasn't been used yet.
     const numFreezesNeeded = numDaysPassed - 1;
-    if (numFreezesNeeded > 0 && numFreezesNeeded <= getNumFreezes())
+    const numFreezesAvailable = await getNumFreezes();
+    if (numFreezesNeeded > 0 && numFreezesNeeded <= numFreezesAvailable)
       useStreakFreeze(numFreezesNeeded);
     else
       resetStreak();
   }
 
-  return isStreakFreezed();
+  const streakNum = await getStreak();
+  const isFrozen = await isStreakFrozen();
+  return { streakNum, isFrozen };
 }
 
 function daysBetween(dateA: string, dateB: string) {

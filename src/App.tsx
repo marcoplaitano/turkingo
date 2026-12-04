@@ -1,6 +1,6 @@
 import Navbar from './Elements/Navbar.tsx';
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { DB_CLIENT, DB_TABLE_NAME_DATA, getStreak, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
+import { DB_CLIENT, DB_TABLE_USER_LANGUAGEDATA, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
 import Loader from './Elements/Loader.tsx';
 import ErrorComponent from './Elements/ErrorComponent.tsx';
 import { useToast } from "./context/Toast.tsx";
@@ -13,7 +13,8 @@ const PageAbout = lazy(() => import("./Pages/PageAbout.tsx"));
 export default function App() {
   const toast = useToast();
   const { currentPage } = usePage();
-  const [streakTitle, setStreakTitle] = useState<number>(getStreak());
+  const [titleStreakNum, setTitleStreakNum] = useState<number | null>(null);
+  const [titleStreakFrozen, setTitleStreakFrozen] = useState<boolean | null>(null);
   const [data, setData] = useState<LanguageItemData[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -24,7 +25,14 @@ export default function App() {
     setLoading(true);
     setLoadError(null);
     try {
-      const res = await DB_CLIENT.from(DB_TABLE_NAME_DATA).select("*", { count: "exact" }).order("id", { ascending: true });
+      // Load streak state from database.
+      const { streakNum, isFrozen } = await initStreak();
+      if (isFrozen)
+        toast("Your streak is frozen!", "streak");
+      setTitleStreakNum(streakNum);
+      setTitleStreakFrozen(isFrozen);
+      // Load language data from database.
+      const res = await DB_CLIENT.from(DB_TABLE_USER_LANGUAGEDATA).select("*", { count: "exact" }).order("id", { ascending: true });
       if (res.status !== 200)
         throw new Error(res.error?.message ?? "DB error");
       setData((res.data as RawItem[]).map((r) => new LanguageItemData(r)));
@@ -37,24 +45,16 @@ export default function App() {
 
   useEffect(() => { loadData(); }, [loadData]);
 
-  // Init streak count.
-  useEffect(() => {
-    const wasFreezed = initStreak();
-    if (wasFreezed)
-      toast("Your streak is frozen!", "streak");
-    setStreakTitle(getStreak());
-  }, []);
-
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
     <>
-      <Navbar streakTitle={streakTitle} />
+      <Navbar titleStreakNum={titleStreakNum} titleStreakFrozen={titleStreakFrozen} />
       <Suspense fallback={<main></main>}>
         <>
           {!loadError && !loading &&
             <div style={{ display: currentPage === 'Exercise' ? 'contents' : 'none' }}>
-              <PageExercise setStreakTitle={setStreakTitle} data={data} />
+              <PageExercise setTitleStreakNum={setTitleStreakNum} setTitleStreakFrozen={setTitleStreakFrozen} data={data} />
             </div>
           }
 

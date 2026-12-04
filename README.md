@@ -35,8 +35,6 @@ I also add more examples with a form in the *Data* page.
 
 ### Functionality
 
-+ Personal database for each user
-+ Save streak on database
 + When showing message "account created, cheeck mail" hide every other form element.
 + When creating account, check if an account already exists with that email
 + Sign in with apple/google/...

@@ -28,11 +28,6 @@ h1.title {
   color: var(--color-red);
 }
 
-.freezed {
-  filter: var(--fire-freezed-filter);
-}
-
-
 
 
 
@@ -59,8 +54,10 @@ h1.title {
 .navbar-item {
   padding: 0.5rem 0.85rem;
   border-radius: 8px;
-  white-space: nowrap; /* Keeps items on one line on small phones */
-  min-height: 38px; /* Ensures a comfortable touch-target size */
+  white-space: nowrap;
+  /* Keeps items on one line on small phones */
+  min-height: 38px;
+  /* Ensures a comfortable touch-target size */
   display: inline-flex;
   align-items: center;
 }

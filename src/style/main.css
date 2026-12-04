@@ -32,7 +32,7 @@
   --color-toast-error-border: var(--color-red);
   --color-toast-error-icon: var(--color-red);
   --border-radius: 8px;
-  --fire-freezed-filter: hue-rotate(185deg) saturate(1.5);
+  --fire-frozen-filter: hue-rotate(185deg) saturate(1.5);
   --color-progress-correct: var(--color-green);
   --color-progress-failed: var(--color-red);
   --color-progress-skipped: #CBD5E1;
@@ -169,6 +169,10 @@ hr {
   background-color: var(--color-border);
   margin: 24px auto;
   width: 80%;
+}
+
+.fire-frozen {
+  filter: var(--fire-frozen-filter);
 }
 
 

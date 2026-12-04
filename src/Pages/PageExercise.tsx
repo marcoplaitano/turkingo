@@ -1,7 +1,7 @@
 import '../style/PageExercise.css'
 
 import { useState, useEffect } from "react";
-import { getStreak, increaseStreakFreezes, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
+import { getStreak, increaseStreakFreezes, isStreakFrozen, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
 import { ExerciseResult } from "../globals.tsx";
 import { useToast } from "../context/Toast.tsx";
 
@@ -19,11 +19,12 @@ import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 
 interface PropsPageExercise {
-  setStreakTitle: (streakNum: number) => void;
+  setTitleStreakNum: (streakNum: number) => void;
+  setTitleStreakFrozen: (frozen: boolean) => void;
   data: LanguageItemData[];
 }
 
-export default function PageExercise({ setStreakTitle, data }: PropsPageExercise) {
+export default function PageExercise({ setTitleStreakNum, setTitleStreakFrozen, data }: PropsPageExercise) {
   const toast = useToast();
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
@@ -45,7 +46,7 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
     () => (data.length > 0 ? createRandomExercise(data) : null)
   );
 
-  function nextExercise() {
+  async function nextExercise() {
     setSkipped(false);
     setProgress(result);
     setResult(null);
@@ -67,18 +68,10 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
       // Lesson still going on.
       if (exerciseNum + 1 < NUM_EXERCISES_PER_LESSON) {
         setSaved(createRandomExercise(data));
+        return;
       }
-      // Lesson ended without mistakes.
+      // Lesson ended without mistakes. Go to next one.
       else if (failedNow.length === 0) {
-        // Handle streak number.
-        if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
-          const updated = updateStreak();
-          if (updated) {
-            const newStreakNum = getStreak();
-            setStreakTitle(newStreakNum);
-            toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
-          }
-        }
         setLessonEnded(true);
       }
       // Lesson ended with some mistakes.
@@ -87,9 +80,20 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
         if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
           increaseStreakFreezes();
         }
-        // Start the review: show the first failed one, queue the rest.
+        // Start the mistake review: show the first failed one, queue the rest.
         setSaved(failedNow[0]);
         setReviewQueue(failedNow.slice(1));
+      }
+      // Lesson ended: handle streak number.
+      if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
+        const updated = await updateStreak();
+        if (updated) {
+          const newStreakNum = await getStreak();
+          const isFrozen = await isStreakFrozen();
+          setTitleStreakNum(newStreakNum);
+          setTitleStreakFrozen(isFrozen);
+          toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
+        }
       }
     }
     // Mistakes review phase.

@@ -3,12 +3,26 @@ import '../style/PageAbout.css'
 import { getStreak, getNumFreezes, MAX_STREAK_FREEZES } from "../globals";
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/Toast';
+import { useCallback, useEffect, useState } from 'react';
 
 export default function PageAbout() {
-  const streak = getStreak();
-  const numFreezes = getNumFreezes();
   const { signOut } = useAuth();
   const toast = useToast();
+  const [streakNum, setStreakNum] = useState(0);
+  const [numFreezes, setNumFreezes] = useState(0);
+
+  // ── Data loading ──────────────────────────────────────────────────────────
+
+  const loadData = useCallback(async () => {
+    try {
+      setStreakNum(await getStreak());
+      setNumFreezes(await getNumFreezes());
+    } catch (err) {
+      console.log(String(err));
+    }
+  }, []);
+
+  useEffect(() => { loadData(); }, []);
 
   const handleResetStreak = async () => {
     try {
@@ -52,7 +66,7 @@ export default function PageAbout() {
             For every lesson with 70% or more accuracy, you earn a streak freeze.
           </p>
           <p>
-            Right now, your streak is 🔥{streak} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
+            Right now, your streak is 🔥{streakNum} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
           </p>
 
           <h2>Input data</h2>
