@@ -1,12 +1,13 @@
 import '../style/PageAuth.css'
 
 import type { FormEvent } from "react";
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useAuth } from "../context/AuthContext"
 import App from "../App"
 import Title from "../Elements/Title";
 import { usePage } from '../context/PageContext';
 import { useToast } from '../context/Toast';
+import { DB_CLIENT } from '../globals';
 
 export function AuthForm() {
   const toast = useToast();
@@ -27,6 +28,16 @@ export function AuthForm() {
 
   const { signUp, signIn } = useAuth();
 
+  async function isUsernameAvailable(username: string): Promise<boolean> {
+    const { data, error } = await DB_CLIENT.rpc(
+      "is_username_available",
+      { p_username: username }
+    );
+    if (error)
+      throw error;
+    return data;
+  }
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
@@ -45,13 +56,18 @@ export function AuthForm() {
     try {
       // SIGN UP
       if (isRegister) {
-        const { data, error } = await signUp(email, password, username);
+        const available = await isUsernameAvailable(username.trim());
+        if (!available) {
+          toast("Username already taken", "error");
+          return;
+        }
+        const { data, error } = await signUp(email, password, username.trim());
         if (error) {
           console.log("SIGNUP ERROR:", error);
           throw error;
         }
         if (data.user && data.user.identities?.length === 0) {
-          toast("Account already exists.", "error");
+          toast("Email already registered! Sign in.", "error");
           return;
         }
         if (!data.session)
@@ -105,11 +121,17 @@ export function AuthForm() {
               <div className="form-group">
                 <input
                   id="input-username"
+                  name="username"
                   type="text"
                   placeholder="Choose username"
                   value={username}
-                  onChange={(e) => setUsername(e.target.value)}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase())}
                   minLength={3}
+                  maxLength={20}
+                  pattern="[a-zA-Z0-9_]+"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   required
                   disabled={loading}
                 />
@@ -119,6 +141,7 @@ export function AuthForm() {
             <div className="form-group">
               <input
                 id="input-email"
+                name="email"
                 type="email"
                 placeholder="Email"
                 value={email}
@@ -132,12 +155,15 @@ export function AuthForm() {
             <div className="form-group">
               <input
                 id="input-password"
+                name="password"
                 type="password"
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete={isRegister ? "new-password" : "current-password"}
                 minLength={8}
+                maxLength={20}
+                spellCheck={false}
                 required
                 disabled={loading}
               />
@@ -147,12 +173,15 @@ export function AuthForm() {
               <div className="form-group">
                 <input
                   id="input-passwordConfirm"
+                  name="passwordConfirm"
                   type="password"
                   placeholder="Confirm password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   autoComplete="new-password"
                   minLength={8}
+                  maxLength={20}
+                  spellCheck={false}
                   required
                   disabled={loading}
                 />
