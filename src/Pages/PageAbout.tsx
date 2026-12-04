@@ -1,6 +1,6 @@
 import '../style/PageAbout.css'
 
-import { getStreak, getNumFreezes, MAX_STREAK_FREEZES, resetStreak, type ThemeType } from "../globals";
+import { getStreak, getNumFreezes, MAX_STREAK_FREEZES, resetStreak, type ThemeType, getUsername } from "../globals";
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/Toast';
 import { useCallback, useEffect, useState } from 'react';
@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 export default function PageAbout() {
   const { signOut } = useAuth();
   const toast = useToast();
+  const [username, setUsername] = useState("");
   const [streakNum, setStreakNum] = useState(0);
   const [numFreezes, setNumFreezes] = useState(0);
   const [theme, setTheme] = useState<ThemeType>("auto");
@@ -19,8 +20,9 @@ export default function PageAbout() {
       setTheme(currTheme as ThemeType);
       setStreakNum(await getStreak());
       setNumFreezes(await getNumFreezes());
+      setUsername(await getUsername());
     } catch (err) {
-      console.log(String(err));
+      console.log("error", String(err));
     }
   }, []);
 
@@ -92,10 +94,7 @@ export default function PageAbout() {
     <>
       <main>
         <article>
-          <p>A no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
-          <p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
-
-          <h2>Streak</h2>
+          {username && <p>Hi, {username}!</p>}
           <p>
             Complete at least one lesson per day to increase your streak.<br />
             For every lesson with 70% or more accuracy, you earn a streak freeze.
@@ -103,13 +102,6 @@ export default function PageAbout() {
           <p>
             Right now, your streak is 🔥{streakNum} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
           </p>
-
-          <h2>Input data</h2>
-          <p>Asked a LLM model to give some examples that I then collected in a SQL database.<br />
-            Slowly, I also add more items in the Data page.</p>
-
-          <h2>Author</h2>
-          <p>Marco Plaitano</p>
 
           <hr />
           <h2>Settings</h2>
@@ -141,6 +133,11 @@ export default function PageAbout() {
               Sign out
             </button>
           </div>
+
+          <hr />
+          <h2>Author</h2>
+          <p>Marco Plaitano</p>
+
         </article>
       </main >
     </>

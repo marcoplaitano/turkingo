@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = "https://scclxzppjhmznnyvfsdv.supabase.co"; //import.meta.env.VITE_SUPABASE_URL as string;
-const SUPABASE_ANON_KEY = "sb_publishable_GVkXjWkNi-yZTN-FSzytXQ_9tXTcoyn"; // import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const SUPABASE_URL = "https://scclxzppjhmznnyvfsdv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_GVkXjWkNi-yZTN-FSzytXQ_9tXTcoyn";
 export const DB_TABLE_USER_LANGUAGEDATA = "user_language_data";
 export const DB_TABLE_USER_PROFILE = "profiles";
 
@@ -40,8 +40,8 @@ export const ExerciseResultID = {
 
 export interface RawItem {
   id: number;
-  "l-EN": string;
-  "l-TR": string;
+  en: string;
+  tr: string;
   type: ItemType;
 }
 
@@ -52,8 +52,8 @@ export class LanguageItemData {
   }
   getId(): number { return this.raw.id; }
   getType(): ItemType { return this.raw.type; }
-  getLanguageEN(): string { return this.raw["l-EN"]; }
-  getLanguageTR(): string { return this.raw["l-TR"]; }
+  getLanguageEN(): string { return this.raw.en; }
+  getLanguageTR(): string { return this.raw.tr }
   getTranslation(str: string): string { return str === this.getLanguageEN() ? this.getLanguageTR() : this.getLanguageEN(); }
 }
 
@@ -116,6 +116,18 @@ export function levenshtein(a: string, b: string): number {
 //////////////////////////////////////////////////
 // STREAK FUNCTIONS
 //////////////////////////////////////////////////
+
+export async function getUsername(): Promise<string> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("username")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+
+  return data.username;
+}
 
 export async function getStreak(): Promise<number> {
   const { data, error } = await DB_CLIENT

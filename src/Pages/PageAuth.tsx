@@ -18,6 +18,7 @@ export function AuthForm() {
 
   // Form text input fields.
   const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -42,17 +43,27 @@ export function AuthForm() {
     setLoading(true);
 
     try {
+      // SIGN UP
       if (isRegister) {
-        const { data, error } = await signUp(email, password);
-        if (error)
+        const { data, error } = await signUp(email, password, username);
+        if (error) {
+          console.log("SIGNUP ERROR:", error);
           throw error;
+        }
+        if (data.user && data.user.identities?.length === 0) {
+          toast("Account already exists.", "error");
+          return;
+        }
         if (!data.session)
           setRegistrationDone(true);
       }
+      // SIGN IN
       else {
         const { error } = await signIn(email, password);
-        if (error)
+        if (error) {
+          console.log("SIGNIN ERROR:", error);
           throw error;
+        }
       }
     } catch (err: unknown) {
       if (err instanceof Error)
@@ -83,9 +94,28 @@ export function AuthForm() {
         <Title titleStreakNum={null} titleStreakFrozen={null}></Title>
       </header>
       <div className="auth-container">
+
+        <p>A no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
+
         <div className="auth-card">
 
           <form onSubmit={handleSubmit}>
+
+            {isRegister && (
+              <div className="form-group">
+                <input
+                  id="input-username"
+                  type="text"
+                  placeholder="Choose username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  minLength={3}
+                  required
+                  disabled={loading}
+                />
+              </div>
+            )}
+
             <div className="form-group">
               <input
                 id="input-email"
@@ -130,7 +160,7 @@ export function AuthForm() {
             )}
 
             <button type="submit" className="auth-submit" disabled={loading}>
-              {loading ? "Please wait..." : isRegister ? "Register" : "Sign in"}
+              {loading ? "Please wait..." : isRegister ? "Sign up" : "Sign in"}
             </button>
           </form>
 
@@ -139,6 +169,7 @@ export function AuthForm() {
             <p>{isRegister ? "Already have an account? " : "First time? "}
               <a onClick={() => {
                 setIsRegister(!isRegister);
+                setUsername("");
                 setEmail("");
                 setPassword("");
                 setConfirmPassword("");
@@ -146,8 +177,8 @@ export function AuthForm() {
                 aria-disabled={loading}
                 className={loading && "disabled" || ""}
               >
-                {isRegister ? "Sign in" : "Register"}
-              </a>.
+                {isRegister ? "Sign in" : "Sign up"}
+              </a>
             </p>
           </div>
 
@@ -160,7 +191,7 @@ export function AuthForm() {
                   className={loading && "disabled" || ""}
                 >
                   Reset it
-                </a>.
+                </a>
               </p>
             </div>
           )}

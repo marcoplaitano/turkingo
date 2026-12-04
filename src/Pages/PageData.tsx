@@ -164,7 +164,7 @@ export default function PageData({ data, setData }: PropsPageData) {
     }
 
     const id = (data.at(-1)?.getId() ?? 0) + 1;
-    const item: RawItem = { id, "l-EN": en, "l-TR": tr, "type": itemType };
+    const item: RawItem = { id, "en": en, "tr": tr, "type": itemType };
     const res = await DB_CLIENT.from(DB_TABLE_USER_LANGUAGEDATA).insert(item);
     if (res.status !== 201) {
       toast("Failed to add item!", "error");

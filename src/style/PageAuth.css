@@ -1,5 +1,8 @@
 .auth-container {
   margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
 }
 
 .auth-container button,
@@ -30,6 +33,11 @@ form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.auth-container a {
+  cursor: pointer;
+  text-decoration: underline;
 }
 
 .auth-container a.disabled {

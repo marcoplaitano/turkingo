@@ -29,6 +29,10 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
++ Better sign in page, welcome screen, welcome text
+
++ Button to change password in settings
+
 + Change color and shadow of:
     - action buttons
     - red action buttons (sign out)
