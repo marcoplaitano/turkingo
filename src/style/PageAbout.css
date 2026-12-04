@@ -2,6 +2,13 @@ article {
   margin-top: 2rem;
 }
 
+.menu-buttons-container {
+  width: 100%;
+  margin: 2rem 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
 
 .menu-buttons-container button,
 .menu-buttons-container button {

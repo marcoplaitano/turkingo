@@ -7,11 +7,11 @@ export const DB_TABLE_USER_PROFILE = "profiles";
 
 export const DB_CLIENT = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-export const MAX_STREAK_FREEZES = 10;
+export const MAX_STREAK_FREEZES = 3;
 
 export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
 
-export const NUM_EXERCISES_PER_LESSON = 2;
+export const NUM_EXERCISES_PER_LESSON = 10;
 
 export const BLANK_STR = "______";
 
@@ -23,6 +23,7 @@ export const BLANK_STR = "______";
 export type Page = "Exercise" | "Data" | "About";
 
 export type ItemType = "word" | "phrase" | "sentence";
+export type ThemeType = "light" | "dark" | "auto";
 
 export const ExerciseResult = {
   CORRECT: "correct",
@@ -254,7 +255,7 @@ function useStreakFreeze(howMany: number = 1): void {
   decreaseStreakFreezes(howMany);
 }
 
-async function resetStreak(): Promise<void> {
+export async function resetStreak(): Promise<void> {
   await setStreak(0);
   await setStreakDate(null);
   await setStreakFrozen(false);

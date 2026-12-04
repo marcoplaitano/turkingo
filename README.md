@@ -13,6 +13,8 @@ The website is available at https://turkingo.netlify.app
 + Skip button
 + Daily streak counter
 + Streak Freeze
++ Email authentication
++ SQL Database to save progress and language data
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -27,17 +29,16 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
++ Change color and shadow of:
+    - action buttons
+    - red action buttons (sign out)
+    - radio buttons
+
 + Sounds and vibrations on:
     - button presses
     - exercise result
     - toast
     - lesson ended
-
-### Functionality
-
-+ When showing message "account created, cheeck mail" hide every other form element.
-+ When creating account, check if an account already exists with that email
-+ Sign in with apple/google/...
 
 ### Exercises
 
