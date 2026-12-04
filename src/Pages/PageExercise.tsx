@@ -1,6 +1,6 @@
 import '../style/PageExercise.css'
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { getStreak, increaseStreakFreezes, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
 import { ExerciseResult } from "../globals.tsx";
 import { useToast } from "../Elements/Toast.tsx";
@@ -16,6 +16,7 @@ import ButtonSkip from '../Elements/ButtonSkip.tsx';
 import ProgressBar from '../Elements/ProgressBar.tsx';
 import EndOfLesson from '../Elements/EndOfLesson.tsx';
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
+import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 
 interface PropsPageExercise {
   setStreakTitle: (streakNum: number) => void;
@@ -32,20 +33,12 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
   const [numExercisesCorrect, setNumExercisesCorrect] = useState<number>(0);
   const [numExercisesSkipped, setNumExercisesSkipped] = useState<number>(0);
   const [lessonEnded, setLessonEnded] = useState<boolean>(false);
+  const [exercisesFailed, _] = useState<SavedExercise[]>([]);
 
-  // ── Exercise selection ───────────────────────────────────────────────────
-  const exercises = [
-    ExerciseTranslation,
-    ExerciseMatchPairs,
-    ExerciseMatchTranslation,
-    ExerciseFillBlanks,
-    ExerciseReorderSentence
-  ];
-
-  // Pick once when the component mounts, re-pick when exerciseNum changes
-  const ExerciseComponent = useMemo(() => {
-    return exercises[Math.floor(Math.random() * exercises.length)];
-  }, [exerciseNum]);
+  // One saved exercise of any type; created lazily, once
+  const [saved, setSaved] = useState<SavedExercise | null>(
+    () => (data.length > 0 ? createRandomExercise(data) : null)
+  );
 
   useEffect(() => {
     if (exerciseNum === NUM_EXERCISES_PER_LESSON) {
@@ -86,6 +79,9 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
     setExerciseNum((k) => k + 1);
     if (result === ExerciseResult.CORRECT)
       setNumExercisesCorrect((k) => k + 1);
+    else if (result === ExerciseResult.FAILED && saved)
+      exercisesFailed.push(saved);
+    setSaved(createRandomExercise(data));
   }
 
   if (data.length === 0) {
@@ -104,14 +100,24 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
     );
   }
 
+  // Common input data for every type of exercise.
+  const common = { onCheck: setResult, setInfo: setExerciseInfo, skipped };
+
+  function renderExercise(s: SavedExercise) {
+    switch (s.type) {
+      case "translation": return <ExerciseTranslation key={exerciseNum} exerciseConf={s.data} {...common} />;
+      case "matchPairs": return <ExerciseMatchPairs key={exerciseNum} exerciseConf={s.data} {...common} />;
+      case "matchTranslation": return <ExerciseMatchTranslation key={exerciseNum} exerciseConf={s.data} {...common} />;
+      case "fillBlanks": return <ExerciseFillBlanks key={exerciseNum} exerciseConf={s.data} {...common} />;
+      case "reorderSentence": return <ExerciseReorderSentence key={exerciseNum} exerciseConf={s.data} {...common} />;
+    }
+  }
+
   return (
     <>
       <main>
         <div className="app">
-          {data && data.length > 0 && (
-            <ExerciseComponent key={exerciseNum} inputData={data} onCheck={setResult} setInfo={setExerciseInfo} skipped={skipped} />
-          )
-          }
+          {data && data.length > 0 && saved && renderExercise(saved)}
           {result !== null && <ButtonNext status={result} onNext={nextExercise} />}
         </div>
       </main>

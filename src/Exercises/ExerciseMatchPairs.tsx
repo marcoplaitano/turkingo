@@ -1,10 +1,11 @@
 import '../style/Exercise.css'
 
-import { useState, useEffect, useRef } from "react";
-import { LanguageItemData, shuffle, ExerciseResult } from '../globals';
+import { useState, useEffect } from "react";
+import { ExerciseResult } from '../globals';
+import type { ExerciseConf_MatchPairs } from './exercises';
 
 interface PropsExerciseMatchPairs {
-  inputData: LanguageItemData[];
+  exerciseConf: ExerciseConf_MatchPairs;
   onCheck: (result: ExerciseResult) => void;
   setInfo: (info: string) => void;
   skipped: boolean;
@@ -14,37 +15,18 @@ type Side = "left" | "right";
 
 interface Selection { word: string; side: Side }
 
-export default function MatchPairsExercise({ inputData, onCheck, setInfo, skipped }: PropsExerciseMatchPairs) {
+export default function MatchPairsExercise({ exerciseConf, onCheck, setInfo, skipped }: PropsExerciseMatchPairs) {
   useEffect(() => {
     setInfo("Match the pairs");
   }, [setInfo]);
 
-  const exerciseRef = useRef<{
-    sample: LanguageItemData[];
-    leftWords: string[];
-    rightWords: string[];
-    correct: Record<string, string>;
-  } | null>(null);
-
   // Disable input and buttons if skipped
   useEffect(() => {
-    if (!exerciseRef.current)
-      return;
     const buttons = document.querySelectorAll(".btn-match") as NodeListOf<HTMLButtonElement>;
     buttons.forEach((btn) => {
       btn.disabled = skipped;
     });
   }, [skipped]);
-
-  if (!exerciseRef.current) {
-    const s = shuffle([...inputData]).filter((i) => i.getType() !== "sentence").slice(0, 4);
-    const leftWords = s.map((i) => i.getLanguageTR());
-    const rightWords = shuffle(s.map((i) => i.getLanguageEN()));
-    const correct: Record<string, string> = {};
-    s.forEach((i) => { correct[i.getLanguageTR()] = i.getLanguageEN(); });
-    exerciseRef.current = { sample: s, leftWords, rightWords, correct };
-  }
-  const { leftWords, rightWords, correct } = exerciseRef.current;
 
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Selection | null>(null);
@@ -77,7 +59,7 @@ export default function MatchPairsExercise({ inputData, onCheck, setInfo, skippe
     let correctCount = 0;
 
     for (const [l, r] of Object.entries(newPairs)) {
-      const isCorrect = correct[l] === r;
+      const isCorrect = exerciseConf.correct[l] === r;
       if (isCorrect) {
         newCorrect.add(l);
         newCorrect.add(r);
@@ -94,7 +76,7 @@ export default function MatchPairsExercise({ inputData, onCheck, setInfo, skippe
     setWrongSet(newWrong);
     setDisabled(newDisabled);
 
-    if (correctCount === leftWords.length) {
+    if (correctCount === exerciseConf.leftWords.length) {
       setDone(true);
       onCheck(ExerciseResult.CORRECT);
     }
@@ -114,7 +96,7 @@ export default function MatchPairsExercise({ inputData, onCheck, setInfo, skippe
       <div className="exercise-answers">
         <div className='pairs-grid'>
           <div className="match-col">
-            {leftWords.map((word: string) => (
+            {exerciseConf.leftWords.map((word: string) => (
               <button
                 key={word}
                 className={btnClass(word, "left")}
@@ -126,7 +108,7 @@ export default function MatchPairsExercise({ inputData, onCheck, setInfo, skippe
             ))}
           </div>
           <div className="match-col">
-            {rightWords.map((word: string) => (
+            {exerciseConf.rightWords.map((word: string) => (
               <button
                 key={word}
                 className={btnClass(word, "right")}

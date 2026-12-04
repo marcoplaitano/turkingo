@@ -1,14 +1,16 @@
 import { useState, useRef, useEffect } from "react";
-import { LanguageItemData, randomItem, normalizeTurkish, levenshtein, ExerciseResult } from "../globals";
+import { normalizeTurkish, levenshtein, ExerciseResult } from "../globals";
+import type { ExerciseConf_Translation } from "./exercises";
+
 
 interface PropsExerciseTranslation {
-  inputData: LanguageItemData[];
+  exerciseConf: ExerciseConf_Translation;
   onCheck: (result: ExerciseResult) => void;
   setInfo: (info: string) => void;
   skipped: boolean;
 }
 
-export default function ExerciseTranslation({ inputData, onCheck, setInfo, skipped }: PropsExerciseTranslation) {
+export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, skipped }: PropsExerciseTranslation) {
   useEffect(() => {
     setInfo("Translate the phrase");
   }, [setInfo]);
@@ -17,21 +19,6 @@ export default function ExerciseTranslation({ inputData, onCheck, setInfo, skipp
   const [correct, setCorrect] = useState(false);
   const [userInput, setUserInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const exerciseRef = useRef<{
-    question: string;
-    answer: string;
-    toTurkish: boolean;
-  } | null>(null);
-
-  if (!exerciseRef.current) {
-    const data = randomItem(inputData);
-    const toTurkish = Math.random() > 0.5;
-    const question = toTurkish ? data.getLanguageEN() : data.getLanguageTR();
-    const answer = data.getTranslation(question).trim().toLowerCase();
-    exerciseRef.current = { question, answer, toTurkish };
-  }
-  const { question, answer, toTurkish } = exerciseRef.current;
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -47,7 +34,7 @@ export default function ExerciseTranslation({ inputData, onCheck, setInfo, skipp
     if (userInput.trim() === "" || checked)
       return;
     const norm = normalizeTurkish(userInput.trim().toLowerCase());
-    const normAns = normalizeTurkish(answer);
+    const normAns = normalizeTurkish(exerciseConf.answer);
     const dist = levenshtein(norm, normAns);
     const isCorrect = dist === 0;
     const hasMinorTypo = dist > 0 && dist <= 1;
@@ -60,22 +47,22 @@ export default function ExerciseTranslation({ inputData, onCheck, setInfo, skipp
     <>
       <div className="exercise-container">
         <h2 className="exercise-title">Translate</h2>
-        <p className="exercise-question">{question}</p>
+        <p className="exercise-question">{exerciseConf.question}</p>
         <div className="exercise-answers">
 
           {((checked && !correct) || skipped)
             && (
               <p className="exercise-feedback">
-                {answer}
+                {exerciseConf.answer}
               </p>
             )
             || (
               <input
                 type="text"
                 ref={inputRef}
-                className={`translation-input ${checked ? (normalizeTurkish(userInput.trim().toLowerCase()) === normalizeTurkish(answer) || levenshtein(normalizeTurkish(userInput.trim().toLowerCase()), normalizeTurkish(answer)) === 1 ? "input-correct" : "input-wrong") : ""}`}
+                className={`translation-input ${checked ? (normalizeTurkish(userInput.trim().toLowerCase()) === normalizeTurkish(exerciseConf.answer) || levenshtein(normalizeTurkish(userInput.trim().toLowerCase()), normalizeTurkish(exerciseConf.answer)) === 1 ? "input-correct" : "input-wrong") : ""}`}
                 placeholder="Type..."
-                lang={toTurkish ? "tr" : "en"}
+                lang={exerciseConf.toTurkish ? "tr" : "en"}
                 value={userInput}
                 disabled={checked}
                 onChange={(e) => setUserInput(e.target.value)}

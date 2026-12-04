@@ -1,60 +1,28 @@
-import { useEffect, useMemo, useState } from "react";
-import { LanguageItemData, ExerciseResult, randomSentence, shuffle, BLANK_STR } from "../globals";
+import { useEffect, useState } from "react";
+import { ExerciseResult, BLANK_STR } from "../globals";
+import type { ExerciseConf_FillBlanks } from "./exercises";
 
 interface PropsExerciseFillBlanks {
-  inputData: LanguageItemData[];
+  exerciseConf: ExerciseConf_FillBlanks;
   onCheck: (result: ExerciseResult) => void;
   setInfo: (info: string) => void;
   skipped: boolean;
 }
 
-export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skipped }: PropsExerciseFillBlanks) {
+export default function ExerciseFillBlanks({ exerciseConf, onCheck, setInfo, skipped }: PropsExerciseFillBlanks) {
   useEffect(() => {
     setInfo("Fill in the blanks");
   }, [setInfo]);
 
-  const exercise = useMemo(() => {
-    const item = randomSentence(inputData);
-    const question = item.getLanguageEN();
-    const answer = item.getLanguageTR();
-    const words = answer.split(" ");
-    const maxBlanks = Math.max(1, Math.min(2, words.length - 1));
-    const numBlanks = Math.min(Math.floor(Math.random() * 2) + 1, maxBlanks);
-    const blankIndices: number[] = [];
-
-    while (blankIndices.length < numBlanks) {
-      const idx = Math.floor(Math.random() * words.length);
-      if (!blankIndices.includes(idx)) {
-        blankIndices.push(idx);
-      }
-    }
-    blankIndices.sort((a, b) => a - b);
-
-    const correctGuesses = blankIndices.map((index) => words[index]);
-    const wrongGuesses = shuffle(inputData)
-      .filter((item) => item.getType() === "word")
-      .filter((item) => item.getLanguageTR() !== answer)
-      .slice(0, 3)
-      .map((item) => item.getLanguageTR());
-
-    return {
-      question,
-      answer,
-      words,
-      blankIndices,
-      options: shuffle([...correctGuesses, ...wrongGuesses]),
-    };
-  }, [inputData]);
-
   const [displayWords, setDisplayWords] = useState<string[]>(
-    exercise.words.map((word, index) => (exercise.blankIndices.includes(index) ? BLANK_STR : word))
+    exerciseConf.words.map((word, index) => (exerciseConf.blankIndices.includes(index) ? BLANK_STR : word))
   );
   const [filledCount, setFilledCount] = useState(0);
   const [disabledWords, setDisabledWords] = useState<Set<string>>(new Set());
   const [checked, setChecked] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
 
-  const blanksRemaining = exercise.blankIndices.length - filledCount;
+  const blanksRemaining = exerciseConf.blankIndices.length - filledCount;
   const disabled = skipped || checked;
   const answerRevealed = (checked && isCorrect === false) || skipped;
 
@@ -74,7 +42,7 @@ export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skippe
   const handleDelete = () => {
     if (disabled || filledCount === 0) return;
 
-    const filledBlankIndex = exercise.blankIndices[filledCount - 1];
+    const filledBlankIndex = exerciseConf.blankIndices[filledCount - 1];
     const removedWord = displayWords[filledBlankIndex];
     const nextDisplayWords = [...displayWords];
     nextDisplayWords[filledBlankIndex] = BLANK_STR;
@@ -88,8 +56,8 @@ export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skippe
   };
 
   const handleCheck = () => {
-    if (disabled || filledCount !== exercise.blankIndices.length) return;
-    const result = displayWords.join(" ") === exercise.answer;
+    if (disabled || filledCount !== exerciseConf.blankIndices.length) return;
+    const result = displayWords.join(" ") === exerciseConf.answer;
     setChecked(true);
     setIsCorrect(result);
     onCheck(result ? ExerciseResult.CORRECT : ExerciseResult.FAILED);
@@ -98,11 +66,11 @@ export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skippe
   return (
     <div className="exercise-container">
       <h2 className="exercise-title">Fill in the blanks</h2>
-      <p className="exercise-question">{exercise.question}</p>
+      <p className="exercise-question">{exerciseConf.question}</p>
 
       {(answerRevealed)
         && (
-          <p className="exercise-feedback">{exercise.answer}</p>
+          <p className="exercise-feedback">{exerciseConf.answer}</p>
         )
         || (
           <p className="exercise-hint">
@@ -111,7 +79,7 @@ export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skippe
         )}
 
       <div className="exercise-answers flexed">
-        {exercise.options.map((option) => (
+        {exerciseConf.options.map((option) => (
           <button
             key={option}
             type="button"
@@ -135,7 +103,7 @@ export default function ExerciseFillBlanks({ inputData, onCheck, setInfo, skippe
         <button
           type="button"
           className="btn btn-check"
-          disabled={disabled || filledCount !== exercise.blankIndices.length}
+          disabled={disabled || filledCount !== exerciseConf.blankIndices.length}
           onClick={handleCheck}
         >
           Check

@@ -1,36 +1,22 @@
-import { useEffect, useMemo, useState } from "react";
-import { LanguageItemData, ExerciseResult, randomSentence, shuffle, BLANK_STR } from "../globals";
+import { useEffect, useState } from "react";
+import { ExerciseResult, BLANK_STR } from "../globals";
+import type { ExerciseConf_ReorderSentence } from "./exercises";
 
 interface PropsExerciseReorderSentence {
-  inputData: LanguageItemData[];
+  exerciseConf: ExerciseConf_ReorderSentence;
   onCheck: (result: ExerciseResult) => void;
   setInfo: (info: string) => void;
   skipped: boolean;
 }
 
 
-export default function ExerciseReorderSentence({ inputData, onCheck, setInfo, skipped }: PropsExerciseReorderSentence) {
+export default function ExerciseReorderSentence({ exerciseConf, onCheck, setInfo, skipped }: PropsExerciseReorderSentence) {
   useEffect(() => {
     setInfo("Reorder the sentence");
   }, [setInfo]);
 
-  const exercise = useMemo(() => {
-    const item = randomSentence(inputData);
-    const question = item.getLanguageEN();
-    const answer = item.getLanguageTR();
-    const words = answer.split(" ");
-    const shuffledWords = shuffle(words);
-
-    return {
-      question,
-      answer,
-      words,
-      shuffledWords,
-    };
-  }, [inputData]);
-
   const [blanks, setBlanks] = useState<string[]>(
-    Array(exercise.words.length).fill(BLANK_STR)
+    Array(exerciseConf.words.length).fill(BLANK_STR)
   );
   const [disabledWords, setDisabledWords] = useState<Set<string>>(new Set());
   const [checked, setChecked] = useState(false);
@@ -70,7 +56,7 @@ export default function ExerciseReorderSentence({ inputData, onCheck, setInfo, s
 
   const handleCheck = () => {
     if (disabled || filledCount !== blanks.length) return;
-    const result = blanks.join(" ") === exercise.answer;
+    const result = blanks.join(" ") === exerciseConf.answer;
     setChecked(true);
     setIsCorrect(result);
     onCheck(result ? ExerciseResult.CORRECT : ExerciseResult.FAILED);
@@ -79,18 +65,18 @@ export default function ExerciseReorderSentence({ inputData, onCheck, setInfo, s
   return (
     <div className="exercise-container">
       <h2 className="exercise-title">Reorder the sentence</h2>
-      <p className="exercise-question">{exercise.question}</p>
+      <p className="exercise-question">{exerciseConf.question}</p>
 
       {answerRevealed
         && (
-          <p className="exercise-feedback">{exercise.answer}</p>
+          <p className="exercise-feedback">{exerciseConf.answer}</p>
         )
         || (
           <p className="exercise-hint">{blanks.join(" ")}</p>
         )}
 
       <div className="exercise-answers flexed">
-        {exercise.shuffledWords.map((word, index) => (
+        {exerciseConf.shuffledWords.map((word, index) => (
           <button
             key={`${word}-${index}`}
             type="button"

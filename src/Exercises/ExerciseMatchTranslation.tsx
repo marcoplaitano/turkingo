@@ -1,36 +1,18 @@
-import { useEffect, useMemo, useState } from "react";
-import { LanguageItemData, ExerciseResult, randomItemNotSentence, shuffle } from "../globals";
+import { useEffect, useState } from "react";
+import { ExerciseResult } from "../globals";
+import type { ExerciseConf_MatchTranslation } from "./exercises";
 
 interface PropsExerciseMatchTranslation {
-  inputData: LanguageItemData[];
+  exerciseConf: ExerciseConf_MatchTranslation;
   onCheck: (result: ExerciseResult) => void;
   setInfo: (info: string) => void;
   skipped: boolean;
 }
 
-export default function ExerciseMatchTranslation({ inputData, onCheck, setInfo, skipped }: PropsExerciseMatchTranslation) {
+export default function ExerciseMatchTranslation({ exerciseConf, onCheck, setInfo, skipped }: PropsExerciseMatchTranslation) {
   useEffect(() => {
     setInfo("Match the translation");
   }, [setInfo]);
-
-  const exercise = useMemo(() => {
-    const item = randomItemNotSentence(inputData);
-    const toTurkish = Math.random() > 0.5;
-    const question = toTurkish ? item.getLanguageEN() : item.getLanguageTR();
-    const answer = item.getTranslation(question);
-    const wrongGuesses = shuffle(inputData)
-      .filter((i) => i.getType() !== "sentence")
-      .filter((i) => i !== item)
-      .slice(0, 3)
-      .map((i) => (toTurkish ? i.getLanguageTR() : i.getLanguageEN()));
-
-    return {
-      question,
-      answer,
-      toTurkish,
-      options: shuffle([answer, ...wrongGuesses]),
-    };
-  }, [inputData]);
 
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
@@ -40,7 +22,7 @@ export default function ExerciseMatchTranslation({ inputData, onCheck, setInfo, 
 
   const handleSelect = (option: string) => {
     if (disabled) return;
-    const result = option === exercise.answer;
+    const result = option === exerciseConf.answer;
     setSelectedOption(option);
     setIsCorrect(result);
     onCheck(result ? ExerciseResult.CORRECT : ExerciseResult.FAILED);
@@ -48,7 +30,7 @@ export default function ExerciseMatchTranslation({ inputData, onCheck, setInfo, 
 
   const getButtonClass = (option: string) => {
     let cls = "btn-guess";
-    if (showAnswer && option === exercise.answer) cls += " correct";
+    if (showAnswer && option === exerciseConf.answer) cls += " correct";
     if (isCorrect === false && option === selectedOption) cls += " wrong";
     return cls;
   };
@@ -56,11 +38,11 @@ export default function ExerciseMatchTranslation({ inputData, onCheck, setInfo, 
   return (
     <div className="exercise-container">
       <h2 className="exercise-title">Match the translation</h2>
-      <p className="exercise-question" lang={exercise.toTurkish ? "en" : "tr"}>
-        {exercise.question}
+      <p className="exercise-question" lang={exerciseConf.toTurkish ? "en" : "tr"}>
+        {exerciseConf.question}
       </p>
       <div className="exercise-answers">
-        {exercise.options.map((option) => (
+        {exerciseConf.options.map((option) => (
           <button
             key={option}
             type="button"
