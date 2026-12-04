@@ -5,18 +5,18 @@ import { usePage } from '../context/PageContext';
 import Title from './Title';
 
 interface PropsNavbar {
-  titleStreakNum: number | null;
-  titleStreakFrozen: boolean | null;
+  streakNum: number | null;
+  streakFrozen: boolean | null;
 }
 
-export default function Navbar({ titleStreakNum, titleStreakFrozen }: PropsNavbar) {
+export default function Navbar({ streakNum, streakFrozen }: PropsNavbar) {
   const { currentPage, setCurrentPage } = usePage();
 
   const navItems = ["Exercise", "Data", "About"] as const;
 
   return (
     <header>
-      <Title titleStreakNum={titleStreakNum} titleStreakFrozen={titleStreakFrozen} />
+      <Title streakNum={streakNum} streakFrozen={streakFrozen} />
 
       <nav>
         {navItems.map((item) => (

@@ -277,6 +277,7 @@ export async function resetStreak(): Promise<void> {
 
 export interface StreakState {
   streakNum: number;
+  freezesNum: number;
   isFrozen: boolean;
 }
 export async function initStreak(): Promise<StreakState> {
@@ -286,7 +287,7 @@ export async function initStreak(): Promise<StreakState> {
   // Never completed a lesson until now so there's no streak.
   if (lastStreakDate === null) {
     resetStreak();
-    return { streakNum: 0, isFrozen: false };
+    return { streakNum: 0, freezesNum: 0, isFrozen: false };
   }
 
   // Get yesterday date
@@ -310,8 +311,9 @@ export async function initStreak(): Promise<StreakState> {
   }
 
   const streakNum = await getStreak();
+  const freezesNum = await getNumFreezes();
   const isFrozen = await isStreakFrozen();
-  return { streakNum, isFrozen };
+  return { streakNum, freezesNum, isFrozen };
 }
 
 function daysBetween(dateA: string, dateB: string) {

@@ -1,16 +1,19 @@
 import '../style/PageAbout.css'
 
-import { getStreak, getNumFreezes, MAX_STREAK_FREEZES, resetStreak, type ThemeType, getUsername } from "../globals";
+import { MAX_STREAK_FREEZES, resetStreak, type ThemeType } from "../globals";
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/Toast';
 import { useCallback, useEffect, useState } from 'react';
 
-export default function PageAbout() {
+interface PropsPageAbout {
+  username: string;
+  streakNum: number | null;
+  numFreezes: number | null;
+}
+
+export default function PageAbout({ username, streakNum, numFreezes }: PropsPageAbout) {
   const { signOut } = useAuth();
   const toast = useToast();
-  const [username, setUsername] = useState("");
-  const [streakNum, setStreakNum] = useState(0);
-  const [numFreezes, setNumFreezes] = useState(0);
   const [theme, setTheme] = useState<ThemeType>("auto");
 
   // ── Data loading ──────────────────────────────────────────────────────────
@@ -18,9 +21,6 @@ export default function PageAbout() {
     try {
       const currTheme = localStorage.getItem("theme") || "auto";
       setTheme(currTheme as ThemeType);
-      setStreakNum(await getStreak());
-      setNumFreezes(await getNumFreezes());
-      setUsername(await getUsername());
     } catch (err) {
       console.log("error", String(err));
     }
@@ -99,9 +99,11 @@ export default function PageAbout() {
             Complete at least one lesson per day to increase your streak.<br />
             For every lesson with 70% or more accuracy, you earn a streak freeze.
           </p>
-          <p>
-            Right now, your streak is 🔥{streakNum} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
-          </p>
+          {streakNum && numFreezes &&
+            <p>
+              Right now, your streak is 🔥{streakNum} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
+            </p>
+          }
 
           <hr />
           <h2>Settings</h2>

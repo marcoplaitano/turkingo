@@ -94,7 +94,7 @@ export function AuthForm() {
     return (
       <>
         <header>
-          <Title titleStreakNum={null} titleStreakFrozen={null}></Title>
+          <Title streakNum={null} streakFrozen={null}></Title>
         </header>
         <div className="auth-container">
           <p>Check your email to verify the account.</p>
@@ -107,7 +107,7 @@ export function AuthForm() {
   return (
     <>
       <header>
-        <Title titleStreakNum={null} titleStreakFrozen={null}></Title>
+        <Title streakNum={null} streakFrozen={null}></Title>
       </header>
       <div className="auth-container">
 
@@ -115,28 +115,29 @@ export function AuthForm() {
 
         <div className="auth-card">
 
-          <form onSubmit={handleSubmit}>
 
-            {isRegister && (
-              <div className="form-group">
-                <input
-                  id="input-username"
-                  name="username"
-                  type="text"
-                  placeholder="Choose username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value.toLowerCase())}
-                  minLength={3}
-                  maxLength={20}
-                  pattern="[a-zA-Z0-9_]+"
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  required
-                  disabled={loading}
-                />
-              </div>
-            )}
+          {isRegister && (
+            <div className="form-group">
+              <input
+                id="input-username"
+                name="username"
+                type="text"
+                placeholder="Choose username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value.toLowerCase())}
+                minLength={3}
+                maxLength={20}
+                pattern="[a-zA-Z0-9_]+"
+                autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
+                required
+                disabled={loading}
+              />
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit}>
 
             <div className="form-group">
               <input

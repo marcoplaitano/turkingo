@@ -1,6 +1,6 @@
 import Navbar from './Elements/Navbar.tsx';
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { DB_CLIENT, DB_TABLE_USER_LANGUAGEDATA, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
+import { DB_CLIENT, DB_TABLE_USER_LANGUAGEDATA, getUsername, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
 import Loader from './Elements/Loader.tsx';
 import ErrorComponent from './Elements/ErrorComponent.tsx';
 import { useToast } from "./context/Toast.tsx";
@@ -13,8 +13,10 @@ const PageAbout = lazy(() => import("./Pages/PageAbout.tsx"));
 export default function App() {
   const toast = useToast();
   const { currentPage } = usePage();
-  const [titleStreakNum, setTitleStreakNum] = useState<number | null>(null);
-  const [titleStreakFrozen, setTitleStreakFrozen] = useState<boolean | null>(null);
+  const [username, setUsername] = useState("");
+  const [streakNum, setStreakNum] = useState<number | null>(null);
+  const [streakFrozen, setStreakFrozen] = useState<boolean | null>(null);
+  const [numFreezes, setNumFreezes] = useState<number | null>(null);
   const [data, setData] = useState<LanguageItemData[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -26,11 +28,14 @@ export default function App() {
     setLoadError(null);
     try {
       // Load streak state from database.
-      const { streakNum, isFrozen } = await initStreak();
+      const { streakNum, freezesNum, isFrozen } = await initStreak();
       if (isFrozen)
         toast("Your streak is frozen!", "streak");
-      setTitleStreakNum(streakNum);
-      setTitleStreakFrozen(isFrozen);
+      setStreakNum(streakNum);
+      setStreakFrozen(isFrozen);
+      setNumFreezes(freezesNum);
+      // Load username from database.
+      setUsername(await getUsername());
       // Load language data from database.
       const res = await DB_CLIENT.from(DB_TABLE_USER_LANGUAGEDATA).select("*", { count: "exact" }).order("id", { ascending: true });
       if (res.status !== 200)
@@ -49,12 +54,12 @@ export default function App() {
 
   return (
     <>
-      <Navbar titleStreakNum={titleStreakNum} titleStreakFrozen={titleStreakFrozen} />
+      <Navbar streakNum={streakNum} streakFrozen={streakFrozen} />
       <Suspense fallback={<main></main>}>
         <>
           {!loadError && !loading &&
             <div style={{ display: currentPage === 'Exercise' ? 'contents' : 'none' }}>
-              <PageExercise setTitleStreakNum={setTitleStreakNum} setTitleStreakFrozen={setTitleStreakFrozen} data={data} />
+              <PageExercise setStreakNum={setStreakNum} setStreakFrozen={setStreakFrozen} data={data} />
             </div>
           }
 
@@ -66,7 +71,7 @@ export default function App() {
 
           {!loading &&
             <div style={{ display: currentPage === 'About' ? 'block' : 'none' }}>
-              <PageAbout />
+              <PageAbout username={username} streakNum={streakNum} numFreezes={numFreezes} />
             </div>
           }
         </>

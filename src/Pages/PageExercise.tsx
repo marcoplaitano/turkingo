@@ -19,12 +19,12 @@ import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 
 interface PropsPageExercise {
-  setTitleStreakNum: (streakNum: number) => void;
-  setTitleStreakFrozen: (frozen: boolean) => void;
+  setStreakNum: (streakNum: number) => void;
+  setStreakFrozen: (frozen: boolean) => void;
   data: LanguageItemData[];
 }
 
-export default function PageExercise({ setTitleStreakNum, setTitleStreakFrozen, data }: PropsPageExercise) {
+export default function PageExercise({ setStreakNum, setStreakFrozen, data }: PropsPageExercise) {
   const toast = useToast();
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
@@ -76,24 +76,9 @@ export default function PageExercise({ setTitleStreakNum, setTitleStreakFrozen, 
       }
       // Lesson ended with some mistakes.
       else {
-        // Handle streak freezes.
-        if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
-          increaseStreakFreezes();
-        }
         // Start the mistake review: show the first failed one, queue the rest.
         setSaved(failedNow[0]);
         setReviewQueue(failedNow.slice(1));
-      }
-      // Lesson ended: handle streak number.
-      if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
-        const updated = await updateStreak();
-        if (updated) {
-          const newStreakNum = await getStreak();
-          const isFrozen = await isStreakFrozen();
-          setTitleStreakNum(newStreakNum);
-          setTitleStreakFrozen(isFrozen);
-          toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
-        }
       }
     }
     // Mistakes review phase.
@@ -103,6 +88,23 @@ export default function PageExercise({ setTitleStreakNum, setTitleStreakFrozen, 
         setSaved(reviewQueue[0]);
         setReviewQueue(reviewQueue.slice(1));
       } else {
+        // Mistakes review also ended.
+        // Handle streak number.
+        if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
+          const updated = await updateStreak();
+          if (updated) {
+            const newStreakNum = await getStreak();
+            const isFrozen = await isStreakFrozen();
+            setStreakNum(newStreakNum);
+            setStreakFrozen(isFrozen);
+            toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
+          }
+        }
+        // Handle streak freezes.
+        if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
+          increaseStreakFreezes();
+        }
+        // Go to next lesson.
         setLessonEnded(true);
       }
     }
