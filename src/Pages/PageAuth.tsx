@@ -1,7 +1,7 @@
 import '../style/PageAuth.css'
 
 import type { FormEvent } from "react";
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useAuth } from "../context/AuthContext"
 import App from "../App"
 import Title from "../Elements/Title";
