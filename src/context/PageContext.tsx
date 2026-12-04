@@ -21,10 +21,7 @@ export function PageProvider({ children }: { children: React.ReactNode }) {
 
 export function usePage() {
   const context = useContext(PageContext);
-
-  if (!context) {
-    throw new Error('usePage must be used within PageProvider');
-  }
-
+  if (!context)
+    throw new Error("usePage must be used inside PageProvider");
   return context;
 }

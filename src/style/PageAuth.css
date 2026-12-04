@@ -1,0 +1,21 @@
+.auth-container button,
+.auth-container button {
+    font-size: inherit;
+    font-weight: 700;
+    background-color: var(--color-action-button-bg);
+    color: var(--color-action-button-fg);
+    box-shadow: var(--shadow-action-button);
+    min-height: 46px;
+    border: none;
+    border-radius: var(--border-radius);
+    display: block;
+    width: 60%;
+    margin: 1.2rem auto;
+    padding: 0.75rem;
+}
+
+.auth-container button:enabled:hover,
+.auth-container button:enabled:hover {
+    filter: brightness(85%);
+    cursor: pointer;
+}

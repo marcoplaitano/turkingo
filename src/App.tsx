@@ -1,10 +1,10 @@
-import Navbar from './Elements/Navbar.tsx'
+import Navbar from './Elements/Navbar.tsx';
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { DB_CLIENT, DB_TABLE_NAME_DATA, getStreak, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
 import Loader from './Elements/Loader.tsx';
 import ErrorComponent from './Elements/ErrorComponent.tsx';
-import { useToast } from "./Elements/Toast.tsx";
-import { usePage } from './Elements/PageContext.tsx';
+import { useToast } from "./context/Toast.tsx";
+import { usePage } from './context/PageContext.tsx';
 
 const PageExercise = lazy(() => import("./Pages/PageExercise.tsx"));
 const PageData = lazy(() => import("./Pages/PageData.tsx"));

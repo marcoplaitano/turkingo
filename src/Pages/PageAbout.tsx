@@ -1,10 +1,43 @@
 import '../style/PageAbout.css'
 
 import { getStreak, getNumFreezes, MAX_STREAK_FREEZES } from "../globals";
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/Toast';
 
 export default function PageAbout() {
   const streak = getStreak();
   const numFreezes = getNumFreezes();
+  const { signOut } = useAuth();
+  const toast = useToast();
+
+  const handleResetStreak = async () => {
+    try {
+      throw new Error("NOT IMPLEMENTED");
+    } catch (err) {
+      console.error("Reset streak failed:", err);
+      toast("Cannot reset streak!", "error");
+    }
+  };
+
+  const handleChangePassword = async () => {
+    try {
+      throw new Error("NOT IMPLEMENTED");
+    } catch (err) {
+      console.error("Change password failed:", err);
+      toast("Cannot change password!", "error");
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      console.log("User signed out");
+      toast("Signed out", "info");
+    } catch (err) {
+      console.error("Sign out failed:", err);
+      toast("Cannot sign out!", "error");
+    }
+  };
 
   return (
     <>
@@ -28,8 +61,22 @@ export default function PageAbout() {
 
           <h2>Author</h2>
           <p>Marco Plaitano</p>
+
+          <hr />
+          <h2>Settings</h2>
+          <div className="menu-buttons-container">
+            <button type="button" onClick={handleResetStreak}>
+              Reset streak
+            </button>
+            <button type="button" onClick={handleChangePassword}>
+              Change password
+            </button>
+            <button type="button" onClick={handleSignOut}>
+              Sign out
+            </button>
+          </div>
         </article>
-      </main>
+      </main >
     </>
   );
 }

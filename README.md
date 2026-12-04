@@ -32,10 +32,14 @@ I also add more examples with a form in the *Data* page.
     - exercise result
     - toast
     - lesson ended
-+ Save streak on database
-+ Personal database for each user
 
 ### Functionality
+
++ Personal database for each user
++ Save streak on database
++ When showing message "account created, cheeck mail" hide every other form element.
++ When creating account, check if an account already exists with that email
++ Sign in with apple/google/...
 
 ### Exercises
 

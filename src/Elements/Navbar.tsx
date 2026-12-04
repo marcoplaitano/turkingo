@@ -1,6 +1,6 @@
 import '../style/Navbar.css'
 
-import { usePage } from './PageContext';
+import { usePage } from '../context/PageContext';
 
 import Title from './Title';
 

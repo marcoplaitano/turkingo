@@ -163,6 +163,14 @@ main {
   margin-bottom: 2rem;
 }
 
+hr {
+  border: 0;
+  height: 2px;
+  background-color: var(--color-border);
+  margin: 24px auto;
+  width: 80%;
+}
+
 
 /* Stretch main to fill all remaining space towards the bottom of the page. */
 #root {

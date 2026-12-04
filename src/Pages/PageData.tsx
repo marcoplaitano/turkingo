@@ -3,7 +3,7 @@ import '../style/PageData.css'
 import { useState } from "react";
 import { DB_CLIENT, DB_TABLE_NAME_DATA, LanguageItemData, normalizeTurkish } from "../globals.tsx";
 import type { RawItem, ItemType } from "../globals.tsx";
-import { useToast } from "../Elements/Toast.tsx";
+import { useToast } from "../context/Toast.tsx";
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import Loader from '../Elements/Loader.tsx';
 

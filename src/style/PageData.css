@@ -44,7 +44,8 @@
   box-shadow: var(--shadow-action-button);
 }
 
-#btn-add {
+#btn-add,
+#btn-download {
   font-size: inherit;
   font-weight: 700;
   background-color: var(--color-action-button-bg);
@@ -59,7 +60,8 @@
   padding: 0.75rem;
 }
 
-#btn-add:enabled:hover {
+#btn-add:enabled:hover,
+#btn-download:enabled:hover {
   filter: brightness(85%);
   cursor: pointer;
 }
@@ -120,24 +122,4 @@ tbody td mark {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-
-#btn-download {
-  font-size: inherit;
-  font-weight: 700;
-  background-color: var(--color-action-button-bg);
-  color: var(--color-action-button-fg);
-  box-shadow: var(--shadow-action-button);
-  min-height: 46px;
-  border: none;
-  border-radius: var(--border-radius);
-  display: block;
-  width: 60%;
-  margin: 1.2rem auto;
-  padding: 0.75rem;
-}
-
-#btn-download:enabled:hover {
-  filter: brightness(85%);
-  cursor: pointer;
 }

@@ -3,7 +3,7 @@ import '../style/PageExercise.css'
 import { useState, useEffect } from "react";
 import { getStreak, increaseStreakFreezes, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
 import { ExerciseResult } from "../globals.tsx";
-import { useToast } from "../Elements/Toast.tsx";
+import { useToast } from "../context/Toast.tsx";
 
 import ExerciseTranslation from '../Exercises/ExerciseTranslation.tsx';
 import ExerciseMatchPairs from '../Exercises/ExerciseMatchPairs.tsx';
