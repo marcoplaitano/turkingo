@@ -12,7 +12,7 @@ interface PropsNavbar {
 export default function Navbar({ streakNum, streakFrozen }: PropsNavbar) {
   const { currentPage, setCurrentPage } = usePage();
 
-  const navItems = ["Exercise", "Data", "About"] as const;
+  const navItems = ["Exercise", "Data", "About", "Settings"] as const;
 
   return (
     <header>

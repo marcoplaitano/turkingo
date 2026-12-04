@@ -32,6 +32,7 @@ I also add more examples with a form in the *Data* page.
 + Better sign in page, welcome screen, welcome text
 
 + Button to change password in settings
++ Button to delete account in settings
 
 + Change color and shadow of:
     - action buttons

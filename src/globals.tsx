@@ -20,7 +20,7 @@ export const BLANK_STR = "______";
 // TYPES
 //////////////////////////////////////////////////
 
-export type Page = "Exercise" | "Data" | "About";
+export type Page = "Exercise" | "Data" | "About" | "Settings";
 
 export type ItemType = "word" | "phrase" | "sentence";
 export type ThemeType = "light" | "dark" | "auto";

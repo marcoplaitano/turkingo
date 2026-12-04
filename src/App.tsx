@@ -1,14 +1,15 @@
-import Navbar from './Elements/Navbar.tsx';
+import Navbar from "./Elements/Navbar.tsx";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { DB_CLIENT, DB_TABLE_USER_LANGUAGEDATA, getUsername, initStreak, LanguageItemData, type RawItem } from './globals.tsx';
-import Loader from './Elements/Loader.tsx';
-import ErrorComponent from './Elements/ErrorComponent.tsx';
+import { DB_CLIENT, DB_TABLE_USER_LANGUAGEDATA, getUsername, initStreak, LanguageItemData, type RawItem } from "./globals.tsx";
+import Loader from "./Elements/Loader.tsx";
+import ErrorComponent from "./Elements/ErrorComponent.tsx";
 import { useToast } from "./context/Toast.tsx";
-import { usePage } from './context/PageContext.tsx';
+import { usePage } from "./context/PageContext.tsx";
 
 const PageExercise = lazy(() => import("./Pages/PageExercise.tsx"));
 const PageData = lazy(() => import("./Pages/PageData.tsx"));
 const PageAbout = lazy(() => import("./Pages/PageAbout.tsx"));
+const PageSettings = lazy(() => import("./Pages/PageSettings.tsx"));
 
 export default function App() {
   const toast = useToast();
@@ -58,20 +59,26 @@ export default function App() {
       <Suspense fallback={<main></main>}>
         <>
           {!loadError && !loading &&
-            <div style={{ display: currentPage === 'Exercise' ? 'contents' : 'none' }}>
+            <div style={{ display: currentPage === "Exercise" ? "contents" : "none" }}>
               <PageExercise setStreakNum={setStreakNum} setStreakFrozen={setStreakFrozen} data={data} />
             </div>
           }
 
           {!loadError && !loading &&
-            <div style={{ display: currentPage === 'Data' ? 'block' : 'none' }}>
+            <div style={{ display: currentPage === "Data" ? "block" : "none" }}>
               <PageData data={data} setData={setData} />
             </div>
           }
 
           {!loading &&
-            <div style={{ display: currentPage === 'About' ? 'block' : 'none' }}>
-              <PageAbout username={username} streakNum={streakNum} numFreezes={numFreezes} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} />
+            <div style={{ display: currentPage === "About" ? "block" : "none" }}>
+              <PageAbout username={username} streakNum={streakNum} numFreezes={numFreezes} />
+            </div>
+          }
+
+          {!loadError && !loading &&
+            <div style={{ display: currentPage === "Settings" ? "block" : "none" }}>
+              <PageSettings setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} />
             </div>
           }
         </>
