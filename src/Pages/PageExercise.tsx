@@ -33,36 +33,87 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
   const [numExercisesCorrect, setNumExercisesCorrect] = useState<number>(0);
   const [numExercisesSkipped, setNumExercisesSkipped] = useState<number>(0);
   const [lessonEnded, setLessonEnded] = useState<boolean>(false);
-  const [exercisesFailed, _] = useState<SavedExercise[]>([]);
+  // Save input configuration of all failed exercises, so they can be repeated at the end of the lesson,
+  // as part of the mistakes review.
+  const [exercisesFailed, setExercisesFailed] = useState<SavedExercise[]>([]);
+  // null = normal phase. Array = review phase, holding the exercises still to come
+  // (the one currently on screen is "saved", not in the queue).
+  const [reviewQueue, setReviewQueue] = useState<SavedExercise[] | null>(null);
 
-  // One saved exercise of any type; created lazily, once
+  // Create a random exercise to display.
   const [saved, setSaved] = useState<SavedExercise | null>(
     () => (data.length > 0 ? createRandomExercise(data) : null)
   );
 
-  useEffect(() => {
-    if (exerciseNum === NUM_EXERCISES_PER_LESSON) {
-      if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
-        increaseStreakFreezes();
+  function nextExercise() {
+    setSkipped(false);
+    setProgress(result);
+    setResult(null);
+
+    // Normal lesson phase.
+    if (reviewQueue === null) {
+      setExerciseNum((k) => k + 1);
+
+      // Save number of correct exercises.
+      if (result === ExerciseResult.CORRECT)
+        setNumExercisesCorrect((k) => k + 1);
+
+      // If current exercise has been failed, add it to the array.
+      const failedNow = result === ExerciseResult.FAILED && saved
+        ? [...exercisesFailed, saved]
+        : exercisesFailed;
+      setExercisesFailed(failedNow);
+
+      // Lesson still going on.
+      if (exerciseNum + 1 < NUM_EXERCISES_PER_LESSON) {
+        setSaved(createRandomExercise(data));
       }
-      if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
-        const updated = updateStreak();
-        if (updated) {
-          const newStreakNum = getStreak();
-          setStreakTitle(newStreakNum);
-          toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
+      // Lesson ended without mistakes.
+      else if (failedNow.length === 0) {
+        // Handle streak number.
+        if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
+          const updated = updateStreak();
+          if (updated) {
+            const newStreakNum = getStreak();
+            setStreakTitle(newStreakNum);
+            toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
+          }
         }
+        setLessonEnded(true);
       }
-      setLessonEnded(true);
+      // Lesson ended with some mistakes.
+      else {
+        // Handle streak freezes.
+        if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
+          increaseStreakFreezes();
+        }
+        // Start the review: show the first failed one, queue the rest.
+        setSaved(failedNow[0]);
+        setReviewQueue(failedNow.slice(1));
+      }
     }
-  }, [exerciseNum]);
+    // Mistakes review phase.
+    else {
+      // Each failed exercise is shown once, failures are not re-queued
+      if (reviewQueue.length > 0) {
+        setSaved(reviewQueue[0]);
+        setReviewQueue(reviewQueue.slice(1));
+      } else {
+        setLessonEnded(true);
+      }
+    }
+  }
 
   useEffect(() => {
+    // Reset data for next lesson.
     if (lessonEnded === false) {
       setExerciseNum(0);
       setNumExercisesCorrect(0);
       setNumExercisesSkipped(0);
+      setExercisesFailed([]);
+      setReviewQueue(null);
       setLessonEnded(false);
+      setSaved(data.length > 0 ? createRandomExercise(data) : null);
     }
   }, [lessonEnded]);
 
@@ -70,18 +121,6 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
     setSkipped(true);
     setNumExercisesSkipped((k) => k + 1);
     setResult(ExerciseResult.SKIPPED);
-  }
-
-  function nextExercise() {
-    setSkipped(false);
-    setProgress(result);
-    setResult(null);
-    setExerciseNum((k) => k + 1);
-    if (result === ExerciseResult.CORRECT)
-      setNumExercisesCorrect((k) => k + 1);
-    else if (result === ExerciseResult.FAILED && saved)
-      exercisesFailed.push(saved);
-    setSaved(createRandomExercise(data));
   }
 
   if (data.length === 0) {
@@ -125,7 +164,7 @@ export default function PageExercise({ setStreakTitle, data }: PropsPageExercise
       <div id="bottom-menu-container">
         <div id="progress-and-skip-container">
           <ButtonInfo enabled={result === null} infoText={exerciseInfo} />
-          <ProgressBar exerciseNum={exerciseNum} status={progress} />
+          {(reviewQueue === null) && <ProgressBar exerciseNum={exerciseNum} status={progress} />}
           <ButtonSkip enabled={result === null} onSkip={skipExercise} />
         </div>
       </div>

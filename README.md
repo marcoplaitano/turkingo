@@ -37,9 +37,6 @@ I also add more examples with a form in the *Data* page.
 
 ### Functionality
 
-+ Mistakes review (save lesson exercises with results and repeat failed ones)
-    what if i save exercise items and send them as optional inputs the 2nd time?
-
 ### Exercises
 
 + new exercise type: picture of food and guess with 4 answers (all food)
