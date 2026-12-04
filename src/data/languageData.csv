@@ -1,372 +1,419 @@
-type|l-EN|id|l-TR
-word|hello|1|merhaba
-word|yes|2|evet
-word|no|3|hayır
-word|good morning|4|günaydın
-word|please|5|lütfen
-word|thanks|6|teşekkürler
-word|water|7|su
-word|food|8|yemek
-word|bread|9|ekmek
-word|milk|10|süt
-word|coffee|11|kahve
-word|tea|12|çay
-word|apple|13|elma
-word|orange|14|portakal
-word|banana|15|muz
-word|grape|16|üzüm
-word|chicken|17|tavuk
-word|fish|18|balık
-word|egg|19|yumurta
-word|cheese|20|peynir
-word|butter|21|tereyağı
-word|sugar|22|şeker
-word|salt|23|tuz
-word|oil|24|yağ
-word|rice|25|pirinç
-word|fruit|26|meyve
-word|tomato|27|domates
-word|onion|28|soğan
-word|garlic|29|sarımsak
-word|pepper|30|biber
-word|pasta|31|makarna
-word|soup|32|çorba
-word|salad|33|salata
-word|potato|34|patates
-word|dessert|35|tatlı
-word|cake|36|pasta
-word|biscuit|37|bisküvi
-word|chocolate|38|çikolata
-word|strawberry|39|çilek
-word|cherry|40|kiraz
-word|peach|41|şeftali
-word|pear|42|armut
-word|watermelon|43|karpuz
-word|melon|44|kavun
-word|lemon|45|limon
-word|yoghurt|46|yoğurt
-word|zero|47|sıfır
-word|one|48|bir
-word|two|49|iki
-word|three|50|üç
-word|four|51|dört
-word|five|52|beş
-word|six|53|altı
-word|seven|54|yedi
-word|eight|55|sekiz
-word|nine|56|dokuz
-word|ten|57|on
-word|twenty|58|yirmi
-word|fifty|59|elli
-word|hundred|60|yüz
-word|thousand|61|bin
-word|red|62|kırmızı
-word|blue|63|mavi
-word|green|64|yeşil
-word|yellow|65|sarı
-word|black|66|siyah
-word|white|67|beyaz
-word|orange|68|turuncu
-word|purple|69|mor
-word|pink|70|pembe
-word|brown|71|kahverengi
-word|grey|72|gri
-word|mother|73|anne
-word|father|74|baba
-word|sister|75|kız kardeş
-word|brother|76|erkek kardeş
-word|grandmother|79|anneanne
-word|grandfather|81|dede
-word|son|82|oğul
-word|daughter|83|kız
-word|husband|84|eş
-word|husband|85|koca
-word|wife|86|eş
-word|wife|87|karı
-word|spouse|88|eş
-word|friend|89|arkadaş
-word|boyfriend|90|erkek arkadaş
-word|girlfriend|91|kız arkadaş
-word|child|92|çocuk
-word|baby|93|bebek
-word|man|94|adam
-word|woman|95|kadın
-word|boy|96|erkek çocuk
-word|girl|97|kız çocuk
-word|day|98|gün
-word|today|99|bugün
-word|yesterday|100|dün
-word|tomorrow|101|yarın
-word|morning|102|sabah
-word|evening|103|akşam
-word|night|104|gece
-word|week|105|hafta
-word|month|106|ay
-word|year|107|yıl
-word|hour|108|saat
-word|minute|109|dakika
-word|monday|110|pazartesi
-word|tuesday|111|salı
-word|wednesday|112|çarşamba
-word|thursday|113|perşembe
-word|friday|114|cuma
-word|saturday|115|cumartesi
-word|sunday|116|pazar
-word|house|117|ev
-word|street|118|sokak
-word|city|119|şehir
-word|school|120|okul
-word|hospital|121|hastane
-word|market|122|pazar
-word|airport|123|havalimanı
-word|train station|124|tren istasyonu
-word|bus stop|125|otobüs durağı
-word|car|126|araba
-word|bus|127|otobüs
-word|train|128|tren
-word|plane|129|uçak
-word|boat|130|tekne
-word|ticket|131|bilet
-word|passport|132|pasaport
-word|hotel|133|otel
-word|restaurant|134|restoran
-word|happy|135|mutlu
-word|sad|136|üzgün
-word|angry|137|kızgın
-word|tired|138|yorgun
-word|hungry|139|aç
-word|i am hungry|140|acıktım
-word|thirsty|141|susuz
-word|cold|142|soğuk
-word|hot|143|sıcak
-word|big|144|büyük
-word|small|145|küçük
-word|new|146|yeni
-word|old|147|eski
-word|good|148|iyi
-word|bad|149|kötü
-word|fast|150|hızlı
-word|slow|151|yavaş
-word|easy|152|kolay
-word|difficult|153|zor
-word|beautiful|154|güzel
-word|ugly|155|çirkin
-word|dog|156|köpek
-word|cat|157|kedi
-word|bird|158|kuş
-word|horse|159|at
-word|cow|160|inek
-word|sheep|161|koyun
-word|lion|162|aslan
-word|elephant|163|fil
-word|book|164|kitap
-word|pen|165|kalem
-word|phone|166|telefon
-word|computer|167|bilgisayar
-word|television|168|televizyon
-word|music|169|müzik
-word|movie|170|film
-word|sport|171|spor
-word|money|172|para
-word|price|173|fiyat
-word|work|174|iş
-word|name|175|isim
-word|time|176|zaman
-word|place|177|yer
-word|love|178|aşk
-word|life|179|hayat
-word|bear|180|ayı
-word|always|181|her zaman
-word|never|182|hiçbir zaman
-word|together|183|birlikte
-word|alone|184|yalnız
-word|maybe|185|belki
-word|very|186|çok
-word|also|187|ayrıca
-word|only|188|sadece
-word|first|189|birinci
-word|second|190|ikinci
-word|third|191|üçüncü
-word|last|192|son
-word|next|193|sonraki
-word|previous|194|önceki
-word|same|195|aynı
-word|different|196|farklı
-word|correct|197|doğru
-word|wrong|198|yanlış
-word|free|199|ücretsiz
-word|expensive|200|pahalı
-word|cheap|201|ucuz
-word|delicious|202|lezzetli
-word|bridge|203|köprü
-word|square|204|meydan
-word|mosque|205|cami
-word|castle|206|kale
-word|museum|207|müze
-word|guitar|208|gitar
-word|piano|209|piyano
-word|concert|210|konser
-word|theatre|211|tiyatro
-word|cinema|212|sinema
-word|party|213|parti
-word|wedding|214|düğün
-word|funeral|215|cenaze
-word|birthday|216|doğum günü
-word|newspaper|217|gazete
-word|aunt|218|hala
-word|uncle|219|amca
-word|cousin|220|kuzen
-word|nephew|221|yeğen
-word|niece|222|yeğen kız
-word|neighbour|223|komşu
-word|stranger|224|yabancı
-word|colleague|225|meslektaş
-word|boss|226|patron
-word|customer|227|müşteri
-word|tourist|228|turist
-word|pilot|229|pilot
-word|chef|230|şef
-word|waiter|231|garson
-word|lawyer|232|avukat
-word|doctor|233|doktor
-word|teacher|234|öğretmen
-word|student|235|öğrenci
-word|engineer|236|mühendis
-word|architect|237|mimar
-word|farmer|238|çiftçi
-word|painter|239|ressam
-word|writer|240|yazar
-word|singer|241|şarkıcı
-word|actor|242|aktör
-word|president|243|başkan
-word|police|244|polis
-word|civil servant|245|memur
-word|photography|246|fotoğrafçılık
-word|never mind|247|boşver
-phrase|goodbye|248|hoşça kal
-phrase|good evening|249|iyi akşamlar
-phrase|good night|250|iyi geceler
-phrase|sorry|251|özür dilerim
-phrase|thank you very much|252|çok teşekkür ederim
-phrase|you're welcome|253|rica ederim
-phrase|excuse me|254|affedersiniz
-phrase|how are you|255|nasılsınız
-phrase|i am fine|256|iyiyim
-phrase|nice to meet you|257|memnun oldum
-phrase|see you later|258|görüşürüz
-phrase|good luck|259|iyi şanslar
-phrase|happy birthday|260|doğum günün kutlu olsun
-phrase|of course|261|tabii ki
-phrase|no problem|262|sorun değil
-phrase|i know|263|biliyorum
-phrase|i don't know|264|bilmiyorum
-phrase|i understand|265|anlıyorum
-phrase|i don't understand|266|anlamıyorum
-phrase|speak slowly please|267|yavaş konuşun lütfen
-phrase|can you repeat that|268|tekrar eder misiniz
-phrase|how much is this|269|bu ne kadar
-phrase|my boyfriend|270|erkek arkadaşım
-phrase|my girlfriend|271|kız arkadaşım
-phrase|how far is it|272|ne kadar uzakta
-phrase|i am sick|273|hastayım
-phrase|i am lost|274|kayboldum
-phrase|i need help|275|yardıma ihtiyacım var
-phrase|what time is it|276|saat kaç
-phrase|last week|277|geçen hafta
-phrase|next week|278|gelecek hafta
-phrase|last year|279|geçen yıl
-phrase|next year|280|gelecek yıl
-phrase|all day|281|tüm gün
-phrase|every day|282|her gün
-phrase|i think so|283|sanırım öyle
-phrase|right now|284|şu an
-phrase|step by step|285|adım adım
-phrase|day by day|286|gün geçtikçe
-phrase|little by little|287|yavaş yavaş
-phrase|get well soon|288|geçmiş olsun
-phrase|bon appetit|289|afiyet olsun
-phrase|have a safe trip|290|iyi yolculuklar
-phrase|mobile phone|291|cep telefonu
-phrase|phone number|292|telefon numarası
-phrase|email address|293|e-posta adresi
-phrase|social media|294|sosyal medya
-phrase|charging cable|295|şarj kablosu
-phrase|good idea|296|iyi fikir
-phrase|bad idea|297|kötü fikir
-phrase|well done|298|aferin
-phrase|keep going|299|devam et
-phrase|almost there|300|neredeyse bitti
-phrase|take care|301|kendine iyi bak
-phrase|calm down|302|sakin ol
-phrase|hurry up|303|acele et
-phrase|long time no see|304|çok oldu görüşmedik
-phrase|miss you|305|seni özledim
-phrase|i agree|306|katılıyorum
-phrase|i disagree|307|katılmıyorum
-phrase|i am not sure|308|emin değilim
-phrase|i hope so|309|umarım öyle
-phrase|good for you|310|senin için iyi
-phrase|as soon as possible|311|en kısa sürede
-phrase|the day after tomorrow|312|öbür gün
-phrase|the day before yesterday|313|evvelsi gün
-phrase|spring break|314|bahar tatili
-phrase|summer holiday|315|yaz tatili
-phrase|winter break|316|kış tatili
-phrase|school holiday|317|okul tatili
-phrase|sooner or later|318|er ya da geç
-phrase|so far so good|319|şimdiye kadar iyi
-phrase|no worries|320|sorun değil
-phrase|don't worry|321|merak etme
-phrase|be careful|322|dikkatli ol
-sentence|i am learning turkish|323|türkçe öğreniyorum
-sentence|what is your name|324|adın ne
-sentence|my name is marco|325|benim adım marco
-sentence|where are you from|326|nerelisiniz
-sentence|i am from italy|327|italya'dan geliyorum
-sentence|i live in istanbul|328|istanbul'da yaşıyorum
-sentence|do you speak english|329|ingilizce biliyor musunuz
-sentence|i don't speak turkish well|330|türkçeyi iyi konuşamıyorum
-sentence|how old are you|331|kaç yaşındasınız
-sentence|i am twenty five years old|332|yirmi beş yaşındayım
-sentence|i am very thirsty|333|çok susamış oldum
-sentence|where do you live|334|nerede yaşıyorsunuz
-sentence|i would like a glass of water|335|bir bardak su istiyorum
-sentence|the food was very good|336|yemek çok iyiydi
-sentence|i like turkish food very much|337|türk yemeğini çok seviyorum
-sentence|this city is very beautiful|338|bu şehir çok güzel
-sentence|i want to visit the museum|339|müzeyi ziyaret etmek istiyorum
-sentence|i took many photos today|340|bugün çok fotoğraf çektim
-sentence|we are going to the beach tomorrow|341|yarın plaja gidiyoruz
-sentence|the sea is very cold today|342|bugün deniz çok soğuk
-sentence|i am studying at university|343|üniversitede okuyorum
-sentence|my job is teaching|344|mesleğim öğretmenlik
-sentence|i work in an office|345|bir ofiste çalışıyorum
-sentence|i wake up at seven in the morning|346|sabah yedide uyanıyorum
-sentence|i go to work by bus|347|işe otobüsle gidiyorum
-sentence|i read a book every night|348|her gece kitap okuyorum
-sentence|i like listening to music|349|müzik dinlemeyi seviyorum
-sentence|she is cooking dinner|350|akşam yemeği pişiriyor
-sentence|i have two brothers and one sister|351|iki erkek kardeşim ve bir kız kardeşim var
-sentence|i come here every summer|352|her yaz buraya geliyorum
-sentence|turkey is a very beautiful country|353|türkiye çok güzel bir ülke
-sentence|istanbul is the largest city in turkey|354|istanbul türkiye'nin en büyük şehridir
-sentence|i want to learn more turkish|355|daha fazla türkçe öğrenmek istiyorum
-sentence|turkish is a difficult but beautiful language|356|türkçe zor ama güzel bir dil
-sentence|i practice turkish every day|357|her gün türkçe pratik yapıyorum
-sentence|drink plenty of water|358|bol su için
-sentence|what is the weather like tomorrow|359|yarın hava nasıl olacak
-sentence|i need to charge my phone|360|telefonumu şarj etmem lazım
-sentence|send me a message when you arrive|361|ulaştığında bana mesaj gönder
-sentence|i have a lot of work today|362|bugün çok işim var
-sentence|my boss is very kind|363|patronum çok nazik
-sentence|i started a new job last month|364|geçen ay yeni bir işe başladım
-sentence|i work from home on fridays|365|cuma günleri evden çalışıyorum
-sentence|let's have lunch together|366|birlikte öğle yemeği yiyelim
-phrase|may your work be easy|367|kolay gelsin
-word|young|368|genç
-sentence|you cook food to me|369|sen bana yemek yaparsın
-word|to me|370|bana
-word|to you|371|sana
-sentence|he reads them a book|372|o onlara bir kitabı okur
-sentence|i read you the newspaper|373|ben sana gazeteyi okurum
-sentence|we read you the newspapers|374|biz size gazeteleri okuruz
+id,type,en,tr
+1,word,hello,merhaba
+2,word,yes,evet
+3,word,no,hayır
+4,word,good morning,günaydın
+5,word,please,lütfen
+6,word,thanks,teşekkürler
+7,word,water,su
+8,word,food,yemek
+9,word,bread,ekmek
+10,word,milk,süt
+11,word,coffee,kahve
+12,word,tea,çay
+13,word,apple,elma
+14,word,orange,portakal
+15,word,banana,muz
+16,word,grape,üzüm
+17,word,chicken,tavuk
+18,word,fish,balık
+19,word,egg,yumurta
+20,word,cheese,peynir
+21,word,butter,tereyağı
+22,word,sugar,şeker
+23,word,salt,tuz
+24,word,oil,yağ
+25,word,rice,pirinç
+26,word,fruit,meyve
+27,word,tomato,domates
+28,word,onion,soğan
+29,word,garlic,sarımsak
+30,word,pepper,biber
+31,word,pasta,makarna
+32,word,soup,çorba
+33,word,salad,salata
+34,word,potato,patates
+35,word,dessert,tatlı
+36,word,cake,pasta
+37,word,biscuit,bisküvi
+38,word,chocolate,çikolata
+39,word,strawberry,çilek
+40,word,cherry,kiraz
+41,word,peach,şeftali
+42,word,pear,armut
+43,word,watermelon,karpuz
+44,word,melon,kavun
+45,word,lemon,limon
+46,word,yoghurt,yoğurt
+47,word,zero,sıfır
+48,word,one,bir
+49,word,two,iki
+50,word,three,üç
+51,word,four,dört
+52,word,five,beş
+53,word,six,altı
+54,word,seven,yedi
+55,word,eight,sekiz
+56,word,nine,dokuz
+57,word,ten,on
+58,word,twenty,yirmi
+59,word,fifty,elli
+60,word,hundred,yüz
+61,word,thousand,bin
+62,word,red,kırmızı
+63,word,blue,mavi
+64,word,green,yeşil
+65,word,yellow,sarı
+66,word,black,siyah
+67,word,white,beyaz
+68,word,purple,mor
+69,word,pink,pembe
+70,word,brown,kahverengi
+71,word,grey,gri
+72,word,mother,anne
+73,word,father,baba
+74,word,sister,kız kardeş
+75,word,brother,erkek kardeş
+76,word,grandmother,anneanne
+77,word,grandfather,dede
+78,word,son,oğul
+79,word,daughter,kız
+80,word,husband,eş
+81,word,husband,koca
+82,word,wife,eş
+83,word,wife,karı
+84,word,spouse,eş
+85,word,friend,arkadaş
+86,word,boyfriend,erkek arkadaş
+87,word,girlfriend,kız arkadaş
+88,word,child,çocuk
+89,word,baby,bebek
+90,word,man,adam
+91,word,woman,kadın
+92,word,boy,erkek çocuk
+93,word,girl,kız çocuk
+94,word,day,gün
+95,word,today,bugün
+96,word,yesterday,dün
+97,word,tomorrow,yarın
+98,word,morning,sabah
+99,word,evening,akşam
+100,word,night,gece
+101,word,week,hafta
+102,word,month,ay
+103,word,year,yıl
+104,word,hour,saat
+105,word,minute,dakika
+106,word,monday,pazartesi
+107,word,tuesday,salı
+108,word,wednesday,çarşamba
+109,word,thursday,perşembe
+110,word,friday,cuma
+111,word,saturday,cumartesi
+112,word,sunday,pazar
+113,word,house,ev
+114,word,street,sokak
+115,word,city,şehir
+116,word,school,okul
+117,word,hospital,hastane
+118,word,market,pazar
+119,word,airport,havalimanı
+120,word,train station,tren istasyonu
+121,word,bus stop,otobüs durağı
+122,word,car,araba
+123,word,bus,otobüs
+124,word,train,tren
+125,word,plane,uçak
+126,word,boat,tekne
+127,word,ticket,bilet
+128,word,passport,pasaport
+129,word,hotel,otel
+130,word,restaurant,restoran
+131,word,happy,mutlu
+132,word,sad,üzgün
+133,word,angry,kızgın
+134,word,tired,yorgun
+135,word,hungry,aç
+136,word,thirsty,susuz
+137,word,cold,soğuk
+138,word,hot,sıcak
+139,word,big,büyük
+140,word,small,küçük
+141,word,new,yeni
+142,word,old,eski
+143,word,good,iyi
+144,word,bad,kötü
+145,word,fast,hızlı
+146,word,slow,yavaş
+147,word,easy,kolay
+148,word,difficult,zor
+149,word,beautiful,güzel
+150,word,ugly,çirkin
+151,word,dog,köpek
+152,word,cat,kedi
+153,word,bird,kuş
+154,word,horse,at
+155,word,cow,inek
+156,word,sheep,koyun
+157,word,lion,aslan
+158,word,elephant,fil
+159,word,book,kitap
+160,word,pen,kalem
+161,word,phone,telefon
+162,word,computer,bilgisayar
+163,word,television,televizyon
+164,word,music,müzik
+165,word,movie,film
+166,word,sport,spor
+167,word,money,para
+168,word,price,fiyat
+169,word,work,iş
+170,word,name,isim
+171,word,time,zaman
+172,word,place,yer
+173,word,love,aşk
+174,word,life,hayat
+175,word,bear,ayı
+176,word,always,her zaman
+177,word,never,hiçbir zaman
+178,word,together,birlikte
+179,word,alone,yalnız
+180,word,maybe,belki
+181,word,very,çok
+182,word,also,ayrıca
+183,word,only,sadece
+184,word,first,birinci
+185,word,second,ikinci
+186,word,third,üçüncü
+187,word,last,son
+188,word,next,sonraki
+189,word,previous,önceki
+190,word,same,aynı
+191,word,different,farklı
+192,word,correct,doğru
+193,word,wrong,yanlış
+194,word,free,ücretsiz
+195,word,expensive,pahalı
+196,word,cheap,ucuz
+197,word,delicious,lezzetli
+198,word,bridge,köprü
+199,word,square,meydan
+200,word,mosque,cami
+201,word,castle,kale
+202,word,museum,müze
+203,word,guitar,gitar
+204,word,piano,piyano
+205,word,concert,konser
+206,word,theatre,tiyatro
+207,word,cinema,sinema
+208,word,party,parti
+209,word,wedding,düğün
+210,word,funeral,cenaze
+211,word,birthday,doğum günü
+212,word,newspaper,gazete
+213,word,aunt,hala
+214,word,uncle,amca
+215,word,cousin,kuzen
+216,word,nephew,yeğen
+217,word,niece,yeğen kız
+218,word,neighbour,komşu
+219,word,stranger,yabancı
+220,word,colleague,meslektaş
+221,word,boss,patron
+222,word,customer,müşteri
+223,word,tourist,turist
+224,word,pilot,pilot
+225,word,chef,şef
+226,word,waiter,garson
+227,word,lawyer,avukat
+228,word,doctor,doktor
+229,word,teacher,öğretmen
+230,word,student,öğrenci
+231,word,engineer,mühendis
+232,word,architect,mimar
+233,word,farmer,çiftçi
+234,word,painter,ressam
+235,word,writer,yazar
+236,word,singer,şarkıcı
+237,word,actor,aktör
+238,word,president,başkan
+239,word,police,polis
+240,word,civil servant,memur
+241,word,photography,fotoğrafçılık
+242,word,never mind,boşver
+243,phrase,goodbye,hoşça kal
+244,phrase,good evening,iyi akşamlar
+245,phrase,good night,iyi geceler
+246,phrase,sorry,özür dilerim
+247,phrase,thank you very much,çok teşekkür ederim
+248,phrase,you're welcome,rica ederim
+249,phrase,excuse me,affedersiniz
+250,phrase,how are you,nasılsınız
+251,phrase,i am fine,iyiyim
+252,phrase,nice to meet you,memnun oldum
+253,phrase,see you later,görüşürüz
+254,phrase,good luck,iyi şanslar
+255,phrase,happy birthday,doğum günün kutlu olsun
+256,phrase,of course,tabii ki
+257,phrase,no problem,sorun değil
+258,phrase,i know,biliyorum
+259,phrase,i don't know,bilmiyorum
+260,phrase,i understand,anlıyorum
+261,phrase,i don't understand,anlamıyorum
+262,phrase,speak slowly please,yavaş konuşun lütfen
+263,phrase,can you repeat that,tekrar eder misiniz
+264,phrase,how much is this,bu ne kadar
+265,phrase,my boyfriend,erkek arkadaşım
+266,phrase,my girlfriend,kız arkadaşım
+267,phrase,how far is it,ne kadar uzakta
+268,phrase,i am sick,hastayım
+269,phrase,i am lost,kayboldum
+270,phrase,i need help,yardıma ihtiyacım var
+271,phrase,what time is it,saat kaç
+272,phrase,last week,geçen hafta
+273,phrase,next week,gelecek hafta
+274,phrase,last year,geçen yıl
+275,phrase,next year,gelecek yıl
+276,phrase,all day,tüm gün
+277,phrase,every day,her gün
+278,phrase,i think so,sanırım öyle
+279,phrase,right now,şu an
+280,phrase,step by step,adım adım
+281,phrase,day by day,gün geçtikçe
+282,phrase,little by little,yavaş yavaş
+283,phrase,get well soon,geçmiş olsun
+284,phrase,bon appetit,afiyet olsun
+285,phrase,have a safe trip,iyi yolculuklar
+286,phrase,mobile phone,cep telefonu
+287,phrase,phone number,telefon numarası
+288,phrase,email address,e-posta adresi
+289,phrase,social media,sosyal medya
+290,phrase,charging cable,şarj kablosu
+291,phrase,good idea,iyi fikir
+292,phrase,bad idea,kötü fikir
+293,phrase,well done,aferin
+294,phrase,keep going,devam et
+295,phrase,almost there,neredeyse bitti
+296,phrase,take care,kendine iyi bak
+297,phrase,calm down,sakin ol
+298,phrase,hurry up,acele et
+299,phrase,long time no see,çok oldu görüşmedik
+300,phrase,miss you,seni özledim
+301,phrase,i agree,katılıyorum
+302,phrase,i disagree,katılmıyorum
+303,phrase,i am not sure,emin değilim
+304,phrase,i hope so,umarım öyle
+305,phrase,good for you,senin için iyi
+306,phrase,as soon as possible,en kısa sürede
+307,phrase,the day after tomorrow,öbür gün
+308,phrase,the day before yesterday,evvelsi gün
+309,phrase,spring break,bahar tatili
+310,phrase,summer holiday,yaz tatili
+311,phrase,winter break,kış tatili
+312,phrase,school holiday,okul tatili
+313,phrase,sooner or later,er ya da geç
+314,phrase,so far so good,şimdiye kadar iyi
+315,phrase,no worries,sorun değil
+316,phrase,don't worry,merak etme
+317,phrase,be careful,dikkatli ol
+318,sentence,i am learning turkish,türkçe öğreniyorum
+319,sentence,what is your name,adın ne
+320,sentence,my name is marco,benim adım marco
+321,sentence,where are you from,nerelisiniz
+322,sentence,i am from italy,italya'dan geliyorum
+323,sentence,i live in istanbul,istanbul'da yaşıyorum
+324,sentence,do you speak english,ingilizce biliyor musunuz
+325,sentence,i don't speak turkish well,türkçeyi iyi konuşamıyorum
+326,sentence,how old are you,kaç yaşındasınız
+327,sentence,i am twenty five years old,yirmi beş yaşındayım
+328,sentence,i am very thirsty,çok susamış oldum
+329,sentence,where do you live,nerede yaşıyorsunuz
+330,sentence,i would like a glass of water,bir bardak su istiyorum
+331,sentence,the food was very good,yemek çok iyiydi
+332,sentence,i like turkish food very much,türk yemeğini çok seviyorum
+333,sentence,this city is very beautiful,bu şehir çok güzel
+334,sentence,i want to visit the museum,müzeyi ziyaret etmek istiyorum
+335,sentence,i took many photos today,bugün çok fotoğraf çektim
+336,sentence,we are going to the beach tomorrow,yarın plaja gidiyoruz
+337,sentence,the sea is very cold today,bugün deniz çok soğuk
+338,sentence,i am studying at university,üniversitede okuyorum
+339,sentence,my job is teaching,mesleğim öğretmenlik
+340,sentence,i work in an office,bir ofiste çalışıyorum
+341,sentence,i wake up at seven in the morning,sabah yedide uyanıyorum
+342,sentence,i go to work by bus,işe otobüsle gidiyorum
+343,sentence,i read a book every night,her gece kitap okuyorum
+344,sentence,i like listening to music,müzik dinlemeyi seviyorum
+345,sentence,she is cooking dinner,akşam yemeği pişiriyor
+346,sentence,i have two brothers and one sister,iki erkek kardeşim ve bir kız kardeşim var
+347,sentence,i come here every summer,her yaz buraya geliyorum
+348,sentence,turkey is a very beautiful country,türkiye çok güzel bir ülke
+349,sentence,istanbul is the largest city in turkey,istanbul türkiye'nin en büyük şehridir
+350,sentence,i want to learn more turkish,daha fazla türkçe öğrenmek istiyorum
+351,sentence,turkish is a difficult but beautiful language,türkçe zor ama güzel bir dil
+352,sentence,i practice turkish every day,her gün türkçe pratik yapıyorum
+353,sentence,drink plenty of water,bol su için
+354,sentence,what is the weather like tomorrow,yarın hava nasıl olacak
+355,sentence,i need to charge my phone,telefonumu şarj etmem lazım
+356,sentence,send me a message when you arrive,ulaştığında bana mesaj gönder
+357,sentence,i have a lot of work today,bugün çok işim var
+358,sentence,my boss is very kind,patronum çok nazik
+359,sentence,i started a new job last month,geçen ay yeni bir işe başladım
+360,sentence,i work from home on fridays,cuma günleri evden çalışıyorum
+361,sentence,let's have lunch together,birlikte öğle yemeği yiyelim
+362,phrase,may your work be easy,kolay gelsin
+363,word,young,genç
+364,sentence,you cook food to me,sen bana yemek yaparsın
+365,word,to me,bana
+366,word,to you,sana
+367,sentence,he reads them a book,o onlara bir kitabı okur
+368,sentence,i read you the newspaper,ben sana gazeteyi okurum
+369,sentence,we read you the newspapers,biz size gazeteleri okuruz
+370,word,come,gel
+371,word,squishy,yumuşak
+372,sentence,what is it,o ne
+373,sentence,who is he,o kim
+374,word,how,nasıl
+375,word,who,kim
+376,word,ne,what
+377,word,whose,kimin
+378,sentence,whose tea,çay kimin
+379,word,why,neden
+380,phrase,where are you,neredesin
+381,word,where,nerede
+382,word,question,soru
+383,word,cevap,answer
+384,sentence,which dog is yours,hangi köpek senin
+385,sentence,how many,kaç tane
+386,sentence,how many cats do you have,kaç tane kedi var
+387,sentence,health to your hands,ellerine sağlık
+388,sentence,what does it mean,ne demek
+389,phrase,health to your hands,ellerinize sağlık
+390,phrase,i’m learning,öğreniyorum
+391,word,patisserie,pastane
+392,word,post office,postane
+393,phrase,that’s bad,bu kötü
+394,word,tizio,lavuk
+395,sentence,what’s done is done,olanlar oldu
+396,sentence,i’m glad you exist,iyi ki varsın
+397,sentence,i'm full,ben tokum
+398,sentence,i am hungry,ben açım
+399,sentence,forget about it,boş ver
+400,word,late,geç
+401,sentence,don’t be late,geç kalma
+402,word,perfect,mükemmel
+403,word,after,sonra
+404,sentence,what’s his name,adı ne
+405,word,always,hep
+406,phrase,eccome,hem de nasıl
+407,word,dream,rüya
+408,phrase,sweet dreams,tatlı rüyalar
+409,sentence,i saw you and i felt better,seni gördüm daha iyi oldum
+410,sentence,i love you more,seni daha çok seviyorum
+411,sentence,what happened,ne oldu
+412,word,skirt,etek
+413,word,dress,elbise
+414,word,shirt,gömlek
+415,word,wait,beklemek
+416,sentence,are you single,bekar mısın
+417,sentence,i really wanted it,gözüm kaldı
+418,word,my little one,yavrum
