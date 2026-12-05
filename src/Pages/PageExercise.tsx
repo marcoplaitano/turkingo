@@ -73,7 +73,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
     // Plus 1 because the last one doesn't seem to get registered.
     if ((numExercisesCorrect + 1) / NUM_EXERCISES_PER_LESSON >= 0.7) {
       const newNumFreezes = await increaseStreakFreezes();
-      if (numFreezes !== newNumFreezes) {
+      if (numFreezes && numFreezes < newNumFreezes) {
         setFreezesNum(newNumFreezes);
         setChangedNumFreezes(true);
       }
@@ -142,6 +142,9 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       setNumExercisesSkipped(0);
       setExercisesFailed([]);
       setReviewQueue(null);
+      setChangedNumStreak(false);
+      setChangedIsFrozen(false);
+      setChangedNumFreezes(false);
       setLessonEnded(false);
       setSaved(data.length > 0 ? createRandomExercise(data) : null);
     }
@@ -160,7 +163,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   }
 
   else if (updatingStreak) {
-    return <Loader text="" />
+    return <Loader text="Checking the scores..." />
   }
 
   else if (lessonEnded) {
@@ -203,7 +206,10 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       <div id="bottom-menu-container">
         <div id="progress-and-skip-container">
           <ButtonInfo enabled={result === null} infoText={exerciseInfo} />
-          {(reviewQueue === null) && <ProgressBar exerciseNum={exerciseNum} status={progress} />}
+          {reviewQueue === null
+            && <ProgressBar exerciseNum={exerciseNum} status={progress} />
+            || <p style={{ width: "100%", textAlign: "center" }}>Review your mistakes</p>
+          }
           <ButtonSkip enabled={result === null} onSkip={skipExercise} />
         </div>
       </div>

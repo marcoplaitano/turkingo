@@ -118,7 +118,7 @@ export function AuthForm() {
       </header>
       <div className="auth-container">
 
-        <p>A no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
+        <p>Learn Turkish. No subscription, no catch.</p>
 
         <div className="auth-card">
 

@@ -234,7 +234,7 @@ export default function PageData({ data, setData }: PropsPageData) {
           <input
             type="text"
             id="input-tr"
-            placeholder="Turkish..."
+            placeholder="Türkçe..."
             autoComplete="off"
             value={inputTR}
             onChange={(e) => setInputTR(e.target.value)}

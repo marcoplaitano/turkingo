@@ -29,8 +29,6 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
-+ Better sign in page, welcome screen, welcome text
-
 + Page to change password in settings page
 + Button to delete account in settings page
 

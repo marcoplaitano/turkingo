@@ -11,7 +11,7 @@ export const MAX_STREAK_FREEZES = 3;
 
 export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
 
-export const NUM_EXERCISES_PER_LESSON = 2;
+export const NUM_EXERCISES_PER_LESSON = 10;
 
 export const BLANK_STR = "______";
 
@@ -206,12 +206,19 @@ async function setNumFreezes(num: number): Promise<void> {
     throw error;
 }
 
-export async function increaseStreakFreezes(delta: number = 1): Promise<number> {
+// Always increase by 1.
+export async function increaseStreakFreezes(): Promise<number> {
   const curr = await getNumFreezes();
   // Limit to upper bound.
-  if (curr + delta <= MAX_STREAK_FREEZES)
-    await setNumFreezes(curr + delta);
-  return curr + delta;
+  if (curr == MAX_STREAK_FREEZES)
+    return curr;
+  // This shouldn't happen.
+  else if (curr > MAX_STREAK_FREEZES) {
+    await setNumFreezes(MAX_STREAK_FREEZES);
+    return MAX_STREAK_FREEZES;
+  }
+  await setNumFreezes(curr + 1);
+  return curr + 1;
 }
 
 async function decreaseStreakFreezes(delta: number = 1): Promise<void> {
