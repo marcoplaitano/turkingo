@@ -90,18 +90,38 @@ html.dark {
 }
 
 /* Soft periwinkle (#7287FD) and pale accent (#F1F3FF) drift */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.ambient-bg::before,
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  filter: blur(80px);
+  opacity: 0.75;
+  will-change: transform;
+}
+
+/* Soft periwinkle (#7287FD) and pale accent (#F1F3FF) drift */
 .ambient-bg::before {
   background:
-    radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--color-accent) 32%, transparent) 0%, transparent 55%),
-    radial-gradient(circle at 75% 70%, var(--color-accent-bg) 0%, transparent 60%);
+    radial-gradient(circle at 20% 75%, color-mix(in srgb, var(--color-accent) 32%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 75% 30%, var(--color-accent-bg) 0%, transparent 60%);
   animation: drift-primary 18s ease-in-out infinite alternate;
 }
 
 /* Warm coral (#FF6B6B) and light surface (#F8F9FA) counter-drift */
 .ambient-bg::after {
   background:
-    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--color-red) 20%, transparent) 0%, transparent 50%),
-    radial-gradient(circle at 30% 80%, var(--color-background) 0%, transparent 55%);
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--color-red) 20%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 30% 20%, var(--color-background) 0%, transparent 55%);
   animation: drift-secondary 22s ease-in-out infinite alternate-reverse;
 }
 
