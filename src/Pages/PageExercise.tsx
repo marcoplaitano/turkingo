@@ -16,6 +16,7 @@ import ProgressBar from '../Elements/ProgressBar.tsx';
 import EndOfLesson from '../Elements/EndOfLesson.tsx';
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
+import Loader from '../Elements/Loader.tsx';
 
 interface PropsPageExercise {
   numFreezes: number | null;
@@ -45,6 +46,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   const [changedNumStreak, setChangedNumStreak] = useState(false);
   const [changedNumFreezes, setChangedNumFreezes] = useState(false);
   const [changedIsFrozen, setChangedIsFrozen] = useState(false);
+  const [updatingStreak, setUpdatingStreak] = useState(false);
 
   // Create a random exercise to display.
   const [saved, setSaved] = useState<SavedExercise | null>(
@@ -52,6 +54,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   );
 
   async function handleStreakAfterLesson() {
+    setUpdatingStreak(true);
     // Handle streak number.
     if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
       const newStreakNum = await updateStreak();
@@ -75,6 +78,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
         setChangedNumFreezes(true);
       }
     }
+    setUpdatingStreak(false);
   }
 
   async function nextExercise() {
@@ -153,6 +157,10 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
     return (
       <ErrorComponent message="No input data!" details="Either the database is empty or it failed to load." />
     );
+  }
+
+  else if (updatingStreak) {
+    return <Loader text="" />
   }
 
   else if (lessonEnded) {

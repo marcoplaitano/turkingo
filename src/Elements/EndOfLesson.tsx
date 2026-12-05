@@ -1,4 +1,14 @@
+import { useState } from 'react';
 import '../style/EndOfLesson.css'
+
+const sentences = [
+  "Consistency beats intensity.",
+  "Be a good man. Practice every day!",
+  "Keep learning something new.",
+  "Every day is a new opportunity.",
+  "Stay curious!",
+  "Keep the momentum going!"
+];
 
 interface PropsEndOfLesson {
   changedStreakNum: boolean;
@@ -8,6 +18,8 @@ interface PropsEndOfLesson {
 }
 
 export default function EndOfLesson({ changedStreakNum, changedNumFreezes, changedStreakFrozen, onDone, }: PropsEndOfLesson) {
+  const [sentence, _] = useState<string>(sentences[Math.floor(Math.random() * sentences.length)]);
+
   return (
     <section className="completion-card" aria-labelledby="lesson-completed-title">
       <div className="completion-badge" aria-hidden="true">
@@ -39,9 +51,7 @@ export default function EndOfLesson({ changedStreakNum, changedNumFreezes, chang
         </ul>
       }
 
-      <p className="completion-subtitle">
-        Consistency beats intensity. Keep the momentum going!
-      </p>
+      <p className="completion-subtitle">{sentence}</p>
 
       <div className="completion-actions">
         <button
