@@ -194,8 +194,8 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
 
   return (
     <>
-      <main>
-        <div className="app">
+      <main style={{ display: "flex" }}>
+        <div id="exercise-outer-container">
           {data && data.length > 0 && saved && renderExercise(saved)}
           <div id="btn-next-container">
             {result !== null && <ButtonNext status={result} onNext={nextExercise} />}

@@ -1,37 +1,10 @@
-html,
-body {
-  height: 100%;
-}
-
-body {
+#exercise-outer-container {
   display: flex;
   flex-direction: column;
-}
-
-header {
-  flex-shrink: 0;
-}
-
-main {
   flex: 1;
-  overflow-y: auto;
-}
-@media screen and (min-height:700px) {
-  .app {
-    margin-top: 4rem;
-  }
-}
-
-.app {
-  display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   overflow-y: auto;
-}
-
-.app h2 {
-  margin: 0.8rem 0 4rem;
 }
 
 /* ***** DELETE/CHECK BUTTONS ***** */
