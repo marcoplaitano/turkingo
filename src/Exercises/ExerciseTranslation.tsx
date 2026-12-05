@@ -50,7 +50,7 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
         <p className="exercise-question">{exerciseConf.question}</p>
         <div className="exercise-answers">
 
-          {((checked && !correct) || skipped)
+          {((checked && (userInput.trim().toLowerCase() !== exerciseConf.answer)) || skipped)
             && (
               <p className="exercise-feedback">
                 {exerciseConf.answer}
