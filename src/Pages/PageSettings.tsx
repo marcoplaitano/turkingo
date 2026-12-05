@@ -1,9 +1,10 @@
 import '../style/PageSettings.css'
 
-import { resetStreak, type ThemeType } from "../globals";
+import { type ThemeType } from "../globals";
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/Toast';
 import { useCallback, useEffect, useState } from 'react';
+import { DBStreak } from '../database/streak';
 
 interface PropsPageSettings {
   setStreakNum: (streakNum: number) => void;
@@ -31,7 +32,7 @@ export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFro
   // ── Settings callbacks ──────────────────────────────────────────────────────────
   const handleResetStreak = async () => {
     try {
-      await resetStreak();
+      await DBStreak.resetStreak();
       setStreakNum(0);
       setFreezesNum(0);
       setStreakFrozen(false);

@@ -1,7 +1,7 @@
 import '../style/PageExercise.css'
 
 import { useState, useEffect } from "react";
-import { increaseStreakFreezes, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
+import { LanguageItemData, NUM_EXERCISES_PER_LESSON } from "../globals.tsx";
 import { ExerciseResult } from "../globals.tsx";
 
 import ExerciseTranslation from '../Exercises/ExerciseTranslation.tsx';
@@ -17,6 +17,7 @@ import EndOfLesson from '../Elements/EndOfLesson.tsx';
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 import Loader from '../Elements/Loader.tsx';
+import { DBStreak } from '../database/streak.ts';
 
 interface PropsPageExercise {
   numFreezes: number | null;
@@ -57,7 +58,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
     setUpdatingStreak(true);
     // Handle streak number.
     if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
-      const newStreakNum = await updateStreak();
+      const newStreakNum = await DBStreak.updateStreak();
       if (newStreakNum !== null) {
         setStreakNum(newStreakNum);
         setChangedNumStreak(true);
@@ -68,11 +69,10 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       }
     }
 
-    console.log(numExercisesCorrect / NUM_EXERCISES_PER_LESSON);
     // Handle streak freezes.
     // Plus 1 because the last one doesn't seem to get registered.
     if ((numExercisesCorrect + 1) / NUM_EXERCISES_PER_LESSON >= 0.7) {
-      const newNumFreezes = await increaseStreakFreezes();
+      const newNumFreezes = await DBStreak.increaseStreakFreezes();
       if (numFreezes && numFreezes < newNumFreezes) {
         setFreezesNum(newNumFreezes);
         setChangedNumFreezes(true);

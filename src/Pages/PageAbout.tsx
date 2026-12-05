@@ -1,6 +1,5 @@
+import { MAX_STREAK_FREEZES } from '../database/streak';
 import '../style/PageAbout.css'
-
-import { MAX_STREAK_FREEZES } from "../globals";
 
 interface PropsPageAbout {
   username: string;
@@ -24,7 +23,7 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
               <div className="stat-box streak">
                 <span className="stat-icon">🔥</span>
                 <div className="stat-info">
-                  <span className="stat-value">{streakNum} Days</span>
+                  <span className="stat-value">{streakNum} {streakNum === 1 ? "Day" : "Days"}</span>
                   <span className="stat-label">Current Streak</span>
                 </div>
               </div>

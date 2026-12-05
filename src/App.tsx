@@ -1,10 +1,13 @@
 import Navbar from "./Elements/Navbar.tsx";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { DB_CLIENT, DB_TABLE_USER_LANGUAGEDATA, getUsername, initStreak, LanguageItemData, type RawItem } from "./globals.tsx";
+import { DB_CLIENT, LanguageItemData } from "./globals.tsx";
 import Loader from "./Elements/Loader.tsx";
 import ErrorComponent from "./Elements/ErrorComponent.tsx";
 import { useToast } from "./context/Toast.tsx";
 import { usePage } from "./context/PageContext.tsx";
+import { DBProfile } from "./database/profile.ts";
+import { DBStreak } from "./database/streak.ts";
+import { DBLanguageData } from "./database/languageData.ts";
 
 const PageExercise = lazy(() => import("./Pages/PageExercise.tsx"));
 const PageData = lazy(() => import("./Pages/PageData.tsx"));
@@ -29,19 +32,17 @@ export default function App() {
     setLoadError(null);
     try {
       // Load streak state from database.
-      const { streakNum, freezesNum, isFrozen } = await initStreak();
-      if (isFrozen)
+      const streakState = await DBStreak.initStreak();
+      if (streakState.isFrozen)
         toast("Your streak is frozen!", "streak");
-      setStreakNum(streakNum);
-      setStreakFrozen(isFrozen);
-      setNumFreezes(freezesNum);
-      // Load username from database.
-      setUsername(await getUsername());
+      setStreakNum(streakState.streakNum);
+      setStreakFrozen(streakState.isFrozen);
+      setNumFreezes(streakState.freezesNum);
+      // Load user data from database.
+      const userData = await DBProfile.getUserData();
+      setUsername(userData.username);
       // Load language data from database.
-      const res = await DB_CLIENT.from(DB_TABLE_USER_LANGUAGEDATA).select("*", { count: "exact" }).order("id", { ascending: true });
-      if (res.status !== 200)
-        throw new Error(res.error?.message ?? "DB error");
-      setData((res.data as RawItem[]).map((r) => new LanguageItemData(r)));
+      setData(await DBLanguageData.getData());
     } catch (err) {
       setLoadError(String(err));
     } finally {
