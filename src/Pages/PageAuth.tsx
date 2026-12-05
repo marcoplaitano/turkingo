@@ -8,6 +8,7 @@ import Title from "../Elements/Title";
 import { usePage } from '../context/PageContext';
 import { useToast } from '../context/Toast';
 import { DB_CLIENT } from '../globals';
+import PagePasswordForgot from './PagePasswordForgot';
 
 export function AuthForm() {
   const toast = useToast();
@@ -25,6 +26,7 @@ export function AuthForm() {
 
   // When true the input and buttons are disabled.
   const [loading, setLoading] = useState(false);
+  const [showPasswordForgot, setShowPasswordForgot] = useState(false);
 
   const { signUp, signIn } = useAuth();
 
@@ -90,6 +92,11 @@ export function AuthForm() {
     }
   }
 
+  if (showPasswordForgot)
+    return (
+      <PagePasswordForgot setShowThis={setShowPasswordForgot} />
+    );
+
   if (registrationDone)
     return (
       <>
@@ -114,7 +121,6 @@ export function AuthForm() {
         <p>A no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
 
         <div className="auth-card">
-
 
           {isRegister && (
             <div className="form-group">
@@ -216,7 +222,7 @@ export function AuthForm() {
             <div className="auth-forgot">
               <p>{"Forgot your password? "}
                 <a
-                  onClick={() => { console.log("IDK WHAT TO DO!!"); }}
+                  onClick={() => { setShowPasswordForgot(true); }}
                   aria-disabled={loading}
                   className={loading && "disabled" || ""}
                 >

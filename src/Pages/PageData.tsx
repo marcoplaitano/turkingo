@@ -256,7 +256,7 @@ export default function PageData({ data, setData }: PropsPageData) {
           <button className="btn" id="btn-add" onClick={handleAdd}>Add</button>
         </div>
 
-        <h2>Download</h2>
+        <h2>Download CSV</h2>
         <div className="download-container">
           <button className="btn" id="btn-download" onClick={() => downloadCsv(data)}>
             Download

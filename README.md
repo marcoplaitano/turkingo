@@ -31,8 +31,8 @@ I also add more examples with a form in the *Data* page.
 
 + Better sign in page, welcome screen, welcome text
 
-+ Button to change password in settings
-+ Button to delete account in settings
++ Page to change password in settings page
++ Button to delete account in settings page
 
 + Sounds and vibrations on:
     - button presses
