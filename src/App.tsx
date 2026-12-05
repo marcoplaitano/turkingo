@@ -60,7 +60,7 @@ export default function App() {
         <>
           {!loadError && !loading &&
             <div style={{ display: currentPage === "Exercise" ? "contents" : "none" }}>
-              <PageExercise setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} data={data} />
+              <PageExercise numFreezes={numFreezes} streakFrozen={streakFrozen} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} data={data} />
             </div>
           }
 

@@ -11,7 +11,7 @@ export const MAX_STREAK_FREEZES = 3;
 
 export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
 
-export const NUM_EXERCISES_PER_LESSON = 10;
+export const NUM_EXERCISES_PER_LESSON = 2;
 
 export const BLANK_STR = "______";
 
@@ -55,6 +55,18 @@ export class LanguageItemData {
   getLanguageEN(): string { return this.raw.en; }
   getLanguageTR(): string { return this.raw.tr }
   getTranslation(str: string): string { return str === this.getLanguageEN() ? this.getLanguageTR() : this.getLanguageEN(); }
+}
+
+export async function getUsername(): Promise<string> {
+  const { data, error } = await DB_CLIENT
+    .from(DB_TABLE_USER_PROFILE)
+    .select("username")
+    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
+    .single();
+  if (error)
+    throw error;
+
+  return data.username;
 }
 
 
@@ -117,16 +129,10 @@ export function levenshtein(a: string, b: string): number {
 // STREAK FUNCTIONS
 //////////////////////////////////////////////////
 
-export async function getUsername(): Promise<string> {
-  const { data, error } = await DB_CLIENT
-    .from(DB_TABLE_USER_PROFILE)
-    .select("username")
-    .eq("user_id", (await DB_CLIENT.auth.getUser()).data.user!.id)
-    .single();
-  if (error)
-    throw error;
-
-  return data.username;
+export interface StreakState {
+  streakNum: number;
+  freezesNum: number;
+  isFrozen: boolean;
 }
 
 export async function getStreak(): Promise<number> {
@@ -150,14 +156,14 @@ async function setStreak(num: number): Promise<void> {
     throw error;
 }
 
-export async function updateStreak(): Promise<boolean> {
+export async function updateStreak(): Promise<number | null> {
   if (await getStreakDate() === TODAY_DATE)
-    return false;
+    return null;
   const streakNum = await getStreak() + 1;
   await setStreak(streakNum);
   await setStreakDate(TODAY_DATE);
-  await setStreakFrozen(false)
-  return true;
+  await setStreakFrozen(false);
+  return streakNum;
 }
 
 export async function getStreakDate(): Promise<string | null> {
@@ -200,11 +206,12 @@ async function setNumFreezes(num: number): Promise<void> {
     throw error;
 }
 
-export async function increaseStreakFreezes(delta: number = 1): Promise<void> {
+export async function increaseStreakFreezes(delta: number = 1): Promise<number> {
   const curr = await getNumFreezes();
   // Limit to upper bound.
   if (curr + delta <= MAX_STREAK_FREEZES)
     await setNumFreezes(curr + delta);
+  return curr + delta;
 }
 
 async function decreaseStreakFreezes(delta: number = 1): Promise<void> {
@@ -275,11 +282,6 @@ export async function resetStreak(): Promise<void> {
   await setNumFreezes(0);
 }
 
-export interface StreakState {
-  streakNum: number;
-  freezesNum: number;
-  isFrozen: boolean;
-}
 export async function initStreak(): Promise<StreakState> {
   const lastStreakDate = await getStreakDate();
   const lastFreezeDate = await getFreezeDate();

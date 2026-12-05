@@ -2,22 +2,6 @@
   margin-top: 2rem;
 }
 
-:root {
-  --color-fg-streak: #FE640B;
-  --color-bg-streak: #FFF1E6;
-  --color-bg-freeze: #E6F6FD;
-  --color-border-streak: #FFD8A8;
-  --color-border-freeze: #BAE6FD;
-  --color-fg-freeze: #04A5E5;
-}
-
-html.dark {
-  --color-bg-streak: rgba(250, 179, 135, 0.12);
-  --color-fg-streak: #FAB387;
-  --color-bg-freeze: rgba(137, 220, 235, 0.12);
-  --color-fg-freeze: #89DCEB;
-}
-
 .progress-container {
   margin: 1rem auto;
 }

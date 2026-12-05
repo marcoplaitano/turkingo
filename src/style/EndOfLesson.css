@@ -1,0 +1,69 @@
+.completion-card {
+  margin: auto;
+  text-align: center;
+  border-radius: 16px;
+  animation: completionEnter 0.6s ease-out;
+}
+
+.completion-badge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0;
+  border-radius: 50%;
+  color: var(--color-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.completion-milestones {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.milestone-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.2rem;
+  color: var(--color-fg-streak);
+  background: var(--color-bg-streak);
+  border: 2px solid;
+  border-color: var(--color-border-streak);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+}
+
+#milestone-freezes {
+  color: var(--color-fg-freeze);
+  background: var(--color-bg-freeze);
+  border-color: var(--color-border-freeze);
+}
+
+.completion-subtitle {
+  margin: 3.2rem 0 2.4rem;
+  line-height: 1.5;
+}
+
+.completion-actions {
+  width: 60%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@keyframes completionEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

@@ -16,7 +16,6 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
   }, [setInfo]);
 
   const [checked, setChecked] = useState(false);
-  const [correct, setCorrect] = useState(false);
   const [userInput, setUserInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -38,7 +37,6 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
     const dist = levenshtein(norm, normAns);
     const isCorrect = dist === 0;
     const hasMinorTypo = dist > 0 && dist <= 1;
-    setCorrect(isCorrect);
     setChecked(true);
     onCheck((isCorrect || hasMinorTypo) && ExerciseResult.CORRECT || ExerciseResult.FAILED);
   };

@@ -34,6 +34,10 @@ I also add more examples with a form in the *Data* page.
 + Page to change password in settings page
 + Button to delete account in settings page
 
++ xp points and levels
+    - each correct exercise gains N points
+    - every M points (exponential) new level
+
 + Sounds and vibrations on:
     - button presses
     - exercise result

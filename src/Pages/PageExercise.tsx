@@ -1,9 +1,8 @@
 import '../style/PageExercise.css'
 
 import { useState, useEffect } from "react";
-import { getNumFreezes, getStreak, increaseStreakFreezes, isStreakFrozen, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
+import { increaseStreakFreezes, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
 import { ExerciseResult } from "../globals.tsx";
-import { useToast } from "../context/Toast.tsx";
 
 import ExerciseTranslation from '../Exercises/ExerciseTranslation.tsx';
 import ExerciseMatchPairs from '../Exercises/ExerciseMatchPairs.tsx';
@@ -19,14 +18,15 @@ import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 
 interface PropsPageExercise {
+  numFreezes: number | null;
+  streakFrozen: boolean | null;
   setStreakNum: (streakNum: number) => void;
   setFreezesNum: (freezesNum: number) => void;
   setStreakFrozen: (frozen: boolean) => void;
   data: LanguageItemData[];
 }
 
-export default function PageExercise({ setStreakNum, setFreezesNum, setStreakFrozen, data }: PropsPageExercise) {
-  const toast = useToast();
+export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, setFreezesNum, setStreakFrozen, data }: PropsPageExercise) {
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
   const [exerciseInfo, setExerciseInfo] = useState<string>("");
@@ -42,6 +42,10 @@ export default function PageExercise({ setStreakNum, setFreezesNum, setStreakFro
   // (the one currently on screen is "saved", not in the queue).
   const [reviewQueue, setReviewQueue] = useState<SavedExercise[] | null>(null);
 
+  const [changedNumStreak, setChangedNumStreak] = useState(false);
+  const [changedNumFreezes, setChangedNumFreezes] = useState(false);
+  const [changedIsFrozen, setChangedIsFrozen] = useState(false);
+
   // Create a random exercise to display.
   const [saved, setSaved] = useState<SavedExercise | null>(
     () => (data.length > 0 ? createRandomExercise(data) : null)
@@ -50,19 +54,26 @@ export default function PageExercise({ setStreakNum, setFreezesNum, setStreakFro
   async function handleStreakAfterLesson() {
     // Handle streak number.
     if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
-      const updated = await updateStreak();
-      if (updated) {
-        const newStreakNum = await getStreak();
-        const isFrozen = await isStreakFrozen();
+      const newStreakNum = await updateStreak();
+      if (newStreakNum !== null) {
         setStreakNum(newStreakNum);
-        setStreakFrozen(isFrozen);
-        toast(`Streak increased to 🔥${newStreakNum} days!`, "streak");
+        setChangedNumStreak(true);
+        if (streakFrozen) {
+          setStreakFrozen(false);
+          setChangedIsFrozen(true);
+        }
       }
     }
+
+    console.log(numExercisesCorrect / NUM_EXERCISES_PER_LESSON);
     // Handle streak freezes.
-    if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
-      await increaseStreakFreezes();
-      setFreezesNum(await getNumFreezes());
+    // Plus 1 because the last one doesn't seem to get registered.
+    if ((numExercisesCorrect + 1) / NUM_EXERCISES_PER_LESSON >= 0.7) {
+      const newNumFreezes = await increaseStreakFreezes();
+      if (numFreezes !== newNumFreezes) {
+        setFreezesNum(newNumFreezes);
+        setChangedNumFreezes(true);
+      }
     }
   }
 
@@ -148,7 +159,12 @@ export default function PageExercise({ setStreakNum, setFreezesNum, setStreakFro
     return (
       <main>
         <div className="app">
-          <EndOfLesson onDone={setLessonEnded} />
+          <EndOfLesson
+            changedStreakNum={changedNumStreak}
+            changedNumFreezes={changedNumFreezes}
+            changedStreakFrozen={changedIsFrozen}
+            onDone={setLessonEnded}
+          />
         </div>
       </main>
     );
