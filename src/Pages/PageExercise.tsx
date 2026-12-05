@@ -169,14 +169,12 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   else if (lessonEnded) {
     return (
       <main>
-        <div className="app">
-          <EndOfLesson
-            changedStreakNum={changedNumStreak}
-            changedNumFreezes={changedNumFreezes}
-            changedStreakFrozen={changedIsFrozen}
-            onDone={setLessonEnded}
-          />
-        </div>
+        <EndOfLesson
+          changedStreakNum={changedNumStreak}
+          changedNumFreezes={changedNumFreezes}
+          changedStreakFrozen={changedIsFrozen}
+          onDone={setLessonEnded}
+        />
       </main>
     );
   }
@@ -199,7 +197,9 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       <main>
         <div className="app">
           {data && data.length > 0 && saved && renderExercise(saved)}
-          {result !== null && <ButtonNext status={result} onNext={nextExercise} />}
+          <div id="btn-next-container">
+            {result !== null && <ButtonNext status={result} onNext={nextExercise} />}
+          </div>
         </div>
       </main>
 

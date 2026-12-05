@@ -6,7 +6,6 @@ const sentences = [
   "Be a good man. Practice every day!",
   "Keep learning something new.",
   "Every day is a new opportunity.",
-  "Stay curious!",
   "Keep the momentum going!"
 ];
 
@@ -59,7 +58,7 @@ export default function EndOfLesson({ changedStreakNum, changedNumFreezes, chang
           className="btn btn-next"
           onClick={() => onDone(false)}
         >
-          Next lesson
+          New lesson
         </button>
       </div>
     </section>
