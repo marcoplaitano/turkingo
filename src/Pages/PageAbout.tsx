@@ -16,7 +16,7 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
           {username && <h2>Hi, {username}!</h2>}
           <p>This is a no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
 
-          <hr />
+          <br />
 
           <h2>Your Progress</h2>
           <div className="progress-container">
@@ -46,10 +46,10 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
               your streak.</p>
           </div>
 
-          <hr />
+          <br />
           <h2>Author</h2>
           <p>Marco Plaitano</p>
-          <br /><p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
+          <p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
 
         </article>
       </main >

@@ -24,8 +24,8 @@
   --box-shadow-button: 0 2px 4px #0000000a;
   --color-skip-btn-fg: var(--color-accent);
   --color-skip-btn-bg: #DCE0E8;
-  --color-input-bg: var(--color-button-bg);
   --color-transparent: #FF000000;
+  --color-input-bg: var(--color-transparent);
   --color-toast-info-bg: var(--color-background);
   --color-toast-info-border: var(--color-accent);
   --color-toast-info-icon: var(--color-accent);
@@ -66,7 +66,7 @@ html.dark {
   --color-toast-error-bg: var(--color-background);
   --color-toast-error-border: var(--color-red);
   --color-toast-error-icon: var(--color-red);
-  --color-progress-bar-bg: #232635;
+  --color-progress-bar-bg: var(--color-button-bg);
 }
 
 /* ***** GRADIENT ANIMATED BACKGROUND COLOR ***** */
