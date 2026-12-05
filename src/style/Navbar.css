@@ -39,7 +39,8 @@ header nav button {
   text-decoration: underline;
   text-decoration-color: var(--color-text2-underline);
   text-decoration-thickness: 1px;
-  background-color: var(--color-background);
+  background-color: var(--color-transparent);
+  box-shadow: none;
   margin: 0;
 }
 
@@ -61,7 +62,7 @@ header nav button.navbar-curr-page {
   text-decoration: none;
   cursor: default;
   color: var(--color-accent);
-  background-color: var(--color-accent-bg);
+  background-color: var(--color-transparent);
 }
 
 @media screen and (min-width:770px) {

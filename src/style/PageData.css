@@ -10,7 +10,6 @@
   display: flex;
   gap: 0.35rem;
   padding: 0.25rem;
-  background-color: var(--color-button-bg);
   border-radius: var(--border-radius);
   margin-bottom: 1rem;
 }
@@ -100,7 +99,7 @@ tbody td {
 }
 
 tbody td mark {
-  background-color: var(--color-background);
+  background-color: var(--color-transparent);
   color: var(--color-accent);
   font-weight: 700;
 }

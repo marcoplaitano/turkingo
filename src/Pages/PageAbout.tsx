@@ -13,20 +13,43 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
     <>
       <main>
         <article id="article-about">
-          {username && <p>Hi, {username}!</p>}
-          <p>
-            Complete at least one lesson per day to increase your streak.<br />
-            For every lesson with 70% or more accuracy, you earn a streak freeze.
-          </p>
-          {streakNum !== null && numFreezes !== null &&
-            <p>
-              Right now, your streak is 🔥{streakNum} and you have {numFreezes}/{MAX_STREAK_FREEZES} freezes left.
-            </p>
-          }
+          {username && <h2>Hi, {username}!</h2>}
+          <p>This is a no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
+
+          <hr />
+
+          <h2>Your Progress</h2>
+          <div className="progress-container">
+            <div className="stats-grid">
+              <div className="stat-box streak">
+                <span className="stat-icon">🔥</span>
+                <div className="stat-info">
+                  <span className="stat-value">{streakNum} Days</span>
+                  <span className="stat-label">Current Streak</span>
+                </div>
+              </div>
+
+              <div className="stat-box freeze">
+                <span className="stat-icon">🧊</span>
+                <div className="stat-info">
+                  <span className="stat-value">{numFreezes} / {MAX_STREAK_FREEZES}</span>
+                  <span className="stat-label">Streak Freezes</span>
+                </div>
+              </div>
+            </div>
+
+            <p><strong>Keep it alive:</strong> Complete 1 lesson before midnight to extend your
+              streak.</p>
+            <p><strong>Earn freezes:</strong> Score <strong>70% or higher</strong> in any lesson to
+              gain a freeze.</p>
+            <p><strong>Auto-protect:</strong> Miss a day? A freeze is consumed automatically to save
+              your streak.</p>
+          </div>
 
           <hr />
           <h2>Author</h2>
           <p>Marco Plaitano</p>
+          <br /><p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
 
         </article>
       </main >

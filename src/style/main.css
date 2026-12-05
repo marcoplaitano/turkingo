@@ -19,12 +19,13 @@
   --color-action-button-bg: var(--color-accent);
   --color-action-button-fg: white;
   --shadow-action-button: 0 4px 6px rgba(114, 135, 253, 0.25);
-  --shadow-action-button-correct: 0 4px 6px rgba(92, 195, 151, 0.25);
-  --shadow-action-button-fail: 0 4px 6px rgba(255, 107, 107, 0.25);
+  --shadow-action-button-correct: 0 2px 8px rgba(92, 195, 151, 0.25);
+  --shadow-action-button-fail: 0 2px 8px rgba(255, 107, 107, 0.25);
   --box-shadow-button: 0 2px 4px #0000000a;
   --color-skip-btn-fg: var(--color-accent);
   --color-skip-btn-bg: #DCE0E8;
-  /* TODO: style */
+  --color-input-bg: var(--color-button-bg);
+  --color-transparent: #FF000000;
   --color-toast-info-bg: var(--color-background);
   --color-toast-info-border: var(--color-accent);
   --color-toast-info-icon: var(--color-accent);
@@ -33,6 +34,7 @@
   --color-toast-error-icon: var(--color-red);
   --border-radius: 8px;
   --fire-frozen-filter: hue-rotate(185deg) saturate(1.5);
+  --color-progress-bar-bg: var(--coor-button-bg);
   --color-progress-correct: var(--color-green);
   --color-progress-failed: var(--color-red);
   --color-progress-skipped: #CBD5E1;
@@ -53,7 +55,9 @@ html.dark {
   --color-red-border: rgba(255, 107, 107, 0.25);
   --color-green: #66D4A5;
   --color-border: #2D3142;
-  --color-button-bg: #232635;
+  --color-button-bg: var(--color-accent-bg);
+  --shadow-action-button: none;
+  --shadow-action-button: 0 2px 8px rgba(114, 135, 253, 0.22), 0 2px 4px rgba(0, 0, 0, 0.45);
   --color-skip-btn-fg: #B4BEFE;
   --color-skip-btn-bg: #313244;
   --color-toast-info-bg: var(--color-background);
@@ -62,6 +66,80 @@ html.dark {
   --color-toast-error-bg: var(--color-background);
   --color-toast-error-border: var(--color-red);
   --color-toast-error-icon: var(--color-red);
+  --color-progress-bar-bg: #232635;
+}
+
+/* ***** GRADIENT ANIMATED BACKGROUND COLOR ***** */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.ambient-bg::before,
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  filter: blur(80px);
+  opacity: 0.75;
+  will-change: transform;
+}
+
+/* Soft periwinkle (#7287FD) and pale accent (#F1F3FF) drift */
+.ambient-bg::before {
+  background:
+    radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--color-accent) 32%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 75% 70%, var(--color-accent-bg) 0%, transparent 60%);
+  animation: drift-primary 18s ease-in-out infinite alternate;
+}
+
+/* Warm coral (#FF6B6B) and light surface (#F8F9FA) counter-drift */
+.ambient-bg::after {
+  background:
+    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--color-red) 20%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 30% 80%, var(--color-background) 0%, transparent 55%);
+  animation: drift-secondary 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift-primary {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(4%, 2%, 0) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(-2%, 5%, 0) scale(1.02);
+  }
+}
+
+@keyframes drift-secondary {
+  0% {
+    transform: translate3d(4%, -2%, 0) scale(1.04);
+  }
+
+  50% {
+    transform: translate3d(-3%, 4%, 0) scale(0.98);
+  }
+
+  100% {
+    transform: translate3d(2%, -4%, 0) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ambient-bg::before,
+  .ambient-bg::after {
+    animation: none;
+    transform: none;
+  }
 }
 
 
@@ -185,7 +263,7 @@ input {
   color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
-  background-color: var(--color-background);
+  background-color: var(--color-input-bg);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
   box-sizing: border-box;
   outline: none;
@@ -202,7 +280,7 @@ input::placeholder {
 
 /* Styling for Disabled Text Inputs */
 input:disabled {
-  background-color: var(--color-button-bg) !important;
+  background-color: var(--color-input-bg) !important;
   /* Soft neutral gray background */
   color: var(--color-placeholder) !important;
   /* Muted text color */
