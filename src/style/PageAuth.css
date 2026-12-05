@@ -21,12 +21,6 @@
   padding: 0.75rem;
 }
 
-.auth-container button:enabled:hover,
-.auth-container button:enabled:hover {
-  filter: brightness(85%);
-  cursor: pointer;
-}
-
 form {
   width: 100%;
   margin: 1rem 0 3.2rem;

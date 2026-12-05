@@ -34,11 +34,6 @@ I also add more examples with a form in the *Data* page.
 + Button to change password in settings
 + Button to delete account in settings
 
-+ Change color and shadow of:
-    - action buttons
-    - red action buttons (sign out)
-    - radio buttons
-
 + Sounds and vibrations on:
     - button presses
     - exercise result

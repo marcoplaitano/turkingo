@@ -1,7 +1,7 @@
 import '../style/PageExercise.css'
 
 import { useState, useEffect } from "react";
-import { getStreak, increaseStreakFreezes, isStreakFrozen, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
+import { getNumFreezes, getStreak, increaseStreakFreezes, isStreakFrozen, LanguageItemData, NUM_EXERCISES_PER_LESSON, updateStreak } from "../globals.tsx";
 import { ExerciseResult } from "../globals.tsx";
 import { useToast } from "../context/Toast.tsx";
 
@@ -20,11 +20,12 @@ import { createRandomExercise, type SavedExercise } from '../Exercises/exercises
 
 interface PropsPageExercise {
   setStreakNum: (streakNum: number) => void;
+  setFreezesNum: (freezesNum: number) => void;
   setStreakFrozen: (frozen: boolean) => void;
   data: LanguageItemData[];
 }
 
-export default function PageExercise({ setStreakNum, setStreakFrozen, data }: PropsPageExercise) {
+export default function PageExercise({ setStreakNum, setFreezesNum, setStreakFrozen, data }: PropsPageExercise) {
   const toast = useToast();
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
@@ -60,7 +61,8 @@ export default function PageExercise({ setStreakNum, setStreakFrozen, data }: Pr
     }
     // Handle streak freezes.
     if (numExercisesCorrect / NUM_EXERCISES_PER_LESSON >= 0.7) {
-      increaseStreakFreezes();
+      await increaseStreakFreezes();
+      setFreezesNum(await getNumFreezes());
     }
   }
 

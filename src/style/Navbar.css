@@ -43,6 +43,16 @@ header nav button {
   margin: 0;
 }
 
+/* Only apply hover dimming on devices with a real hover cursor (e.g., mouse/trackpad) */
+@media (hover: hover) and (pointer: fine) {
+
+  header nav button:enabled:hover,
+  header navbutton:enabled:hover {
+    filter: none;
+    cursor: pointer;
+  }
+}
+
 header nav button:not(:last-of-type) {
   margin-right: 1.6rem;
 }

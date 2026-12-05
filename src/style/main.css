@@ -134,14 +134,6 @@ a:active {
   filter: brightness(80%);
 }
 
-a:hover,
-a:focus,
-a:hover::after,
-a:focus::after {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-}
-
 a:visited {
   text-decoration: none;
 }
@@ -238,6 +230,10 @@ button {
   box-shadow: var(--box-shadow-button);
   cursor: pointer;
   transition: 0.1s;
+}
+
+button,
+input[type="radio"] {
   /* Disables default gray webkit overlay on touch */
   -webkit-tap-highlight-color: transparent;
 }
@@ -263,6 +259,16 @@ button:active {
   background-color: var(--color-shadow-accent);
   border-color: var(--color-accent);
   transform: scale(0.99);
+}
+
+/* Only apply hover dimming on devices with a real hover cursor (e.g., mouse/trackpad) */
+@media (hover: hover) and (pointer: fine) {
+
+  button:enabled:hover,
+  button:enabled:hover {
+    filter: brightness(85%);
+    cursor: pointer;
+  }
 }
 
 .icon {
