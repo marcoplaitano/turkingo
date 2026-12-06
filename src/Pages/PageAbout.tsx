@@ -1,13 +1,30 @@
+import { useEffect, useState } from 'react';
+import { DBProfile } from '../database/profile';
 import { MAX_STREAK_FREEZES } from '../database/streak';
 import '../style/PageAbout.css'
 
 interface PropsPageAbout {
   username: string;
+  userLevel: number;
+  userXP: number;
   streakNum: number | null;
   numFreezes: number | null;
 }
 
-export default function PageAbout({ username, streakNum, numFreezes }: PropsPageAbout) {
+export default function PageAbout({ username, userLevel, userXP, streakNum, numFreezes }: PropsPageAbout) {
+  const [levelXPProgress, setLevelXPProgress] = useState(0);
+
+  // TODO: maybe not needed the useEffect.
+  useEffect(() => {
+    const progress = Math.min(100, Math.max(0, Math.round((userXP / DBProfile.xpForNextLevel(userLevel)) * 100)));
+    setLevelXPProgress(progress);
+    console.log("XP PROGRESS:", progress);
+  }, [userXP, userLevel]);
+
+  const circleStyle = {
+    "--progress": levelXPProgress,
+  } as React.CSSProperties;
+
   return (
     <>
       <main>
@@ -20,6 +37,27 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
           <h2>Your Progress</h2>
           <div className="progress-container">
             <div className="stats-grid">
+              <div className="stat-box level">
+                <div className="xp-circle" style={circleStyle}>
+                  <svg viewBox="0 0 36 36" className="circular-chart">
+                    <path className="circle-bg"
+                      d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <path className="circle-fill"
+                      strokeDasharray="100, 100"
+                      d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                  </svg>
+                </div>
+                <div className="stat-info">
+                  <span className="stat-value">Level {userLevel}</span>
+                  <span className="stat-label">Still a novice</span>
+                </div>
+              </div>
               <div className="stat-box streak">
                 <span className="stat-icon">🔥</span>
                 <div className="stat-info">
@@ -39,7 +77,7 @@ export default function PageAbout({ username, streakNum, numFreezes }: PropsPage
 
             <p><strong>Keep it alive:</strong> Complete 1 lesson before midnight to extend your
               streak.</p>
-            <p><strong>Earn freezes:</strong> Score <strong>70% or higher</strong> in any lesson to
+            <p><strong>Earn freezes:</strong> Complete a <strong>perfect</strong> lesson to
               gain a freeze.</p>
             <p><strong>Auto-protect:</strong> Miss a day? A freeze is consumed automatically to save
               your streak.</p>

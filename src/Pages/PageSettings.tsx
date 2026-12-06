@@ -5,14 +5,17 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/Toast';
 import { useCallback, useEffect, useState } from 'react';
 import { DBStreak } from '../database/streak';
+import { DBProfile } from '../database/profile';
 
 interface PropsPageSettings {
   setStreakNum: (streakNum: number) => void;
   setFreezesNum: (freezesNum: number) => void;
   setStreakFrozen: (frozen: boolean) => void;
+  setUserXP: (xp: number) => void;
+  setUserLevel: (level: number) => void;
 }
 
-export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFrozen }: PropsPageSettings) {
+export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFrozen, setUserXP, setUserLevel }: PropsPageSettings) {
   const { signOut } = useAuth();
   const toast = useToast();
   const [theme, setTheme] = useState<ThemeType>("auto");
@@ -30,13 +33,16 @@ export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFro
   useEffect(() => { loadData(); }, []);
 
   // ── Settings callbacks ──────────────────────────────────────────────────────────
-  const handleResetStreak = async () => {
+  const handleResetProgress = async () => {
     try {
       await DBStreak.resetStreak();
+      await DBProfile.resetExperience();
       setStreakNum(0);
       setFreezesNum(0);
       setStreakFrozen(false);
-      toast("Streak reset", "info");
+      setUserXP(0);
+      setUserLevel(0);
+      toast("Progress reset", "info");
     } catch (err) {
       console.error("Reset streak failed:", err);
       toast("Cannot reset streak!", "error");
@@ -119,8 +125,8 @@ export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFro
             </div>
 
             <h2>Danger zone</h2>
-            <button type="button" onClick={handleResetStreak}>
-              Reset streak
+            <button type="button" onClick={handleResetProgress}>
+              Reset progress
             </button>
             <button type="button" onClick={handleChangePassword}>
               Change password

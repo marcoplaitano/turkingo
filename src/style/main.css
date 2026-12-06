@@ -38,6 +38,9 @@
   --color-progress-correct: var(--color-green);
   --color-progress-failed: var(--color-red);
   --color-progress-skipped: #CBD5E1;
+  --color-bg-level: #E8F8F1;
+  --color-fg-level: #288F68;
+  --color-border-level: #BCEBD7;
   --color-bg-streak: #FFF1E6;
   --color-fg-streak: #FE640B;
   --color-border-streak: #FFD8A8;
@@ -73,6 +76,8 @@ html.dark {
   --color-toast-error-border: var(--color-red);
   --color-toast-error-icon: var(--color-red);
   --color-progress-bar-bg: var(--color-button-bg);
+  --color-bg-level: rgba(126, 224, 181, 0.16);
+  --color-fg-level: #7EE0B5;
   --color-bg-streak: rgba(250, 179, 135, 0.12);
   --color-fg-streak: #FAB387;
   --color-bg-freeze: rgba(137, 220, 235, 0.12);

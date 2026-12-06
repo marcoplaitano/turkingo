@@ -29,12 +29,11 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
++ Animate milestones in EndOfLesson page
++ Today streak reached box in About page next to Level
++ Level subtitle in About page
 + Page to change password in settings page
 + Button to delete account in settings page
-
-+ xp points and levels
-    - each correct exercise gains N points
-    - every M points (exponential) new level
 
 + Sounds and vibrations on:
     - button presses

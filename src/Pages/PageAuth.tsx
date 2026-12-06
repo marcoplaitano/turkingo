@@ -9,6 +9,7 @@ import { usePage } from '../context/PageContext';
 import { useToast } from '../context/Toast';
 import { DB_CLIENT } from '../globals';
 import PagePasswordForgot from './PagePasswordForgot';
+import Loader from '../Elements/Loader';
 
 export function AuthForm() {
   const toast = useToast();
@@ -243,7 +244,14 @@ export default function LoginPage() {
   const { setCurrentPage } = usePage();
 
   if (loading)
-    return <div className="loading">Loading...</div>
+    return (
+      <>
+        <header>
+          <Title streakNum={null} streakFrozen={null}></Title>
+        </header>
+        <Loader></Loader>
+      </>
+    );
   if (user)
     return <App />
   else {

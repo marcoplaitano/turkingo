@@ -18,6 +18,7 @@ import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 import Loader from '../Elements/Loader.tsx';
 import { DBStreak } from '../database/streak.ts';
+import { DBProfile } from '../database/profile.ts';
 
 interface PropsPageExercise {
   numFreezes: number | null;
@@ -25,17 +26,20 @@ interface PropsPageExercise {
   setStreakNum: (streakNum: number) => void;
   setFreezesNum: (freezesNum: number) => void;
   setStreakFrozen: (frozen: boolean) => void;
+  userXP: number;
+  setUserXP: (xp: number) => void;
+  userLevel: number;
+  setUserLevel: (level: number) => void;
   data: LanguageItemData[];
 }
 
-export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, setFreezesNum, setStreakFrozen, data }: PropsPageExercise) {
+export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, setFreezesNum, setStreakFrozen, userXP, setUserXP, userLevel, setUserLevel, data }: PropsPageExercise) {
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
   const [exerciseInfo, setExerciseInfo] = useState<string>("");
   const [progress, setProgress] = useState<ExerciseResult | null>(null);
   const [exerciseNum, setExerciseNum] = useState<number>(0);
   const [numExercisesCorrect, setNumExercisesCorrect] = useState<number>(0);
-  const [numExercisesSkipped, setNumExercisesSkipped] = useState<number>(0);
   const [lessonEnded, setLessonEnded] = useState<boolean>(false);
   // Save input configuration of all failed exercises, so they can be repeated at the end of the lesson,
   // as part of the mistakes review.
@@ -43,10 +47,13 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   // null = normal phase. Array = review phase, holding the exercises still to come
   // (the one currently on screen is "saved", not in the queue).
   const [reviewQueue, setReviewQueue] = useState<SavedExercise[] | null>(null);
-
+  // Milestones to show in the EndOfLesson screen.
+  const [perfectLesson, setPerfectLesson] = useState(false);
+  const [reachedNewLevel, setReachedNewLevel] = useState(false);
   const [changedNumStreak, setChangedNumStreak] = useState(false);
   const [changedNumFreezes, setChangedNumFreezes] = useState(false);
   const [changedIsFrozen, setChangedIsFrozen] = useState(false);
+  // State variable to show loader.
   const [updatingStreak, setUpdatingStreak] = useState(false);
 
   // Create a random exercise to display.
@@ -57,7 +64,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   async function handleStreakAfterLesson() {
     setUpdatingStreak(true);
     // Handle streak number.
-    if (numExercisesSkipped < NUM_EXERCISES_PER_LESSON) {
+    if (numExercisesCorrect > 0) {
       const newStreakNum = await DBStreak.updateStreak();
       if (newStreakNum !== null) {
         setStreakNum(newStreakNum);
@@ -68,15 +75,12 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
         }
       }
     }
-
-    // Handle streak freezes.
-    // Plus 1 because the last one doesn't seem to get registered.
-    if ((numExercisesCorrect + 1) / NUM_EXERCISES_PER_LESSON >= 0.7) {
-      const newNumFreezes = await DBStreak.increaseStreakFreezes();
-      if (numFreezes && numFreezes < newNumFreezes) {
-        setFreezesNum(newNumFreezes);
-        setChangedNumFreezes(true);
-      }
+    // Handle XP and level.
+    const newLevel = await DBProfile.setUserXP(userXP + numExercisesCorrect * 10);
+    setUserXP(userXP + numExercisesCorrect * 10);
+    if (newLevel > userLevel) {
+      setUserLevel(newLevel);
+      setReachedNewLevel(true);
     }
     setUpdatingStreak(false);
   }
@@ -107,6 +111,15 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       }
       // Lesson ended without mistakes.
       else if (failedNow.length === 0) {
+        if (numExercisesCorrect >= NUM_EXERCISES_PER_LESSON - 1) {
+          setPerfectLesson(true);
+          // Reward a perfect lesson with a new streak freeze.
+          const newNumFreezes = await DBStreak.increaseStreakFreezes();
+          if (numFreezes && numFreezes < newNumFreezes) {
+            setFreezesNum(newNumFreezes);
+            setChangedNumFreezes(true);
+          }
+        }
         await handleStreakAfterLesson();
         // Go to next one.
         setLessonEnded(true);
@@ -139,9 +152,10 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
     if (lessonEnded === false) {
       setExerciseNum(0);
       setNumExercisesCorrect(0);
-      setNumExercisesSkipped(0);
       setExercisesFailed([]);
       setReviewQueue(null);
+      setPerfectLesson(false);
+      setReachedNewLevel(false);
       setChangedNumStreak(false);
       setChangedIsFrozen(false);
       setChangedNumFreezes(false);
@@ -152,7 +166,6 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
 
   function skipExercise() {
     setSkipped(true);
-    setNumExercisesSkipped((k) => k + 1);
     setResult(ExerciseResult.SKIPPED);
   }
 
@@ -170,6 +183,8 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
     return (
       <main>
         <EndOfLesson
+          perfectLesson={perfectLesson}
+          reachedNewLevel={reachedNewLevel}
           changedStreakNum={changedNumStreak}
           changedNumFreezes={changedNumFreezes}
           changedStreakFrozen={changedIsFrozen}

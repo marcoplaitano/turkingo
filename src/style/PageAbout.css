@@ -26,6 +26,16 @@
   gap: 0.75rem;
 }
 
+.stat-box.level {
+  /* Full-width top box */
+  grid-column: 1 / -1;
+  background-color: var(--color-bg-level);
+  border: 2px solid var(--color-border-level);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-button);
+  gap: 1.2rem;
+}
+
 .stat-box.streak {
   background-color: var(--color-bg-streak);
   border: 2px solid var(--color-border-streak);
@@ -51,6 +61,10 @@
   font-weight: bolder;
 }
 
+.level .stat-value {
+  color: var(--color-fg-level);
+}
+
 .streak .stat-value {
   color: var(--color-fg-streak);
 }
@@ -62,7 +76,35 @@
 .stat-label {
   color: var(--color-text2);
   font-weight: 500;
-  /* font-size: 0.8em; */
-  /* text-transform: uppercase; */
-  /* letter-spacing: 0.03em; */
+}
+
+/* Circular XP Progress */
+.xp-circle {
+  position: relative;
+  width: 3.4rem;
+  height: 3.4rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circular-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.1);
+  stroke-width: 3.8;
+}
+
+.circle-fill {
+  fill: none;
+  stroke: var(--color-fg-level);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke-dashoffset: calc(100 - var(--progress, 0));
+  transition: stroke-dashoffset 0.4s ease;
 }

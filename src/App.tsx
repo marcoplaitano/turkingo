@@ -21,6 +21,8 @@ export default function App() {
   const [streakNum, setStreakNum] = useState<number | null>(null);
   const [streakFrozen, setStreakFrozen] = useState<boolean | null>(null);
   const [numFreezes, setNumFreezes] = useState<number | null>(null);
+  const [userLevel, setUserLevel] = useState(0);
+  const [userXP, setUserXP] = useState(0);
   const [data, setData] = useState<LanguageItemData[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -41,6 +43,8 @@ export default function App() {
       // Load user data from database.
       const userData = await DBProfile.getUserData();
       setUsername(userData.username);
+      setUserLevel(userData.level);
+      setUserXP(userData.xp);
       // Load language data from database.
       setData(await DBLanguageData.getData());
     } catch (err) {
@@ -61,7 +65,7 @@ export default function App() {
         <>
           {!loadError && !loading &&
             <div style={{ display: currentPage === "Exercise" ? "contents" : "none" }}>
-              <PageExercise numFreezes={numFreezes} streakFrozen={streakFrozen} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} data={data} />
+              <PageExercise numFreezes={numFreezes} streakFrozen={streakFrozen} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} userXP={userXP} setUserXP={setUserXP} userLevel={userLevel} setUserLevel={setUserLevel} data={data} />
             </div>
           }
 
@@ -73,13 +77,13 @@ export default function App() {
 
           {!loading &&
             <div style={{ display: currentPage === "About" ? "block" : "none" }}>
-              <PageAbout username={username} streakNum={streakNum} numFreezes={numFreezes} />
+              <PageAbout username={username} userLevel={userLevel} userXP={userXP} streakNum={streakNum} numFreezes={numFreezes} />
             </div>
           }
 
           {!loadError && !loading &&
             <div style={{ display: currentPage === "Settings" ? "block" : "none" }}>
-              <PageSettings setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} />
+              <PageSettings setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} setUserXP={setUserXP} setUserLevel={setUserLevel} />
             </div>
           }
         </>

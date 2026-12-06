@@ -37,12 +37,23 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem 1.2rem;
-  color: var(--color-fg-streak);
-  background: var(--color-bg-streak);
   border: 2px solid;
-  border-color: var(--color-border-streak);
   border-radius: var(--border-radius);
   font-weight: 600;
+}
+
+#milestone-level,
+#milestone-perfect {
+  color: var(--color-fg-level);
+  background: var(--color-bg-level);
+  border-color: var(--color-border-level);
+}
+
+#milestone-unfroze,
+#milestone-streak {
+  color: var(--color-fg-streak);
+  background: var(--color-bg-streak);
+  border-color: var(--color-border-streak);
 }
 
 #milestone-freezes {
@@ -59,7 +70,7 @@
 
 .completion-actions {
   width: 60%;
-  margin: auto;
+  margin: 4rem auto 0;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;

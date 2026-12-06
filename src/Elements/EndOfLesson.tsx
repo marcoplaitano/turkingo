@@ -1,24 +1,15 @@
-import { useState } from 'react';
 import '../style/EndOfLesson.css'
 
-const sentences = [
-  "Consistency beats intensity.",
-  "Be a good man. Practice every day!",
-  "Keep learning something new.",
-  "Every day is a new opportunity.",
-  "Keep the momentum going!"
-];
-
 interface PropsEndOfLesson {
+  perfectLesson: boolean;
+  reachedNewLevel: boolean;
   changedStreakNum: boolean;
   changedNumFreezes: boolean;
   changedStreakFrozen: boolean;
   onDone: (done: boolean) => void;
 }
 
-export default function EndOfLesson({ changedStreakNum, changedNumFreezes, changedStreakFrozen, onDone, }: PropsEndOfLesson) {
-  const [sentence, _] = useState<string>(sentences[Math.floor(Math.random() * sentences.length)]);
-
+export default function EndOfLesson({ perfectLesson, reachedNewLevel, changedStreakNum, changedNumFreezes, changedStreakFrozen, onDone, }: PropsEndOfLesson) {
   return (
     <section className="completion-card" aria-labelledby="lesson-completed-title">
       <div className="completion-badge" aria-hidden="true">
@@ -27,8 +18,14 @@ export default function EndOfLesson({ changedStreakNum, changedNumFreezes, chang
 
       <h2>Lesson completed!</h2>
 
-      {(changedStreakFrozen || changedStreakNum || changedNumFreezes) &&
+      {(perfectLesson || reachedNewLevel || changedStreakFrozen || changedStreakNum || changedNumFreezes) &&
         <ul className="completion-milestones">
+          {reachedNewLevel &&
+            <li className="milestone-pill" id="milestone-level">
+              <span className="milestone-icon" aria-hidden="true">🏅</span>
+              <span>New level reached!</span>
+            </li>
+          }
           {changedStreakFrozen &&
             <li className="milestone-pill" id="milestone-unfroze">
               <span className="milestone-icon" aria-hidden="true">🔥</span>
@@ -41,6 +38,12 @@ export default function EndOfLesson({ changedStreakNum, changedNumFreezes, chang
               <span>You increased your streak!</span>
             </li>
           }
+          {perfectLesson &&
+            <li className="milestone-pill" id="milestone-perfect">
+              <span className="milestone-icon" aria-hidden="true">🏆</span>
+              <span>You scored a perfect lesson!</span>
+            </li>
+          }
           {changedNumFreezes &&
             <li className="milestone-pill" id="milestone-freezes">
               <span className="milestone-icon" aria-hidden="true">🧊</span>
@@ -49,8 +52,6 @@ export default function EndOfLesson({ changedStreakNum, changedNumFreezes, chang
           }
         </ul>
       }
-
-      <p className="completion-subtitle">{sentence}</p>
 
       <div className="completion-actions">
         <button
