@@ -9,13 +9,14 @@ import { DBProfile } from '../database/profile';
 
 interface PropsPageSettings {
   setStreakNum: (streakNum: number) => void;
+  setDidLessonToday: (done: boolean) => void;
   setFreezesNum: (freezesNum: number) => void;
   setStreakFrozen: (frozen: boolean) => void;
   setUserXP: (xp: number) => void;
   setUserLevel: (level: number) => void;
 }
 
-export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFrozen, setUserXP, setUserLevel }: PropsPageSettings) {
+export default function PageSettings({ setStreakNum, setDidLessonToday, setFreezesNum, setStreakFrozen, setUserXP, setUserLevel }: PropsPageSettings) {
   const { signOut } = useAuth();
   const toast = useToast();
   const [theme, setTheme] = useState<ThemeType>("auto");
@@ -38,6 +39,7 @@ export default function PageSettings({ setStreakNum, setFreezesNum, setStreakFro
       await DBStreak.resetStreak();
       await DBProfile.resetExperience();
       setStreakNum(0);
+      setDidLessonToday(false);
       setFreezesNum(0);
       setStreakFrozen(false);
       setUserXP(0);

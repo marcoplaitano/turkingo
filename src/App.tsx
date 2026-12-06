@@ -85,7 +85,7 @@ export default function App() {
 
           {!loadError && !loading &&
             <div style={{ display: currentPage === "Settings" ? "block" : "none" }}>
-              <PageSettings setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} setUserXP={setUserXP} setUserLevel={setUserLevel} />
+              <PageSettings setStreakNum={setStreakNum} setDidLessonToday={setDidLessonToday} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} setUserXP={setUserXP} setUserLevel={setUserLevel} />
             </div>
           }
         </>
