@@ -30,7 +30,6 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
-+ Level subtitle in About page
 + Page to change password in settings page
 + Button to delete account in settings page
 
@@ -56,7 +55,8 @@ I also add more examples with a form in the *Data* page.
 
 ## Author
 
-Marco Plaitano
+Marco Plaitano  
+https://github.com/marcoplaitano
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
