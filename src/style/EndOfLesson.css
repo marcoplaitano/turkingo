@@ -32,6 +32,10 @@
 }
 
 .milestone-pill {
+  /* Keeps the shine effect inside the rounded borders */
+  position: relative;
+  overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,6 +44,127 @@
   border: 2px solid;
   border-radius: var(--border-radius);
   font-weight: 600;
+  /* Start hidden before the staggered delay kicks in */
+  opacity: 0;
+  animation: milestonePopIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Staggered entrance delays based on whichever pills actually render */
+.milestone-pill:nth-child(1) {
+  animation-delay: 0.25s;
+}
+
+.milestone-pill:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.milestone-pill:nth-child(3) {
+  animation-delay: 0.55s;
+}
+
+.milestone-pill:nth-child(4) {
+  animation-delay: 0.7s;
+}
+
+.milestone-pill:nth-child(5) {
+  animation-delay: 0.85s;
+}
+
+/* Celebratory wiggle for the emoji icon */
+.milestone-icon {
+  display: inline-block;
+  animation: iconCelebrate 0.6s ease-in-out both;
+  animation-delay: inherit;
+  /* Syncs with the parent pill's entrance */
+}
+
+/* Subtle glossy shine sweep across the pill */
+.milestone-pill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent);
+  transform: skewX(-20deg);
+  animation: pillShine 0.8s ease-out forwards;
+  animation-delay: calc(var(--delay, 0.3s) + 0.2s);
+}
+
+/* Match the shine delay to each staggered pill */
+.milestone-pill:nth-child(1)::after {
+  animation-delay: 0.45s;
+}
+
+.milestone-pill:nth-child(2)::after {
+  animation-delay: 0.6s;
+}
+
+.milestone-pill:nth-child(3)::after {
+  animation-delay: 0.75s;
+}
+
+.milestone-pill:nth-child(4)::after {
+  animation-delay: 0.9s;
+}
+
+.milestone-pill:nth-child(5)::after {
+  animation-delay: 1.05s;
+}
+
+/* Respect user's OS reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  .milestone-pill,
+  .milestone-icon,
+  .milestone-pill::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Keyframes */
+@keyframes milestonePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iconCelebrate {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  30% {
+    transform: scale(1.25) rotate(-12deg);
+  }
+
+  60% {
+    transform: scale(1.25) rotate(12deg);
+  }
+}
+
+@keyframes pillShine {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 200%;
+  }
 }
 
 #milestone-level,
