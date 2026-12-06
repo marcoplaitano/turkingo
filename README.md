@@ -13,6 +13,7 @@ The website is available at https://turkingo.netlify.app
 + Skip button
 + Daily streak counter
 + Streak Freeze
++ XP and Levels sytem
 + Email authentication
 + SQL Database to save progress and language data
 
