@@ -1,15 +1,24 @@
 import '../style/EndOfLesson.css'
 
+
+export const LessonMilestone = {
+  None: 0,
+  PerfectLesson: 1 << 0,
+  ReachedNewLevel: 1 << 1,
+  ChangedStreakNum: 1 << 2,
+  ChangedNumFreezes: 1 << 3,
+  ChangedStreakFrozen: 1 << 4
+} as const;
+
+export type LessonMilestone = number;
+
+
 interface PropsEndOfLesson {
-  perfectLesson: boolean;
-  reachedNewLevel: boolean;
-  changedStreakNum: boolean;
-  changedNumFreezes: boolean;
-  changedStreakFrozen: boolean;
+  milestones: LessonMilestone;
   onDone: (done: boolean) => void;
 }
 
-export default function EndOfLesson({ perfectLesson, reachedNewLevel, changedStreakNum, changedNumFreezes, changedStreakFrozen, onDone, }: PropsEndOfLesson) {
+export default function EndOfLesson({ milestones, onDone }: PropsEndOfLesson) {
   return (
     <section className="completion-card" aria-labelledby="lesson-completed-title">
       <div className="completion-badge" aria-hidden="true">
@@ -18,33 +27,33 @@ export default function EndOfLesson({ perfectLesson, reachedNewLevel, changedStr
 
       <h2>Lesson completed!</h2>
 
-      {(perfectLesson || reachedNewLevel || changedStreakFrozen || changedStreakNum || changedNumFreezes) &&
+      {milestones !== 0 &&
         <ul className="completion-milestones">
-          {reachedNewLevel &&
+          {(milestones & LessonMilestone.ReachedNewLevel) !== 0 &&
             <li className="milestone-pill" id="milestone-level">
               <span className="milestone-icon" aria-hidden="true">🏅</span>
               <span>New level reached!</span>
             </li>
           }
-          {changedStreakFrozen &&
+          {(milestones & LessonMilestone.ChangedStreakFrozen) !== 0 &&
             <li className="milestone-pill" id="milestone-unfroze">
               <span className="milestone-icon" aria-hidden="true">🔥</span>
               <span>You unfroze and increased your streak!</span>
             </li>
           }
-          {changedStreakNum && !changedStreakFrozen &&
+          {(milestones & LessonMilestone.ChangedStreakNum) !== 0 && (milestones & LessonMilestone.ChangedStreakFrozen) === 0 &&
             <li className="milestone-pill" id="milestone-streak">
               <span className="milestone-icon" aria-hidden="true">🔥</span>
               <span>You increased your streak!</span>
             </li>
           }
-          {perfectLesson &&
+          {(milestones & LessonMilestone.PerfectLesson) !== 0 &&
             <li className="milestone-pill" id="milestone-perfect">
               <span className="milestone-icon" aria-hidden="true">🏆</span>
               <span>You scored a perfect lesson!</span>
             </li>
           }
-          {changedNumFreezes &&
+          {(milestones & LessonMilestone.ChangedNumFreezes) !== 0 &&
             <li className="milestone-pill" id="milestone-freezes">
               <span className="milestone-icon" aria-hidden="true">🧊</span>
               <span>You gained a new streak freeze!</span>

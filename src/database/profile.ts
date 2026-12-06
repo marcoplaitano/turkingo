@@ -1,10 +1,15 @@
 import { DB_CLIENT, DB_TABLE_USER_PROFILE } from "../globals";
 
 
-interface UserData {
-  username: string;
+
+interface UserExperience {
   level: number;
   xp: number;
+};
+
+interface UserData {
+  username: string;
+  experience: UserExperience;
 };
 
 export const DBProfile = {
@@ -53,10 +58,10 @@ export const DBProfile = {
     if (error)
       throw error;
 
-    return { username: data.username, level: data.level, xp: data.xp };
+    return { username: data.username, experience: { level: data.level, xp: data.xp } };
   },
 
-  async setUserXP(xp: number): Promise<number> {
+  async setUserXP(xp: number): Promise<UserExperience> {
     const { error } = await DB_CLIENT
       .from(DB_TABLE_USER_PROFILE)
       .update({ xp: xp })
@@ -65,11 +70,9 @@ export const DBProfile = {
       throw error;
 
     const level = await this.getUserLevel();
-    if (this.nextLevelReached(level, xp)) {
-      await this.setUserLevel(level + 1);
-      return level + 1;
-    }
-    return level;
+    if (this.nextLevelReached(level, xp))
+      return await this.increaseUserLevel(level, xp);
+    return { level, xp };
   },
 
   async setUserLevel(level: number): Promise<void> {
@@ -81,6 +84,13 @@ export const DBProfile = {
       throw error;
   },
 
+  async increaseUserLevel(currLevel: number, currXP: number): Promise<UserExperience> {
+    const residualXP = Math.max(0, currXP - this.xpForLevel(currLevel));
+    await this.setUserLevel(currLevel + 1);
+    await this.setUserXP(residualXP);
+    return { level: currLevel + 1, xp: residualXP };
+  },
+
   async resetExperience(): Promise<void> {
     const { error } = await DB_CLIENT
       .from(DB_TABLE_USER_PROFILE)
@@ -90,8 +100,12 @@ export const DBProfile = {
       throw error;
   },
 
-  xpForNextLevel(currLevel: number): number {
-    return Math.round(100 * Math.pow(Math.max(1, currLevel + 1), 1.5));
+  xpForNextLevel(level: number): number {
+    return this.xpForLevel(level + 1);
+  },
+
+  xpForLevel(level: number): number {
+    return Math.round(100 * Math.pow(Math.max(1, level), 1.5));
   },
 
   nextLevelReached(level: number, currXP: number): boolean {

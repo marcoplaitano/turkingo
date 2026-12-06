@@ -47,6 +47,12 @@
   --color-bg-freeze: #E6F6FD;
   --color-fg-freeze: #04A5E5;
   --color-border-freeze: #BAE6FD;
+  --color-bg-daily-done: #FEF7E6;
+  --color-fg-daily-done: #DF8E1D;
+  --color-border-daily-done: #F9E2AF;
+  --color-bg-daily-pending: #FDECEF;
+  --color-fg-daily-pending: #D20F39;
+  --color-border-daily-pending: #F5C2CB;
 }
 
 html.dark {
@@ -82,6 +88,10 @@ html.dark {
   --color-fg-streak: #FAB387;
   --color-bg-freeze: rgba(137, 220, 235, 0.12);
   --color-fg-freeze: #89DCEB;
+  --color-bg-daily-done: rgba(249, 226, 175, 0.12);
+  --color-fg-daily-done: #F9E2AF;
+  --color-bg-daily-pending: rgba(243, 139, 168, 0.12);
+  --color-fg-daily-pending: #F38BA8;
 }
 
 /* ***** GRADIENT ANIMATED BACKGROUND COLOR ***** */

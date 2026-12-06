@@ -5,20 +5,20 @@ import '../style/PageAbout.css'
 
 interface PropsPageAbout {
   username: string;
+  didLessonToday: boolean;
   userLevel: number;
   userXP: number;
   streakNum: number | null;
   numFreezes: number | null;
 }
 
-export default function PageAbout({ username, userLevel, userXP, streakNum, numFreezes }: PropsPageAbout) {
+export default function PageAbout({ username, didLessonToday, userLevel, userXP, streakNum, numFreezes }: PropsPageAbout) {
   const [levelXPProgress, setLevelXPProgress] = useState(0);
 
   // TODO: maybe not needed the useEffect.
   useEffect(() => {
     const progress = Math.min(100, Math.max(0, Math.round((userXP / DBProfile.xpForNextLevel(userLevel)) * 100)));
     setLevelXPProgress(progress);
-    console.log("XP PROGRESS:", progress);
   }, [userXP, userLevel]);
 
   const circleStyle = {
@@ -37,6 +37,14 @@ export default function PageAbout({ username, userLevel, userXP, streakNum, numF
           <h2>Your Progress</h2>
           <div className="progress-container">
             <div className="stats-grid">
+              <div className={`stat-box daily-status ${didLessonToday ? "completed" : "pending"}`}>
+                <span className="stat-icon">{didLessonToday ? "✨" : "⏳"}</span>
+                <div className="stat-info">
+                  <span className="stat-value">{didLessonToday ? "Done!" : "Not Yet"}</span>
+                  <span className="stat-label">Today's Lesson</span>
+                </div>
+              </div>
+
               <div className="stat-box level">
                 <div className="xp-circle" style={circleStyle}>
                   <svg viewBox="0 0 36 36" className="circular-chart">
@@ -75,11 +83,11 @@ export default function PageAbout({ username, userLevel, userXP, streakNum, numF
               </div>
             </div>
 
-            <p><strong>Keep it alive:</strong> Complete 1 lesson before midnight to extend your
+            <p><b>Keep it alive:</b> Complete at least <b>one</b> lesson before midnight to extend your
               streak.</p>
-            <p><strong>Earn freezes:</strong> Complete a <strong>perfect</strong> lesson to
+            <p><b>Earn freezes:</b> Complete a <b>perfect</b> lesson to
               gain a freeze.</p>
-            <p><strong>Auto-protect:</strong> Miss a day? A freeze is consumed automatically to save
+            <p><b>Auto-protect:</b> Miss a day? A freeze is consumed automatically to save
               your streak.</p>
           </div>
 

@@ -29,7 +29,6 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
-+ Today streak reached box in About page next to Level
 + Level subtitle in About page
 + Page to change password in settings page
 + Button to delete account in settings page

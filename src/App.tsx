@@ -6,7 +6,7 @@ import ErrorComponent from "./Elements/ErrorComponent.tsx";
 import { useToast } from "./context/Toast.tsx";
 import { usePage } from "./context/PageContext.tsx";
 import { DBProfile } from "./database/profile.ts";
-import { DBStreak } from "./database/streak.ts";
+import { DBStreak, TODAY_DATE } from "./database/streak.ts";
 import { DBLanguageData } from "./database/languageData.ts";
 
 const PageExercise = lazy(() => import("./Pages/PageExercise.tsx"));
@@ -18,6 +18,7 @@ export default function App() {
   const toast = useToast();
   const { currentPage } = usePage();
   const [username, setUsername] = useState("");
+  const [didLessonToday, setDidLessonToday] = useState(false);
   const [streakNum, setStreakNum] = useState<number | null>(null);
   const [streakFrozen, setStreakFrozen] = useState<boolean | null>(null);
   const [numFreezes, setNumFreezes] = useState<number | null>(null);
@@ -40,11 +41,12 @@ export default function App() {
       setStreakNum(streakState.streakNum);
       setStreakFrozen(streakState.isFrozen);
       setNumFreezes(streakState.freezesNum);
+      setDidLessonToday(streakState.lastStreakDate === TODAY_DATE);
       // Load user data from database.
       const userData = await DBProfile.getUserData();
       setUsername(userData.username);
-      setUserLevel(userData.level);
-      setUserXP(userData.xp);
+      setUserLevel(userData.experience.level);
+      setUserXP(userData.experience.xp);
       // Load language data from database.
       setData(await DBLanguageData.getData());
     } catch (err) {
@@ -65,7 +67,7 @@ export default function App() {
         <>
           {!loadError && !loading &&
             <div style={{ display: currentPage === "Exercise" ? "contents" : "none" }}>
-              <PageExercise numFreezes={numFreezes} streakFrozen={streakFrozen} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} userXP={userXP} setUserXP={setUserXP} userLevel={userLevel} setUserLevel={setUserLevel} data={data} />
+              <PageExercise numFreezes={numFreezes} streakFrozen={streakFrozen} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} userXP={userXP} setUserXP={setUserXP} userLevel={userLevel} setUserLevel={setUserLevel} setDidLessonToday={setDidLessonToday} data={data} />
             </div>
           }
 
@@ -77,7 +79,7 @@ export default function App() {
 
           {!loading &&
             <div style={{ display: currentPage === "About" ? "block" : "none" }}>
-              <PageAbout username={username} userLevel={userLevel} userXP={userXP} streakNum={streakNum} numFreezes={numFreezes} />
+              <PageAbout username={username} didLessonToday={didLessonToday} userLevel={userLevel} userXP={userXP} streakNum={streakNum} numFreezes={numFreezes} />
             </div>
           }
 

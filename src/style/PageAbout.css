@@ -26,9 +26,19 @@
   gap: 0.75rem;
 }
 
+.stat-box.daily-status.completed {
+  background-color: var(--color-bg-daily-done);
+  color: var(--color-fg-daily-done);
+  border-color: var(--color-border-daily-done);
+}
+
+.stat-box.daily-status.pending {
+  background-color: var(--color-bg-daily-pending);
+  color: var(--color-fg-daily-pending);
+  border-color: var(--color-border-daily-pending);
+}
+
 .stat-box.level {
-  /* Full-width top box */
-  grid-column: 1 / -1;
   background-color: var(--color-bg-level);
   border: 2px solid var(--color-border-level);
   border-radius: var(--border-radius);

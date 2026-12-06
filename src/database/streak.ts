@@ -2,7 +2,7 @@ import { DB_CLIENT, DB_TABLE_USER_PROFILE } from "../globals";
 
 export const MAX_STREAK_FREEZES = 3;
 
-const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
+export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
 
 
 function daysBetween(dateA: string, dateB: string) {
@@ -24,6 +24,7 @@ interface StreakState {
   streakNum: number;
   freezesNum: number;
   isFrozen: boolean;
+  lastStreakDate: string;
 }
 
 
@@ -183,7 +184,7 @@ export const DBStreak = {
     // Never completed a lesson until now so there's no streak.
     if (lastStreakDate === null) {
       await this.resetStreak();
-      return { streakNum: 0, freezesNum: 0, isFrozen: false };
+      return { streakNum: 0, freezesNum: 0, isFrozen: false, lastStreakDate: "" };
     }
 
     // Get yesterday date
@@ -209,6 +210,6 @@ export const DBStreak = {
     const streakNum = await this.getStreak();
     const freezesNum = await this.getNumFreezes();
     const isFrozen = await this.isStreakFrozen();
-    return { streakNum, freezesNum, isFrozen };
+    return { streakNum, freezesNum, isFrozen, lastStreakDate };
   },
 }
