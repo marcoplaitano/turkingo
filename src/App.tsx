@@ -25,16 +25,22 @@ export default function App() {
   const [userLevel, setUserLevel] = useState(0);
   const [userXP, setUserXP] = useState(0);
   const [data, setData] = useState<LanguageItemData[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingText, setLoadingText] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
 
   // ── Data loading ──────────────────────────────────────────────────────────
 
   const loadData = useCallback(async () => {
-    setLoading(true);
     setLoadError(null);
     try {
+      // Load user data from database.
+      setLoadingText("Remembering who you are...");
+      const userData = await DBProfile.getUserData();
+      setUsername(userData.username);
+      setUserLevel(userData.experience.level);
+      setUserXP(userData.experience.xp);
       // Load streak state from database.
+      setLoadingText("Fetching your streak...");
       const streakState = await DBStreak.initStreak();
       if (streakState.isFrozen)
         toast("Your streak is frozen!", "streak");
@@ -42,17 +48,13 @@ export default function App() {
       setStreakFrozen(streakState.isFrozen);
       setNumFreezes(streakState.freezesNum);
       setDidLessonToday(streakState.lastStreakDate === TODAY_DATE);
-      // Load user data from database.
-      const userData = await DBProfile.getUserData();
-      setUsername(userData.username);
-      setUserLevel(userData.experience.level);
-      setUserXP(userData.experience.xp);
       // Load language data from database.
+      setLoadingText("Preparing your exercises...");
       setData(await DBLanguageData.getData());
     } catch (err) {
       setLoadError(String(err));
     } finally {
-      setLoading(false);
+      setLoadingText("");
     }
   }, [DB_CLIENT]);
 
@@ -65,25 +67,25 @@ export default function App() {
       <Navbar streakNum={streakNum} streakFrozen={streakFrozen} />
       <Suspense fallback={<main></main>}>
         <>
-          {!loadError && !loading &&
+          {!loadError && !loadingText &&
             <div style={{ display: currentPage === "Exercise" ? "contents" : "none" }}>
               <PageExercise numFreezes={numFreezes} streakFrozen={streakFrozen} setStreakNum={setStreakNum} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} userXP={userXP} setUserXP={setUserXP} userLevel={userLevel} setUserLevel={setUserLevel} setDidLessonToday={setDidLessonToday} data={data} />
             </div>
           }
 
-          {!loadError && !loading &&
+          {!loadError && !loadingText &&
             <div style={{ display: currentPage === "Data" ? "block" : "none" }}>
               <PageData data={data} setData={setData} />
             </div>
           }
 
-          {!loading &&
+          {!loadingText &&
             <div style={{ display: currentPage === "About" ? "block" : "none" }}>
               <PageAbout username={username} didLessonToday={didLessonToday} userLevel={userLevel} userXP={userXP} streakNum={streakNum} isFrozen={streakFrozen} numFreezes={numFreezes} />
             </div>
           }
 
-          {!loadError && !loading &&
+          {!loadError && !loadingText &&
             <div style={{ display: currentPage === "Settings" ? "block" : "none" }}>
               <PageSettings setStreakNum={setStreakNum} setDidLessonToday={setDidLessonToday} setFreezesNum={setNumFreezes} setStreakFrozen={setStreakFrozen} setUserXP={setUserXP} setUserLevel={setUserLevel} />
             </div>
@@ -91,7 +93,7 @@ export default function App() {
         </>
       </Suspense>
       {loadError && <ErrorComponent message="Failed to load data!" details={loadError} />}
-      {loading && <Loader text="Loading data..." />}
+      {loadingText && <Loader text={loadingText} />}
     </>
   );
 }
