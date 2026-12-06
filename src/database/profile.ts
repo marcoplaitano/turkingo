@@ -105,7 +105,7 @@ export const DBProfile = {
   },
 
   xpForLevel(level: number): number {
-    return Math.round(100 * Math.pow(Math.max(1, level), 1.5));
+    return Math.round(120 * Math.pow(Math.max(1, level), 1.75));
   },
 
   nextLevelReached(level: number, currXP: number): boolean {
