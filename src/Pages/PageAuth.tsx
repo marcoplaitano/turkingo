@@ -119,7 +119,10 @@ export function AuthForm() {
       </header>
       <div className="auth-container">
 
-        <p>Türkçe öğren. Abonelik yok, sürpriz yok.</p>
+        <div className="text-rotator">
+          <p>Learn Turkish. No subscription, no catch.</p>
+          <p>Türkçe öğren. Abonelik yok, sürpriz yok.</p>
+        </div>
 
         <div className="auth-card">
 

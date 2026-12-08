@@ -39,3 +39,43 @@ form {
   cursor: default;
   color: grey;
 }
+
+
+.text-rotator {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.text-rotator p {
+  grid-area: 1 / 1;
+  /* Stacks both paragraphs in the exact same cell */
+  margin: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rotateText 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Delay the second sentence by half the total animation duration (2s) */
+.text-rotator p:nth-child(2) {
+  animation-delay: 3s;
+}
+
+@keyframes rotateText {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  10%,
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  55%,
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
