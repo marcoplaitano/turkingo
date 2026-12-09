@@ -153,6 +153,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
     if (lessonEnded === false) {
       setExerciseNum(0);
       setNumExercisesCorrect(0);
+      setProgress([]);
       setExercisesFailed([]);
       setReviewQueue(null);
       setMilestones(LessonMilestone.None);

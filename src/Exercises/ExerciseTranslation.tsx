@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { normalizeTurkish, levenshtein, ExerciseResult } from "../globals";
 import type { ExerciseConf_Translation } from "./exercises";
 
@@ -17,18 +17,6 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
 
   const [checked, setChecked] = useState(false);
   const [userInput, setUserInput] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  // Autofocus on input text field
-  // useEffect(() => {
-  //   inputRef.current?.focus();
-  // }, []);
-
-  // Disable input and buttons if skipped
-  useEffect(() => {
-    if (inputRef.current)
-      inputRef.current.disabled = skipped;
-  }, [skipped]);
 
   function check() {
     if (userInput.trim() === "" || checked)
@@ -58,7 +46,6 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
             || (
               <input
                 type="text"
-                ref={inputRef}
                 className={`translation-input ${checked ? (normalizeTurkish(userInput.trim().toLowerCase()) === normalizeTurkish(exerciseConf.answer) || levenshtein(normalizeTurkish(userInput.trim().toLowerCase()), normalizeTurkish(exerciseConf.answer)) === 1 ? "input-correct" : "input-wrong") : ""}`}
                 placeholder="Type..."
                 lang={exerciseConf.toTurkish ? "tr" : "en"}

@@ -55,7 +55,6 @@
 .progress-bar-segment {
   border-radius: var(--border-radius);
   height: 100%;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .progress-bar-segment#correct {
