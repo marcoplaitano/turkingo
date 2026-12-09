@@ -1,5 +1,3 @@
-import '../style/Exercise.css'
-
 import { useState, useEffect } from "react";
 import { ExerciseResult } from '../globals';
 import type { ExerciseConf_MatchPairs } from './exercises';
