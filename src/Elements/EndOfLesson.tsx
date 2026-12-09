@@ -44,7 +44,7 @@ export default function EndOfLesson({ milestones, onDone }: PropsEndOfLesson) {
           {(milestones & LessonMilestone.ChangedStreakNum) !== 0 && (milestones & LessonMilestone.ChangedStreakFrozen) === 0 &&
             <li className="milestone-pill" id="milestone-streak">
               <span className="milestone-icon" aria-hidden="true">🔥</span>
-              <span>You increased your streak!</span>
+              <span>Streak increased!</span>
             </li>
           }
           {(milestones & LessonMilestone.PerfectLesson) !== 0 &&

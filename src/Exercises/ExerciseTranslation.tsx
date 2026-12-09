@@ -19,9 +19,10 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
   const [userInput, setUserInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
+  // Autofocus on input text field
+  // useEffect(() => {
+  //   inputRef.current?.focus();
+  // }, []);
 
   // Disable input and buttons if skipped
   useEffect(() => {

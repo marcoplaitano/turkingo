@@ -34,7 +34,6 @@
   --color-toast-error-icon: var(--color-red);
   --border-radius: 8px;
   --fire-frozen-filter: hue-rotate(185deg) saturate(1.5);
-  --color-progress-bar-bg: var(--coor-button-bg);
   --color-progress-correct: var(--color-green);
   --color-progress-failed: var(--color-red);
   --color-progress-skipped: #CBD5E1;

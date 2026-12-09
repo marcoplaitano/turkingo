@@ -1,4 +1,5 @@
 import '../style/PageExercise.css'
+import '../style/Exercise.css'
 
 import { useState, useEffect } from "react";
 import { LanguageItemData, NUM_EXERCISES_PER_LESSON } from "../globals.tsx";

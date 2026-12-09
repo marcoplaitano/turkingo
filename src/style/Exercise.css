@@ -52,12 +52,14 @@
 .btn-guess.correct {
   background: var(--color-green) !important;
   color: var(--color-background) !important;
+  border-color: var(--color-green) !important;
   opacity: 1;
 }
 
 .btn-guess.wrong {
   background: var(--color-red) !important;
   color: var(--color-background) !important;
+  border-color: var(--color-red) !important;
   opacity: 1;
 }
 
@@ -77,11 +79,13 @@
 .btn-match.correct {
   background: var(--color-green) !important;
   color: var(--color-background) !important;
+  border-color: var(--color-green) !important;
   opacity: 0.6;
 }
 
 .btn-match.wrong {
   background: var(--color-red) !important;
+  border-color: var(--color-red) !important;
   opacity: 0.9;
 }
 
