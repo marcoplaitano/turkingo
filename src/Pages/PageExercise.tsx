@@ -39,7 +39,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   const [result, setResult] = useState<ExerciseResult | null>(null);
   const [skipped, setSkipped] = useState<boolean>(false);
   const [exerciseInfo, setExerciseInfo] = useState<string>("");
-  const [progress, setProgress] = useState<ExerciseResult | null>(null);
+  const [progress, setProgress] = useState<ExerciseResult[]>([]);
   const [exerciseNum, setExerciseNum] = useState<number>(0);
   const [numExercisesCorrect, setNumExercisesCorrect] = useState<number>(0);
   const [lessonEnded, setLessonEnded] = useState<boolean>(false);
@@ -86,8 +86,9 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
   }
 
   async function nextExercise() {
+    if (result !== null)
+      setProgress(prev => [...prev, result]);
     setSkipped(false);
-    setProgress(result);
     setResult(null);
 
     // Normal lesson phase.
@@ -217,7 +218,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
           <div id="progress-and-skip-container">
             <ButtonInfo enabled={result === null} infoText={exerciseInfo} />
             {reviewQueue === null
-              && <ProgressBar exerciseNum={exerciseNum} status={progress} />
+              && <ProgressBar exerciseNum={exerciseNum} progress={progress} />
               || <p style={{ width: "100%", textAlign: "center" }}>Review your mistakes</p>
             }
             <ButtonSkip enabled={result === null} onSkip={skipExercise} />

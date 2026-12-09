@@ -1,27 +1,19 @@
 import '../style/ProgressBar.css'
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 import { ExerciseResult, ExerciseResultID, NUM_EXERCISES_PER_LESSON } from '../globals';
 
 interface PropsProgressBar {
   exerciseNum: number;
-  status: ExerciseResult | null;
+  progress: ExerciseResult[];
 }
 
-export default function ProgressBar({ exerciseNum, status }: PropsProgressBar) {
+export default function ProgressBar({ exerciseNum, progress }: PropsProgressBar) {
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const [segWidth, setSegWidth] = useState(0);
-  const [STATUSES, addStatus] = useState<ExerciseResult[]>([]);
-  const NUM_EXERCISES_DONE = Math.max(0, STATUSES.length);
+  const NUM_EXERCISES_DONE = Math.max(exerciseNum, progress.length);
   const PROGRESS_BAR_GAP = 3 * (NUM_EXERCISES_PER_LESSON - 1);
-
-  useEffect(() => {
-    if (exerciseNum === 0)
-      addStatus([]);
-    if (status !== null && exerciseNum > 0)
-      addStatus(prev => [...prev, status]);
-  }, [exerciseNum]);
 
   useLayoutEffect(() => {
     const updateSegWidth = () => {
@@ -45,7 +37,7 @@ export default function ProgressBar({ exerciseNum, status }: PropsProgressBar) {
           <div
             key={i}
             className="progress-bar-segment"
-            id={ExerciseResultID[STATUSES[i]]}
+            id={ExerciseResultID[progress[i]]}
             style={{
               width: `${segWidth}px`,
               minWidth: `${segWidth}px`,
@@ -58,8 +50,3 @@ export default function ProgressBar({ exerciseNum, status }: PropsProgressBar) {
     </div>
   );
 }
-
-
-// const segWidth = (document.getElementById("progress-bar").clientWidth - PROGRESS_BAR_GAP) / NUM_EXERCISES_PER_LESSON;
-// seg.style.width = segWidth + "px";
-// seg.style.minWidth = segWidth + "px";
