@@ -76,7 +76,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       }
     }
     // Handle XP and level.
-    const newExperience = await DBProfile.setUserXP(userXP + numExercisesCorrect * 10);
+    const newExperience = await DBProfile.setUserXP(userXP + numExercisesCorrect * 10, userLevel);
     setUserXP(newExperience.xp);
     if (newExperience.level > userLevel) {
       setUserLevel(newExperience.level);

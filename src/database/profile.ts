@@ -61,7 +61,7 @@ export const DBProfile = {
     return { username: data.username, experience: { level: data.level, xp: data.xp } };
   },
 
-  async setUserXP(xp: number): Promise<UserExperience> {
+  async setUserXP(xp: number, currLevel: number): Promise<UserExperience> {
     const { error } = await DB_CLIENT
       .from(DB_TABLE_USER_PROFILE)
       .update({ xp: xp })
@@ -69,10 +69,9 @@ export const DBProfile = {
     if (error)
       throw error;
 
-    const level = await this.getUserLevel();
-    if (this.nextLevelReached(level, xp))
-      return await this.increaseUserLevel(level, xp);
-    return { level, xp };
+    if (this.nextLevelReached(currLevel, xp))
+      return await this.increaseUserLevel(currLevel, xp);
+    return { level: currLevel, xp };
   },
 
   async setUserLevel(level: number): Promise<void> {
@@ -87,7 +86,7 @@ export const DBProfile = {
   async increaseUserLevel(currLevel: number, currXP: number): Promise<UserExperience> {
     const residualXP = Math.max(0, currXP - this.xpForLevel(currLevel));
     await this.setUserLevel(currLevel + 1);
-    await this.setUserXP(residualXP);
+    await this.setUserXP(residualXP, currLevel + 1);
     return { level: currLevel + 1, xp: residualXP };
   },
 
