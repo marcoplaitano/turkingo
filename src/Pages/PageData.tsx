@@ -126,15 +126,25 @@ export default function PageData({ data, setData }: PropsPageData) {
       header.join(","), ...rows.map((row) => row.map(escapeCsv).join(",")),
     ].join("\n");
 
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const bom = "\uFEFF";
+    const blob = new Blob([bom, csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
     link.href = url;
     link.download = "language_data.csv";
+    link.rel = "noopener";
+    link.style.position = "fixed";
+    link.style.left = "-9999px";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
+    // Give iOS Safari plenty of time to hand off the blob URL to the download/share sheet
+    window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 60_000);
+
     URL.revokeObjectURL(url);
   }
 
