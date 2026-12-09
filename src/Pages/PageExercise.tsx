@@ -97,8 +97,8 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       if (result === ExerciseResult.CORRECT)
         setNumExercisesCorrect((k) => k + 1);
 
-      // If current exercise has been failed, add it to the array.
-      const failedNow = result === ExerciseResult.FAILED && saved
+      // If current exercise has been failed or skipped, add it to the array.
+      const failedNow = result !== ExerciseResult.CORRECT && saved
         ? [...exercisesFailed, saved]
         : exercisesFailed;
       setExercisesFailed(failedNow);
