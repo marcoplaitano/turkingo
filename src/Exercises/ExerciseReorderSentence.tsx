@@ -69,13 +69,13 @@ export default function ExerciseReorderSentence({ exerciseConf, onCheck, setInfo
 
       {answerRevealed
         && (
-          <p className="exercise-feedback">{exerciseConf.answer}</p>
+          <p className="exercise-feedback" id="exercise-feedback-reorder">{exerciseConf.answer}</p>
         )
         || (
           <p className="exercise-hint">{blanks.join(" ")}</p>
         )}
 
-      <div className="exercise-answers flexed">
+      <div className="exercise-answers flexed" id="exercise-answers-reorder">
         {exerciseConf.shuffledWords.map((word, index) => (
           <button
             key={`${word}-${index}`}

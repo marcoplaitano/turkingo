@@ -5,6 +5,7 @@
   align-items: center;
   width: 100%;
   gap: 1.2rem;
+  margin-bottom: 4rem;
 }
 
 /* Hide title, use the info tooltip at the bottom instead */
@@ -36,22 +37,30 @@
   gap: 8px;
 }
 
+/* Cohesive word-bank / choice buttons */
+.exercise-answers>button,
 .btn-guess,
 .btn-match {
-  flex: 1 1 120px;
-  /* grow | shrink | preferred width */
+  background: var(--color-button-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 10px 16px;
   white-space: normal;
   word-break: break-word;
   text-align: center;
 }
 
-
-/* ***** GUESS TRANSLATION BUTTONS ***** */
-.btn-guess {
+.btn-guess,
+.btn-match {
+  flex: 1 1 120px;
+  /* grow | shrink | preferred width */
   width: 100%;
   margin-bottom: 1rem;
+  font-weight: 600;
 }
 
+
+/* ***** GUESS TRANSLATION BUTTONS ***** */
 .btn-guess.correct {
   background: var(--color-green) !important;
   color: var(--color-background) !important;
@@ -67,34 +76,33 @@
 }
 
 
-
 /* ***** MATCH PAIRS BUTTONS ***** */
 .pairs-grid {
   display: flex;
   justify-content: space-between;
 }
 
-.btn-match {
-  width: 100%;
-  margin-bottom: 1rem;
+.exercise-answers>button.selected,
+.selected {
+  background: var(--color-accent-bg) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  filter: none;
 }
 
 .btn-match.correct {
   background: var(--color-green) !important;
   color: var(--color-background) !important;
   border-color: var(--color-green) !important;
-  opacity: 0.6;
+  opacity: 0.15;
 }
 
 .btn-match.wrong {
   background: var(--color-red) !important;
+  color: var(--color-background) !important;
   border-color: var(--color-red) !important;
   opacity: 0.9;
-}
-
-.selected {
-  outline: 2px solid var(--color-accent);
-  filter: brightness(82%);
 }
 
 
@@ -109,7 +117,6 @@
 /* ***** HINT ***** */
 .exercise-hint {
   text-align: center;
-  margin: 1rem 0 2rem;
   margin: 12px auto;
   padding: 6px 0;
 }
@@ -125,6 +132,7 @@
 }
 
 .exercise-buttons button {
+  font-weight: 600;
   width: 100%;
   color: var(--color-action-button-fg);
   background: var(--color-action-button-bg);
@@ -132,7 +140,66 @@
 }
 
 .exercise-buttons button:active {
-  background-color: var(--color-accent-active);
-  box-shadow: var(--shadow-action-button);
+  filter: brightness(85%);
   transform: scale(0.99);
+}
+
+.exercise-buttons {
+  gap: 10px;
+}
+
+.exercise-buttons button {
+  flex: 1;
+  width: auto;
+}
+
+.exercise-buttons .btn-delete {
+  background: var(--color-button-bg);
+  color: var(--color-text);
+  box-shadow: var(--box-shadow-button);
+}
+
+.exercise-buttons .btn-check {
+  color: var(--color-action-button-fg);
+  background: var(--color-action-button-bg);
+  box-shadow: var(--shadow-action-button);
+}
+
+
+
+
+/* **************************
+ * EXERCISE TRANSLATION
+ ***************************/
+
+#exercise-buttons-translation {
+  min-height: 65px;
+}
+
+
+/* **************************
+ * EXERCISE FILL BLANKS
+ ***************************/
+
+#exercise-answers-fillBlanks {
+  margin-top: 0;
+}
+
+#exercise-feedback-fillBlanks {
+  min-height: 50px;
+  padding: 10px 0 0;
+}
+
+
+/* **************************
+ * EXERCISE REORDER SENTENCE
+ ***************************/
+
+#exercise-answers-reorder {
+  margin-top: 0;
+}
+
+#exercise-feedback-reorder {
+  min-height: 50px;
+  padding: 9px 0 0;
 }

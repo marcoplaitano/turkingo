@@ -70,7 +70,7 @@ export default function ExerciseFillBlanks({ exerciseConf, onCheck, setInfo, ski
 
       {(answerRevealed)
         && (
-          <p className="exercise-feedback">{exerciseConf.answer}</p>
+          <p className="exercise-feedback" id="exercise-feedback-fillBlanks">{exerciseConf.answer}</p>
         )
         || (
           <p className="exercise-hint">
@@ -78,7 +78,7 @@ export default function ExerciseFillBlanks({ exerciseConf, onCheck, setInfo, ski
           </p>
         )}
 
-      <div className="exercise-answers flexed">
+      <div className="exercise-answers flexed" id="exercise-answers-fillBlanks">
         {exerciseConf.options.map((option) => (
           <button
             key={option}

@@ -1,8 +1,12 @@
 .btn-next {
   width: 100%;
+  font-weight: 600;
+  background: var(--color-button-bg);
+  color: var(--color-text);
+  box-shadow: var(--box-shadow-button);
 }
 
-#correct {
+.btn-next#correct {
   color: var(--color-background) !important;
   background: var(--color-green) !important;
   box-shadow: var(--shadow-action-button-correct) !important;

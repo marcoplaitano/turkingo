@@ -204,23 +204,25 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
       <main style={{ display: "flex" }}>
         <div id="exercise-outer-container">
           {data && data.length > 0 && saved && renderExercise(saved)}
-          {result !== null &&
-            <div id="btn-next-container">
-              <ButtonNext status={result} onNext={nextExercise} />
-            </div>
-          }
         </div>
       </main>
 
       <div id="bottom-menu-container">
-        <div id="progress-and-skip-container">
-          <ButtonInfo enabled={result === null} infoText={exerciseInfo} />
-          {reviewQueue === null
-            && <ProgressBar exerciseNum={exerciseNum} status={progress} />
-            || <p style={{ width: "100%", textAlign: "center" }}>Review your mistakes</p>
-          }
-          <ButtonSkip enabled={result === null} onSkip={skipExercise} />
-        </div>
+        {result !== null
+          &&
+          <div id="btn-next-container">
+            <ButtonNext status={result} onNext={nextExercise} />
+          </div>
+          ||
+          <div id="progress-and-skip-container">
+            <ButtonInfo enabled={result === null} infoText={exerciseInfo} />
+            {reviewQueue === null
+              && <ProgressBar exerciseNum={exerciseNum} status={progress} />
+              || <p style={{ width: "100%", textAlign: "center" }}>Review your mistakes</p>
+            }
+            <ButtonSkip enabled={result === null} onSkip={skipExercise} />
+          </div>
+        }
       </div>
     </>
   );

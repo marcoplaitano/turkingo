@@ -9,11 +9,7 @@
 
 /* ***** NEXT BUTTON ***** */
 #btn-next-container {
-  min-height: 65px;
-  margin-top: 2.4rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 50%;
-  padding: 1rem;
+  padding: 1rem 0;
+  margin: auto;
 }

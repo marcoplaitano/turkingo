@@ -71,8 +71,8 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
           }
         </div>
       </div>
-      {!checked && !skipped && (
-        <div className="exercise-buttons">
+      <div className="exercise-buttons" id="exercise-buttons-translation">
+        {!checked && !skipped && (
           <button
             className="btn btn-check"
             disabled={userInput.trim() === ""}
@@ -80,8 +80,8 @@ export default function ExerciseTranslation({ exerciseConf, onCheck, setInfo, sk
           >
             Check
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </>
   );
 }
