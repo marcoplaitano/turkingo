@@ -102,7 +102,7 @@ export function AuthForm() {
     return (
       <>
         <header>
-          <Title streakNum={null} streakFrozen={null}></Title>
+          <Title />
         </header>
         <div className="auth-container">
           <p>Check your email to verify the account.</p>
@@ -115,7 +115,7 @@ export function AuthForm() {
   return (
     <>
       <header>
-        <Title streakNum={null} streakFrozen={null}></Title>
+        <Title />
       </header>
       <div className="auth-container">
 
@@ -250,7 +250,7 @@ export default function LoginPage() {
     return (
       <>
         <header>
-          <Title streakNum={null} streakFrozen={null}></Title>
+          <Title />
         </header>
         <Loader></Loader>
       </>

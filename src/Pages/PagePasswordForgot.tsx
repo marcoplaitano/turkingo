@@ -51,7 +51,7 @@ export default function PagePasswordForgot({ setShowThis }: PropsPagePasswordFor
   return (
     <>
       <header>
-        <Title streakNum={null} streakFrozen={null}></Title>
+        <Title />
       </header>
 
       <div className="auth-container">

@@ -64,7 +64,7 @@ export default function App() {
 
   return (
     <>
-      <Navbar streakNum={streakNum} streakFrozen={streakFrozen} />
+      <Navbar streakNum={streakNum} streakFrozen={streakFrozen} streakDoneToday={didLessonToday} />
       <Suspense fallback={<main></main>}>
         <>
           {!loadError && !loadingText &&

@@ -33,7 +33,8 @@
   --color-toast-error-border: var(--color-red);
   --color-toast-error-icon: var(--color-red);
   --border-radius: 8px;
-  --fire-frozen-filter: hue-rotate(185deg) saturate(1.5);
+  --filter-fire-frozen: hue-rotate(185deg) saturate(1.5);
+  --filter-fire-notDone: saturate(0);
   --color-progress-correct: var(--color-green);
   --color-progress-failed: var(--color-red);
   --color-progress-skipped: #CBD5E1;
@@ -288,7 +289,11 @@ hr {
 }
 
 .fire-frozen {
-  filter: var(--fire-frozen-filter);
+  filter: var(--filter-fire-frozen);
+}
+
+.fire-notDone {
+  filter: var(--filter-fire-notDone);
 }
 
 

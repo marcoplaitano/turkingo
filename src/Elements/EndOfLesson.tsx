@@ -15,10 +15,9 @@ export type LessonMilestone = number;
 
 interface PropsEndOfLesson {
   milestones: LessonMilestone;
-  onDone: (done: boolean) => void;
 }
 
-export default function EndOfLesson({ milestones, onDone }: PropsEndOfLesson) {
+export default function EndOfLesson({ milestones }: PropsEndOfLesson) {
   return (
     <section className="completion-card" aria-labelledby="lesson-completed-title">
       <div className="completion-badge" aria-hidden="true">
@@ -61,16 +60,6 @@ export default function EndOfLesson({ milestones, onDone }: PropsEndOfLesson) {
           }
         </ul>
       }
-
-      <div className="completion-actions">
-        <button
-          type="button"
-          className="btn btn-next"
-          onClick={() => onDone(false)}
-        >
-          New lesson
-        </button>
-      </div>
     </section>
   );
 }
