@@ -18,7 +18,7 @@ import EndOfLesson, { LessonMilestone } from '../Elements/EndOfLesson.tsx';
 import ErrorComponent from '../Elements/ErrorComponent.tsx';
 import { createRandomExercise, type SavedExercise } from '../Exercises/exercises.tsx';
 import Loader from '../Elements/Loader.tsx';
-import { DBStreak } from '../database/streak.ts';
+import { calculateMaxNumFreezes, DBStreak } from '../database/streak.ts';
 import { DBProfile } from '../database/profile.ts';
 
 interface PropsPageExercise {
@@ -115,7 +115,7 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
         if (numExercisesCorrect >= NUM_EXERCISES_PER_LESSON - 1) {
           setMilestones(prev => prev | LessonMilestone.PerfectLesson);
           // Reward a perfect lesson with a new streak freeze.
-          const newNumFreezes = await DBStreak.increaseStreakFreezes();
+          const newNumFreezes = await DBStreak.increaseStreakFreezes(calculateMaxNumFreezes(userLevel));
           if ((!numFreezes && newNumFreezes > 0) || (numFreezes !== null && numFreezes < newNumFreezes)) {
             setFreezesNum(newNumFreezes);
             setMilestones(prev => prev | LessonMilestone.ChangedNumFreezes);

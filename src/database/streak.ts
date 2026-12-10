@@ -1,9 +1,19 @@
 import { DB_CLIENT, DB_TABLE_USER_PROFILE } from "../globals";
 
-export const MAX_STREAK_FREEZES = 3;
-
 export const TODAY_DATE = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
 
+
+export function calculateMaxNumFreezes(userLevel: number): number {
+  if (userLevel < 10)
+    return 3;
+  else if (userLevel < 25)
+    return 4;
+  else if (userLevel < 50)
+    return 5;
+  else if (userLevel < 75)
+    return 6;
+  return 7;
+}
 
 function daysBetween(dateA: string, dateB: string) {
   const a = new Date(dateA + "T00:00:00Z");
@@ -11,14 +21,11 @@ function daysBetween(dateA: string, dateB: string) {
   return Math.round((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24));
 }
 
-
-
 async function useStreakFreeze(howMany: number = 1): Promise<void> {
   await DBStreak.setStreakFrozen(true);
   await DBStreak.setFreezeDate(TODAY_DATE);
   await DBStreak.decreaseStreakFreezes(howMany);
 }
-
 
 interface StreakState {
   streakNum: number;
@@ -101,15 +108,15 @@ export const DBStreak = {
   },
 
   // Always increase by 1.
-  async increaseStreakFreezes(): Promise<number> {
+  async increaseStreakFreezes(max: number): Promise<number> {
     const curr = await this.getNumFreezes();
     // Limit to upper bound.
-    if (curr == MAX_STREAK_FREEZES)
+    if (curr == max)
       return curr;
     // This shouldn't happen.
-    else if (curr > MAX_STREAK_FREEZES) {
-      await this.setNumFreezes(MAX_STREAK_FREEZES);
-      return MAX_STREAK_FREEZES;
+    else if (curr > max) {
+      await this.setNumFreezes(max);
+      return max;
     }
     await this.setNumFreezes(curr + 1);
     return curr + 1;

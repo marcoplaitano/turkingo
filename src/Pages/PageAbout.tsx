@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DBProfile } from '../database/profile';
-import { MAX_STREAK_FREEZES } from '../database/streak';
+import { calculateMaxNumFreezes } from '../database/streak';
 import '../style/PageAbout.css'
 
 type LevelRange = {
@@ -110,7 +110,7 @@ export default function PageAbout({ username, didLessonToday, userLevel, userXP,
               <div className="stat-box freeze">
                 <span className="stat-icon">🧊</span>
                 <div className="stat-info">
-                  <span className="stat-value">{numFreezes} / {MAX_STREAK_FREEZES}</span>
+                  <span className="stat-value">{numFreezes} / {calculateMaxNumFreezes(userLevel)}</span>
                   <span className="stat-label">Streak Freezes</span>
                 </div>
               </div>
