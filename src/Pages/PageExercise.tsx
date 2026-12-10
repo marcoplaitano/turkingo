@@ -179,12 +179,16 @@ export default function PageExercise({ numFreezes, streakFrozen, setStreakNum, s
 
   else if (lessonEnded) {
     return (
-      <main>
-        <EndOfLesson
-          milestones={milestones}
-          onDone={setLessonEnded}
-        />
-      </main>
+      <>
+        <main>
+          <EndOfLesson milestones={milestones} />
+        </main>
+        <div id="bottom-menu-container">
+          <div id="btn-next-container">
+            <ButtonNext status={ExerciseResult.SKIPPED} onDone={setLessonEnded} />
+          </div>
+        </div>
+      </>
     );
   }
 
