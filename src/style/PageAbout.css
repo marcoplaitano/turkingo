@@ -2,6 +2,10 @@
   margin-top: 2rem;
 }
 
+#article-about h2:not(:first-of-type) {
+  margin-top: 3.2rem;
+}
+
 .progress-container {
   margin: 1rem auto;
 }

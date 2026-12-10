@@ -67,8 +67,6 @@ export default function PageAbout({ username, didLessonToday, userLevel, userXP,
           {username && <h2>Hi, {username}!</h2>}
           <p>This is a no-subscription alternative to Duolingo for English–Turkish language exercises.</p>
 
-          <br />
-
           <h2>Your Progress</h2>
           <div className="progress-container">
             <div className="stats-grid">
@@ -126,7 +124,6 @@ export default function PageAbout({ username, didLessonToday, userLevel, userXP,
               your streak.</p>
           </div>
 
-          <br />
           <h2>Author</h2>
           <p>Marco Plaitano</p>
           <p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
