@@ -3,7 +3,7 @@
 }
 
 #article-about h2:not(:first-of-type) {
-  margin-top: 3.2rem;
+  margin-top: 2.4rem;
 }
 
 .progress-container {
@@ -14,7 +14,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  margin-bottom: 2.4rem;
+  margin-bottom: 1.6rem;
 }
 
 .stat-icon {

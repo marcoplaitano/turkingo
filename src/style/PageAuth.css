@@ -53,12 +53,12 @@ form {
   margin: 0;
   opacity: 0;
   transform: translateY(12px);
-  animation: rotateText 6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  animation: rotateText 5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }
 
 /* Delay the second sentence by half the total animation duration (2s) */
 .text-rotator p:nth-child(2) {
-  animation-delay: 3s;
+  animation-delay: 2.5s;
 }
 
 @keyframes rotateText {

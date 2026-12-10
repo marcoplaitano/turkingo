@@ -116,18 +116,17 @@ export default function PageAbout({ username, didLessonToday, userLevel, userXP,
               </div>
             </div>
 
-            <p><b>Keep it alive:</b> Complete at least <b>one</b> lesson before midnight to extend your
+            <p><b>Become master:</b> Gain XP points for every correct exercise to reach the next level.</p>
+            <p><b>Keep the fire alive!</b> Complete at least <b>one</b> lesson before midnight to extend your
               streak.</p>
-            <p><b>Earn freezes:</b> Complete a <b>perfect</b> lesson to
-              gain a freeze.</p>
-            <p><b>Auto-protect:</b> Miss a day? A freeze is consumed automatically to save
-              your streak.</p>
+            <p><b>Miss a day?</b> A freeze is consumed automatically to save your streak.</p>
+            <p><b>Earn freezes</b> by completing a <b>perfect</b> lesson.</p>
           </div>
 
-          <h2>Author</h2>
-          <p>Marco Plaitano</p>
+          <h2>Source & Copyright</h2>
+          <p>&copy; Marco Plaitano</p>
           <p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
-
+          <small>Project licensed under the MIT License.</small>
         </article>
       </main >
     </>
