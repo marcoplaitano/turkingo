@@ -84,7 +84,7 @@ export const DBProfile = {
   },
 
   async increaseUserLevel(currLevel: number, currXP: number): Promise<UserExperience> {
-    const residualXP = Math.max(0, currXP - this.xpForLevel(currLevel));
+    const residualXP = Math.max(0, currXP - this.xpForNextLevel(currLevel));
     await this.setUserLevel(currLevel + 1);
     await this.setUserXP(residualXP, currLevel + 1);
     return { level: currLevel + 1, xp: residualXP };
