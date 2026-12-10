@@ -124,9 +124,8 @@ export default function PageAbout({ username, didLessonToday, userLevel, userXP,
           </div>
 
           <h2>Source & Copyright</h2>
-          <p>&copy; Marco Plaitano</p>
           <p>The source code is available on <a href="https://github.com/marcoplaitano/turkingo">Github</a>.</p>
-          <small>Project licensed under the MIT License.</small>
+          <p>&copy; Marco Plaitano, under the MIT License.</p>
         </article>
       </main >
     </>

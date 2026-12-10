@@ -49,7 +49,7 @@ export default function App() {
       setNumFreezes(streakState.freezesNum);
       setDidLessonToday(streakState.lastStreakDate === TODAY_DATE);
       // Load language data from database.
-      setLoadingText("Preparing your exercises...");
+      setLoadingText("Preparing the exercises...");
       setData(await DBLanguageData.getData());
     } catch (err) {
       setLoadError(String(err));

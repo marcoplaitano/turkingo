@@ -30,8 +30,12 @@ I also add more examples with a form in the *Data* page.
 
 ### Website
 
-+ Page to change password in settings page
++ Fix bug in ExerciseFillBlanks, ExerciseReorderSentence
++ Style PagePasswordReset
++ Button to go back in PagePasswordReset
++ Test PagePasswordReset
 + Button to delete account in settings page
++ Send daily notifications
 
 + Sounds and vibrations on:
     - button presses
@@ -45,6 +49,7 @@ I also add more examples with a form in the *Data* page.
 + new exercise type: given a word form the plural
 + new exercise type: true/false about translation
 + new exercise type: true/false about plural
++ new exercise type: microphone pronunciation
 
 ### Input data
 
